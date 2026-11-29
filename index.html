@@ -7077,7 +7077,8 @@ const plName = () => PL.name || "Tetra";
 const plLevel = () => Math.floor(Math.sqrt(PL.bond / 6)) + 1;
 const plAgeDays = () => (Date.now() - PL.born) / 864e5;
 const plStage = () => { const d = plAgeDays(); return d < 2 ? "Cría" : d < 10 ? "Joven" : "Adulta"; };
-function plBonus() { if (PL.sick) return 0; return Math.min(0.25, (plLevel() - 1) * 0.02) + (PL.mood >= 70 ? 0.05 : 0) + Math.min(0.05, (typeof hmComfort === "function" ? hmComfort() : 0) * 0.01); }
+function plBonus() { if (PL.sick) return 0; return Math.min(0.25, (plLevel() - 1) * 0.02) + (PL.mood >= 70 ? 0.05 : 0) + Math.min(0.05, (typeof hmComfort === "function" ? hmComfort() : 0) * 0.01) + plStageBonus(); }
+function plStageBonus() { try { return [0, 0.03, 0.07, 0.12][tetraStage().id] || 0; } catch (e) { return 0; } }
 function plQuiet() {   // rutina aprendida: las 8 horas seguidas en que el jugador casi nunca juega
   let best = 23, bs = 1e9; for (let s = 0; s < 24; s++) { let t = 0; for (let k = 0; k < 8; k++) t += PL.m.h[(s + k) % 24]; if (t < bs) { bs = t; best = s; } }
   return PL.m.games < 6 ? 0 : best;   // sin datos: duerme de 0 a 8
@@ -7207,7 +7208,7 @@ function plUIfull(c) {
     plBar("🍖", PL.sat, "linear-gradient(90deg,#ff9a3d,#ffd23d)") + plBar("⚡", PL.en, "linear-gradient(90deg,#38e8ff,#7dffb0)") + plBar("💛", PL.mood, "linear-gradient(90deg,#ff4fd8,#ffd23d)") +
     '<p class="pl-th">“' + plThought() + '”</p>' +
     '<div class="pl-bt"><button type="button" data-pl="feed">🍖 Alimentar<small>×' + PL.food + '</small></button><button type="button" data-pl="cuddle">🤗 Mimar</button><button type="button" data-pl="play">🎾 Jugar</button>' + (PL.sick ? '<button type="button" class="pl-cure" data-pl="cure">💊 Curar<small>💎6</small></button>' : '<button type="button" data-pl="buy">🛒 +3 🍖<small>💎3</small></button>') + '</div>' +
-    '<p class="pl-bn">' + (PL.sick ? "🤒 Enferma: sin bonus. Alimentala y descansa en 6 h, o curala ya." : bn ? "✨ Bonus activo: +" + bn + "% 💎 en cofres" : "Cuidala para ganar bonus de 💎 en cofres") + '</p>';
+    '<p class="pl-bn">' + (PL.sick ? "🤒 Enferma: sin bonus. Alimentala y descansa en 6 h, o curala ya." : bn ? "✨ Bonus activo: +" + bn + "% 💎 en cofres" + (plStageBonus() ? " (incluye +" + Math.round(plStageBonus() * 100) + "% por su etapa)" : "") : "Cuidala para ganar bonus de 💎 en cofres") + '</p>';
   plApply();
 }
 function plApply() {
@@ -11229,7 +11230,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-27 21:43";
+const BUILD_STAMP = "2026-11-29 16:11";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
