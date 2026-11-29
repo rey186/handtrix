@@ -2878,6 +2878,19 @@ html body #hmPet.hmz .tip { bottom: 48% !important; }
 #pgSeason .sn-card .sn-btn{box-sizing:border-box!important;max-width:100%!important;padding:8px 8px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip}
 #pgSeason .sn-card.pass .sn-btn{width:auto}
 #hmStg{position:absolute;left:50%;transform:translateX(-50%);top:8px;white-space:nowrap;z-index:30;font:700 12px/1 system-ui,sans-serif;color:#fff;background:rgba(20,10,60,.78);border:1.5px solid #ffd54a;border-radius:999px;padding:8px 12px}
+/* Aura de evolución en partida */
+#tetraGame[data-stage="1"]::before,#tetraGame[data-stage="2"]::before,#tetraGame[data-stage="3"]::before{content:"";position:absolute;left:50%;top:52%;width:150%;height:150%;margin:-75% 0 0 -75%;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--au,rgba(80,220,255,.35)) 0%,transparent 62%);animation:auPulse 2.6s ease-in-out infinite}
+#tetraGame[data-stage] canvas{position:relative;z-index:1}
+#tetraGame[data-stage="1"]{--au:rgba(90,225,255,.30)}
+#tetraGame[data-stage="2"]{--au:rgba(255,205,80,.42)}
+#tetraGame[data-stage="3"]{--au:rgba(210,150,255,.55)}
+#tetraGame[data-pet="pinki"][data-stage="1"]{--au:rgba(120,255,170,.30)}
+#tetraGame[data-pet="pinki"][data-stage="2"]{--au:rgba(255,205,80,.42)}
+#tetraGame[data-pet="pinki"][data-stage="3"]{--au:rgba(255,160,230,.55)}
+#tetraGame[data-stage="3"]::after{content:"✦ ✧ ✦ ✧";position:absolute;left:0;right:0;top:-6px;text-align:center;font-size:13px;letter-spacing:14px;color:#ffe9a8;text-shadow:0 0 8px #ffd54a;pointer-events:none;z-index:2;animation:auTw 1.8s ease-in-out infinite}
+#tetraGame.pl-sleep[data-stage="3"]::after{content:"💤"}
+@keyframes auPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes auTw{0%,100%{opacity:.35}50%{opacity:1}}
 /* Pantalla de partida (rediseño) */
 /* Diálogos */
 .chest-box,.lg-box,.dm-box,.ww-box,.control-choice,#chModal>div,#passModal>div,#calib{border:3px solid #f5b800!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(60,24,150,.96),rgba(30,8,86,.98))!important;box-shadow:0 0 24px rgba(245,184,0,.3),0 4px 0 #1a0850!important;clip-path:none!important}
@@ -5567,6 +5580,7 @@ function tetraGameSay(msg, hop) {
   try {
     if (!h.querySelector("canvas") || !p3 || !p3.root || p3.cv.parentNode !== h) { h.hidden = false; if (!p3mount(h, "tetra", 112)) { h.hidden = true; return; } p3.root.scale.setScalar(tetraStage().id === 3 ? 0.8 : 0.9); p3.root.position.y = tetraStage().id === 3 ? -0.3 : -0.2; }
     h.style.pointerEvents = "none";   // la mascota no intercepta toques de los controles
+    try { h.dataset.stage = String(tetraStage().id); h.dataset.pet = activePet(); } catch (e) { }
     if (hop && p3 && p3.root) p3.root.userData.hop = p3.t;
     if (msg) { let tp = h.querySelector(".tip"); if (!tp) { tp = document.createElement("div"); tp.className = "tip"; h.appendChild(tp); } tp.textContent = msg; tipSide(h, tp); clearTimeout(h._t); h._t = setTimeout(() => tp.remove(), 2400); }
   } catch (e) { h.hidden = true; }
@@ -11230,7 +11244,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-29 16:11";
+const BUILD_STAMP = "2026-11-29 16:21";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
