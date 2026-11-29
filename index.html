@@ -2878,6 +2878,12 @@ html body #hmPet.hmz .tip { bottom: 48% !important; }
 #pgSeason .sn-card .sn-btn{box-sizing:border-box!important;max-width:100%!important;padding:8px 8px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip}
 #pgSeason .sn-card.pass .sn-btn{width:auto}
 #hmStg{position:absolute;left:50%;transform:translateX(-50%);top:8px;white-space:nowrap;z-index:30;font:700 12px/1 system-ui,sans-serif;color:#fff;background:rgba(20,10,60,.78);border:1.5px solid #ffd54a;border-radius:999px;padding:8px 12px}
+/* Poder de tienda */
+.shop-power{display:grid;gap:4px;padding:10px 12px;margin:0 0 10px;border-radius:14px;border:2px solid #ffd23d;background:linear-gradient(150deg,rgba(255,210,61,.16),rgba(40,20,90,.7));color:#fff}
+.shop-power b{font-size:14px;color:#ffe27a}.shop-power span{font-size:11.5px;color:#dcd2ff}
+.shop-power i{display:block;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.shop-power u{display:block;height:100%;background:linear-gradient(90deg,#ffd23d,#ff8a1f);border-radius:9px}
+.shop-prem{padding:12px;margin:12px 0;border-radius:16px;border:2px dashed #b86bff;background:rgba(130,70,255,.14);color:#fff}.shop-prem h4{margin:0 0 8px;font-size:14px;letter-spacing:.05em}
+.shop-prem .pk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.shop-prem .pk div{padding:9px;border-radius:12px;background:rgba(0,0,0,.28);text-align:center;font-size:12px}.shop-prem .pk b{display:block;font-size:14px}.shop-prem .pk button{margin:6px 0 0;width:100%;padding:7px;border-radius:9px;border:0;background:rgba(255,255,255,.12);color:#b9b0e0;font:inherit;font-weight:800;font-size:11px}
 /* Aura de evolución en partida */
 #tetraGame[data-stage="1"]::before,#tetraGame[data-stage="2"]::before,#tetraGame[data-stage="3"]::before{content:"";position:absolute;left:50%;top:52%;width:150%;height:150%;margin:-75% 0 0 -75%;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--au,rgba(80,220,255,.35)) 0%,transparent 62%);animation:auPulse 2.6s ease-in-out infinite}
 #tetraGame[data-stage] canvas{position:relative;z-index:1}
@@ -4101,8 +4107,17 @@ function loadAdventureProgress() {
 }
 let adventureProgress = loadAdventureProgress();
 function saveAdventureProgress() { store.set(ADVENTURE_KEY, JSON.stringify(adventureProgress)); }
+const GATE_ON = true, GATE_FREE = 12;   // GATE_ON=false desactiva el muro de mejoras
+const SHOP_POWER_KEYS = ["relic", "magnet", "bShield", "restPlus", "scoreMul", "bDmg", "miniPower", "miniReward", "slowFall"];
+function shopPower() { let n = 0; try { SHOP_POWER_KEYS.forEach(k => { n += chestProfile[k] || 0; }); n += 2 * tetraStage().id; } catch (e) { } return n; }
+const gateReq = lv => lv <= GATE_FREE ? 0 : Math.ceil((lv - GATE_FREE) * 0.36);
+let gateToastAt = 0;
 function recordAdventureLevel(lv) {
   if (MINI_MODE_CHANCE[gameMode] == null) return;
+  if (GATE_ON && lv > adventureProgress.maxLevel && shopPower() < gateReq(lv)) {
+    if (Date.now() - gateToastAt > 20000) { gateToastAt = Date.now(); try { showFx("🔒 Nivel " + lv + " pide ⚡" + gateReq(lv) + " (tenés " + shopPower() + "). Mejorá en la tienda", "level"); } catch (e) { } }
+    return;
+  }
   if (lv > adventureProgress.maxLevel) { adventureProgress.maxLevel = lv; saveAdventureProgress(); }
 }
 // Estrellas por nivel: 3 = pila baja (≤8 filas) y sin golpes de jefe, 2 = pila ≤13, 1 = completado
@@ -7865,6 +7880,7 @@ function renderFeatured(box) {
     d.querySelector(".fd-buy").onclick = () => { shopTab = c.tab; refreshChestShop(); $("shopList").scrollIntoView({ block: "start" }); };
     box.appendChild(d); shopClock();
   }
+  { const pm = document.createElement("div"); pm.className = "shop-prem"; pm.innerHTML = '<h4>💳 TIENDA PREMIUM · PRÓXIMAMENTE</h4><div class="pk"><div><b>💎 Pack Chispa</b>Gemas para mejoras<button disabled>PRÓXIMAMENTE</button></div><div><b>💎 Pack Cofre</b>Más gemas, mejor valor<button disabled>PRÓXIMAMENTE</button></div><div><b>👑 Pase Premium</b>Pista extra de recompensas<button disabled>PRÓXIMAMENTE</button></div><div><b>🎁 Paquete inicial</b>Compra única de bienvenida<button disabled>PRÓXIMAMENTE</button></div></div>'; box.appendChild(pm); }
   hsec(box, "⚡", "Poderes y Mejoras", "up");
   const r1 = document.createElement("div"); r1.className = "hrow";
   SHOP_ITEMS.filter(x => !x.sec && x.key && !(!x.stock && chestProfile[x.key] >= x.max)).slice(0, 6).forEach(it => {
@@ -7890,6 +7906,8 @@ function refreshChestShop() {
   document.querySelectorAll("#shopTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === shopTab));
   const box = $("shopList"); box.innerHTML = ""; box.className = shopTab === "feat" ? "feat" : "grid";
   paintShopFilters();
+  try { const pw = shopPower(); let nl = adventureProgress.maxLevel + 1; while (nl <= MAP_TOTAL && gateReq(nl) <= pw) nl++; const need = nl <= MAP_TOTAL ? gateReq(nl) : 0, pc = need ? Math.min(100, pw / need * 100) : 100;
+    const b = document.createElement("div"); b.className = "shop-power"; b.innerHTML = '<b>⚡ Poder de tienda: ' + pw + '</b><span>' + (nl <= MAP_TOTAL ? 'Para pasar del nivel ' + nl + ' necesitás ⚡' + need + '. Mejoras y evolución suman poder.' : '¡Poder suficiente para todos los niveles!') + '</span><i><u style="width:' + pc + '%"></u></i>'; box.appendChild(b); } catch (e) { }
   if (shopTab === "feat") { renderFeatured(box); return; }
   renderDealBanner(box);
   if (shopTab === "tetra") { renderTetraShop(box); return; }
@@ -11244,7 +11262,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-29 16:21";
+const BUILD_STAMP = "2026-11-29 16:36";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
@@ -11650,6 +11668,7 @@ function renderPetPage() {
   try { const h = $("petHost"); h.hidden = false; if (p3mount(h, activePet(), 150)) { p3.root.scale.setScalar(.8 * stageFit()); p3.root.position.y = .1; } else h.hidden = true; } catch (e) { try { $("petHost").hidden = true; } catch (e2) { } }
 }
 function openShopTetra(tab) { shopTab = tab; refreshChestShop(); $("chestShop").hidden = false; }
+window.__shop = { open: openShopTetra, power: () => shopPower(), req: gateReq };
 const safeClick = (id, fn) => { const el = $(id); if (!el) return; el.onclick = e => { try { fn(e); } catch (err) { console.error(err); try { showFx("⚠ " + (err && err.message || err), "level"); } catch (e2) { } } }; };
 safeClick("goQuests", () => { showPage("quests"); try { renderDaily(); } catch (e) { } try { renderQuests(); } catch (e) { } });
 safeClick("progressQuestAlert", () => { showPage("quests"); try { renderDaily(); } catch (e) { } try { renderQuests(); } catch (e) { } });
