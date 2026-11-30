@@ -2870,7 +2870,8 @@ background:radial-gradient(circle,#fff 0,#fff 18%,var(--c) 48%,transparent 72%);
 html body.nocam .pieces > div::before { left:9px !important; top:6px !important; font-size:7px !important; letter-spacing:.06em !important; }
 html body.nocam .top { padding-right:6px !important; box-sizing:border-box; }
 html body.nocam .pieces > div:last-child { margin-right:2px; }
-html body .tgame { width:112px !important; height:112px !important; }
+html body .tgame { width:140px !important; height:140px !important; }
+html body .tgame:not(.dragged) { left:-10px; right:auto; top:33vh; bottom:auto; }   /* lugar por defecto: columna izquierda libre, sobre los poderes (no tapa el tablero) */
 html body #hmPet.hmz .tip { bottom: 48% !important; }
 /* Fix: botón Google sin recuadro blanco; botones de Temporada sin desborde */
 #acctGBtn,#lgGBtn,#acctGBtn iframe,#lgGBtn iframe{color-scheme:light;background:transparent!important}
@@ -5566,6 +5567,16 @@ const TETRA_STAGES = [
 ];
 const PINKI_STAGE_TXT = [["Conejita de cristal original", "+1 💎 al derrotar un jefe"], ["Bufanda de energía y gema en la frente", "+2 💎 al derrotar un jefe"], ["Armadura dorada y aros en las orejas", "+2 💎 por jefe · +5% de puntos"], ["Alas de luz, corona y halo", "+3 💎 por jefe · +10% de puntos"]];
 const stageTrait = s => { try { return activePet() === "pinki" ? PINKI_STAGE_TXT[s.id][0] : s.trait; } catch (e) { return s.trait; } };
+// Encuadre unico de la mascota: medidas del modelo a escala 1 (alto y pie, en fraccion del lienzo, en modo normal no 'calm') por mascota y etapa.
+// petPlace(fill, bottom) deja a la mascota con alto = fill del lienzo y los pies en 'bottom'; asi todas las pantallas se ven parejas.
+const PET_NAT = { tetra: [{ h: .48, b: .67 }, { h: .60, b: .67 }, { h: .68, b: .67 }, { h: .80, b: .67 }], pinki: [{ h: .48, b: .65 }, { h: .58, b: .65 }, { h: 1.12, b: 1.07 }, { h: 1.20, b: 1.07 }] };
+function petPlace(fill, bottom) {
+  try {
+    const id = Math.max(0, Math.min(3, tetraStage().id)), n = PET_NAT[activePet()] ? PET_NAT[activePet()][id] : PET_NAT.tetra[id];
+    const f = fill * [.86, .92, .96, 1][id], sc = f / n.h, bt = .49 + sc * (n.b - .49);
+    p3.root.scale.setScalar(sc); p3.root.position.y = 5 * (bt - (bottom == null ? .95 : bottom));
+  } catch (e) { }
+}
 const stageFit = () => { try { return [1, 1, .88, .74][Math.max(0, Math.min(3, tetraStage().id))]; } catch (e) { return 1; } };
 const stagePerk = s => { try { return activePet() === "pinki" ? PINKI_STAGE_TXT[s.id][1] : s.perk; } catch (e) { return s.perk; } };
 function tetraData() { try { const o = JSON.parse(localStorage.getItem(TETRA_XP_KEY) || "{}"); return { xp: Math.max(0, +o.xp || 0), seen: Math.max(0, +o.seen || 0) }; } catch (e) { return { xp: 0, seen: 0 }; } }
@@ -5578,7 +5589,7 @@ const tetraPerkScore = () => [1, 1, 1.05, 1.10][tetraStage().id];
 const tetraPerkGems = () => { const i = tetraStage().id; return (activePet() === "pinki" ? [1, 2, 2, 3] : [0, 1, 1, 2])[i]; };
 function mountTetra() {
   const h = $("tetraHost"); if (!h) return;
-  h.hidden = false; const ok = p3mount(h, "tetra", 84); if (!ok) { h.hidden = true; return; } p3.root.scale.setScalar(0.8); p3.root.position.y = 0.1;
+  h.hidden = false; const ok = p3mount(h, "tetra", 84); if (!ok) { h.hidden = true; return; } petPlace(.92, .94);
   h.style.transform = window.__tpos ? `translate(${window.__tpos[0]}px,${window.__tpos[1]}px)` : "";
   if (!h._drag) {   // se puede arrastrar por toda la pantalla; un toque corto = acción
     h._drag = 1; let sx, sy, ox, oy, mv = false, on = false;
@@ -5602,7 +5613,7 @@ window.__petReact = petReact; window.__hm = () => ({ open: hogarOpen, ud: hmUD, 
 function tetraGameSay(msg, hop) {
   const h = $("tetraGame"); if (!h) return;
   try {
-    if (!h.querySelector("canvas") || !p3 || !p3.root || p3.cv.parentNode !== h) { h.hidden = false; if (!p3mount(h, "tetra", 112)) { h.hidden = true; return; } p3.root.scale.setScalar(tetraStage().id === 3 ? 0.8 : 0.9); p3.root.position.y = tetraStage().id === 3 ? -0.3 : -0.2; }
+    if (!h.querySelector("canvas") || !p3 || !p3.root || p3.cv.parentNode !== h) { h.hidden = false; if (!p3mount(h, "tetra", 140)) { h.hidden = true; return; } petPlace(.88, .93); }
     h.style.pointerEvents = "none";   // la mascota no intercepta toques de los controles
     try { h.dataset.stage = String(tetraStage().id); h.dataset.pet = activePet(); } catch (e) { }
     if (hop && p3 && p3.root) p3.root.userData.hop = p3.t;
@@ -10869,7 +10880,7 @@ Object.entries(SKINS).forEach(([id, sk]) => {
   build();sync();
   const _sp=showPage;
   showPage=function(p){const was=!$("pgSettings").hidden||!$("pgProfile").hidden;_sp.apply(this,arguments);try{$('menu').classList.toggle('cfg-open',p==='settings');}catch(e){}
-    try{if(p==="settings"){build();sync();const h=$("cfgTetra");const th=$("tetraHost");if(th)th.hidden=true;if(h&&typeof p3mount==="function"){p3mount(h,"tetra",112);if(p3&&p3.root){p3.root.scale.setScalar(0.74);p3.root.position.y=0.15;}}}
+    try{if(p==="settings"){build();sync();const h=$("cfgTetra");const th=$("tetraHost");if(th)th.hidden=true;if(h&&typeof p3mount==="function"){p3mount(h,"tetra",112);if(p3&&p3.root){petPlace(.9,.94);}}}
       else if(was&&p!=="profile"&&typeof mountTetra==="function"){const h=$("cfgTetra");if(h)h.innerHTML="";mountTetra();}}catch(e){}};
 })();
 
@@ -11313,7 +11324,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-30 19:30";
+const BUILD_STAMP = "2026-11-30 21:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
@@ -11642,7 +11653,7 @@ function renderTetraCard() {
 let evoBusy = false;
 function evoMount(stageId) {   // Tetra 3D grande dentro del cartel, con la etapa indicada
   tetraStageOverride = stageId; const h = $("evoHost"), fox = $("evoFox");
-  try { h.hidden = false; if (p3mount(h, activePet(), 180)) { p3.root.scale.setScalar(.8 * stageFit()); p3.root.position.y = .1; fox.hidden = true; return true; } } catch (e) { }
+  try { h.hidden = false; if (p3mount(h, "tetra", 180)) { petPlace(.9, .94); fox.hidden = true; return true; } } catch (e) { }
   h.hidden = true; fox.hidden = false; return false;
 }
 function evoConfetti() {
@@ -11729,12 +11740,12 @@ function renderPetPage() {
   const d = tetraData(), cur = tetraStageFor(d.xp);
   $("petStages").innerHTML = TETRA_STAGES.map(s => `<div class="ps${s.id === cur.id ? " cur" : ""}${d.xp >= s.at ? " got" : ""}"><i>${d.xp >= s.at ? "✔" : "🔒"}</i><div><b>${s.name}</b><small>${s.at ? s.at.toLocaleString("es-AR") + " XP · " : ""}${stageTrait(s) ? stageTrait(s) + " · " : ""}${stagePerk(s)}</small></div></div>`).join("");
   try { if (activePet() !== "pinki" && (TETRA_RIG || TETRA_GLB)) { const row = $("petStages").children[2]; if (row) { row.style.cursor = "pointer"; const sm = row.querySelector("small"); if (sm) sm.insertAdjacentHTML("beforeend", " · <u>Tocá para ver el modelo 3D</u>");
-    row.onclick = () => { tetraPreviewGlb = !tetraPreviewGlb; try { const h = $("petHost"); h.hidden = false; if (p3mount(h, activePet(), 150)) { p3.root.scale.setScalar(.8 * stageFit()); p3.root.position.y = .1; } } catch (e) { } }; } } } catch (e) { }
+    row.onclick = () => { tetraPreviewGlb = !tetraPreviewGlb; try { const h = $("petHost"); h.hidden = false; if (p3mount(h, "tetra", 150)) { petPlace(.9, .94); } } catch (e) { } }; } } } catch (e) { }
   try {
     const L = tetraLook(), sk = (TETRA_SHOP.find(x => x.id === L.skin) || {}).name || "Cristal", ac = L.acc ? (TETRA_SHOP.find(x => x.id === L.acc) || {}).name : "ninguno";
     $("petLook").innerHTML = `<b>Vestuario actual</b><span>Color: ${sk} · Accesorio: ${ac}</span><span>Tenés ${L.owned.length} ${L.owned.length === 1 ? "prenda" : "prendas"} en tu colección.</span>`;
   } catch (e) { }
-  try { const h = $("petHost"); h.hidden = false; if (p3mount(h, activePet(), 150)) { p3.root.scale.setScalar(.8 * stageFit()); p3.root.position.y = .1; } else h.hidden = true; } catch (e) { try { $("petHost").hidden = true; } catch (e2) { } }
+  try { const h = $("petHost"); h.hidden = false; if (p3mount(h, "tetra", 150)) { petPlace(.9, .94); } else h.hidden = true; } catch (e) { try { $("petHost").hidden = true; } catch (e2) { } }
 }
 function openShopTetra(tab) { shopTab = tab; refreshChestShop(); $("chestShop").hidden = false; }
 window.__shop = { open: openShopTetra, power: () => shopPower(), req: gateReq };
@@ -12022,7 +12033,7 @@ function renderProfile() {
   const rk = careerRank(career.xp), within = career.xp % 500, st = tetraStage(), th = seasonTheme(ymNow()), tier = seasonTier(pass.xp);
   $("pfRank").textContent = `RANGO ${rk.n} · ${rk.name}`; $("pfLv").textContent = rk.n; $("pfXpTxt").textContent = `${within}/500 XP al próximo rango`; try { $("pfXpFill").style.width = Math.round(within / 500 * 100) + "%"; } catch (e) { }
   const C = 2 * Math.PI * 15.9; $("pfRing").innerHTML = `<circle cx="18" cy="18" r="15.9" fill="rgba(10,6,40,.6)" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#pfXg)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${(C * within / 500).toFixed(1)} ${C.toFixed(1)}"/><defs><linearGradient id="pfXg"><stop offset="0" stop-color="#38e8ff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs>`;
-  try { const ph = $("pfPet"); if (ph && p3mount(ph, "tetra", 300)) { try { p3.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); p3.r.setSize(300, 300, false); p3.size = 300; } catch (e) { } p3.root.scale.setScalar(0.92); p3.root.position.y = -0.3; $("pfFox").hidden = true; } else { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } } catch (e) { try { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } catch (_) { } }
+  try { const ph = $("pfPet"); if (ph && p3mount(ph, "tetra", 300)) { try { p3.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); p3.r.setSize(300, 300, false); p3.size = 300; } catch (e) { } petPlace(.9, .94); $("pfFox").hidden = true; } else { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } } catch (e) { try { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } catch (_) { } }
   $("pfChips").innerHTML = `<span>🦊 Tetra ${st.name}</span><span>🌟 ${th.name} · Nv ${tier.t}/10</span><span>🔥 Racha ${streakNow()} d</span>`;
   const sc = getScores(), bestBy = {}; sc.forEach(e => { bestBy[e.mode] = Math.max(bestBy[e.mode] || 0, e.score || 0); });
   const bestAll = Math.max(career.best || 0, ...Object.values(bestBy), 0), stars = starsTotal(), ach = Object.keys(achState).filter(k => ACHIEVEMENTS[k]).length, achN = Object.keys(ACHIEVEMENTS).length, bosses = adventureProgress.bosses.length;
