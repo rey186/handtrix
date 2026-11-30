@@ -4133,6 +4133,7 @@ const starsOf = lv => Math.max(1, Math.min(3, (adventureProgress.stars || {})[lv
 function awardStars(lv) {
   if (MINI_MODE_CHANCE[gameMode] == null || lv > MAP_TOTAL) { lvlPeak = 0; lvlHit = false; return; }
   let n = lvlPeak <= 8 ? 3 : lvlPeak <= 13 ? 2 : 1; if (lvlHit) n = Math.min(n, 2);
+  if (n === 3) { try { dailyAdd("stars3", 1); } catch (e) { } }
   const old = adventureProgress.stars[lv] || 0;
   if (n > old) { adventureProgress.stars[lv] = n; saveAdventureProgress(); if (n === 3) { const bg = isBossLv(lv) ? 3 : 1; chestProfile.gems += bg; saveChestProfile(); try { showFx("⭐⭐⭐ +" + bg + " 💎", "combo"); } catch (e) { } } }
   try { showFx("⭐".repeat(n) + "☆".repeat(3 - n) + " NIVEL " + lv, "level"); } catch (e) { }
@@ -5122,6 +5123,7 @@ function lock() {
     level = 1 + (lines / 10 | 0); try { skTrack("level", level, true); fxLevel(level); } catch (e) { } try{gameBgSet();}catch(e){}
     if (level > prevLevel) {
       awardStars(prevLevel);
+      try { dailyMax("lvl", level); if (curRule) dailyAdd("rule", 1); } catch (e) { }
       recordAdventureLevel(level);
       audio.levelUp();
       showFx("NIVEL " + level, "level");
@@ -5627,6 +5629,10 @@ const DAILY_POOL = [
   { id: "bosses", text: "Derrotá {n} jefe", goal: 1, cur: "gems", amt: 3 },
   { id: "score", text: "Llegá a {n} puntos en una partida", goal: 4000, cur: "gems", amt: 2 },
   { id: "lines2", text: "Limpiá {n} líneas", goal: 50, cur: "violet", amt: 4, key: "lines" },
+  { id: "shop", text: "Comprá {n} mejora en la tienda", goal: 1, cur: "gems", amt: 2 },
+  { id: "stars3", text: "Sacá 3 estrellas en {n} nivel", goal: 1, cur: "gems", amt: 3 },
+  { id: "lvl", text: "Llegá al nivel {n} en una partida", goal: 8, cur: "violet", amt: 3 },
+  { id: "rule", text: "Superá {n} niveles con regla especial", goal: 2, cur: "violet", amt: 4 },
 ];
 const DAILY_STREAK_REWARDS = [{ g: 1, v: 0 }, { g: 2, v: 0 }, { g: 2, v: 1 }, { g: 3, v: 0 }, { g: 3, v: 2 }, { g: 4, v: 0 }, { g: 8, v: 5 }];
 const dayStr = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -5638,7 +5644,7 @@ function dailyLoad() {
   if (!x || typeof x !== "object") x = { streak: 0, last: "", day: "", prog: {}, claimed: {}, login: false };
   if (x.day !== today) { x.day = today; x.prog = {}; x.claimed = {}; x.login = false; }
   // misiones: 3 distintas, rotan por día
-  const n = dayNum(today), pick = []; for (let k = 0; pick.length < 3 && k < 12; k++) { const m = DAILY_POOL[(n * 2 + k * 5) % DAILY_POOL.length]; if (!pick.includes(m) && !pick.some(q => (q.key || q.id) === (m.key || m.id))) pick.push(m); }
+  const n = dayNum(today), pick = []; for (let k = 0; pick.length < 3 && k < 12; k++) { const m = DAILY_POOL[(n * 2 + k * 3) % DAILY_POOL.length]; if (!pick.includes(m) && !pick.some(q => (q.key || q.id) === (m.key || m.id))) pick.push(m); }
   x.quests = pick.map(m => m.id); daily = x; return x;
 }
 function dailySave() { try { store.set(DAILY_KEY, JSON.stringify({ streak: daily.streak, last: daily.last, day: daily.day, prog: daily.prog, claimed: daily.claimed, login: daily.login })); } catch { } }
@@ -7888,7 +7894,7 @@ function upgButton(it, b) {
   const n = it.key ? chestProfile[it.key] : 0, maxed = it.key && !it.stock && n >= it.max, full = it.stock && n >= it.max, price = it.cost(n);
   b.textContent = maxed ? "✔ AL MÁXIMO" : full ? "✔ LLENO" : it.label || `COMPRAR · ${price} ${it.cur === "gems" ? "💎" : "🟣"}`;
   b.disabled = !!(maxed || full || chestProfile[it.cur] < price);
-  b.onclick = () => { if (b.disabled) return; chestProfile[it.cur] -= price; if (it.key) chestProfile[it.key]++; if (it.onBuy) it.onBuy(); saveChestProfile(); shopBurst(b, it.color); refreshChestShop(); audio.power(); };
+  b.onclick = () => { if (b.disabled) return; chestProfile[it.cur] -= price; if (it.key) chestProfile[it.key]++; if (it.onBuy) it.onBuy(); try { if (it.key) dailyAdd("shop", 1); } catch (e) { } saveChestProfile(); shopBurst(b, it.color); refreshChestShop(); audio.power(); };
 }
 function blockButton(it, b) {
   const L = blockLook(), owned = it.price === 0 || L.owned.includes(it.id), on = L.style === it.id, price = dealPrice(it);
@@ -11307,7 +11313,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-30 19:05";
+const BUILD_STAMP = "2026-11-30 19:30";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
