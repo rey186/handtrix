@@ -5768,7 +5768,22 @@ let arenaStart = 0, bossNoHit = true;   // arenaStart: jefe con el que arranca l
 let bossIdx = 0, bossHp = 0, bossAtkAcc = 0, bossWarned = false, bossActive = false, bossKills = 0;
 let miniBossActive = false, miniBossLevel = 0, miniBossKind = 0, miniBossTookHit = false, miniBossRare = false, pendingBossEncounters = [], bossChestPending = false;
 let bossShield = 0, bossDmgMul = 1, bossEveryMul = 1, bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 }, gameId = 0;
+// Dificultad por nivel: pasado el nivel libre, jefes con mas vida y ataques mas rapidos; el poder de tienda (⚡) alivia parte
+let diffLock = null;
+function diffScale() {
+  if (diffLock && (bossActive || miniBossActive)) return diffLock;
+  let lv = 1, pw = 0; try { lv = typeof level === "number" ? level : 1; pw = shopPower(); } catch (e) { }
+  const over = Math.max(0, lv - GATE_FREE), relief = Math.min(.45, pw * .008);
+  return { hp: 1 + over * .014 * (1 - relief), every: Math.max(.6, 1 - over * .0045 * (1 - relief)) };
+}
+function diffFreeze() { diffLock = null; diffLock = diffScale(); window.__dl = null;
+}
 function bossDef() {   // despues de los 5 jefes vuelven mas fuertes
+  const D = diffScale(), r = bossDef0();
+  { r.hp = Math.round(r.hp * D.hp); r.every = Math.round(r.every * D.every); }
+  return r;
+}
+function bossDef0() {
   if (miniBossActive) {
     const m = MINI_BOSSES[miniBossKind], tierHp = [0, 2, 5, 9, 17][m.tier];
     return { ...m, hp: Math.min(34, 6 + Math.round(miniBossLevel * .3) + tierHp), every: Math.max(m.rare ? 8500 : 10500, (m.rare ? 15000 : 22000) - (miniBossLevel - 2) * 250 - m.tier * 450), mini: true };
@@ -5811,7 +5826,7 @@ function spawnMiniBoss(lv) {
   miniBossKind = pickMiniBossIndex(); miniBossRare = MINI_BOSSES[miniBossKind].rare;
   miniBossActive = true; miniBossLevel = lv; miniBossTookHit = false; bossActive = true;
   discoverMiniBoss(MINI_BOSSES[miniBossKind].id); bossShield = 0; bossDmgMul = 1; bossEveryMul = 1;
-  bossHp = bossDef().hp; bossAtkAcc = -2600; bossWarned = false;
+  diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = -2600; bossWarned = false;
   $("bossPanel").classList.remove("warn"); $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh();
   recordAdventureLevel(lv); showFx(miniBossRare ? `🌟 ¡MINIJEFE SECRETO! ${bossDef().name} · NIVEL ${lv}` : `⚠ ${bossDef().name} · ${bossDef().powerLabel} · RETO SIN DAÑO (+2 🟣)`, "level"); audio.over(); shakeBoard(); haptic([50, 35, 50]);
 }
@@ -6699,7 +6714,7 @@ function bossSetup() {
     boosted = bossBuff.shield > 0 || bossBuff.dmg > 1 || bossBuff.slow > 1 || bossBuff.curseRows > 0;
     bossShield = bossBuff.shield + chestProfile.bShield; bossDmgMul = bossBuff.dmg * (1 + chestProfile.bDmg * 0.1); bossEveryMul = bossBuff.slow; bossCurseRows = bossBuff.curseRows || 0; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 };
   }
-  bossActive = true; bossHp = bossDef().hp; bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
+  bossActive = true; diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
   $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh(); try { audio.bossVoice(bossIdx, "spawn"); } catch (e) { }
   if (boosted) showFx("🎁 BONUS ACTIVO", "level");
 }
@@ -11262,7 +11277,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-29 16:36";
+const BUILD_STAMP = "2026-11-29 23:58";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
