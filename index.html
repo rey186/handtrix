@@ -4102,8 +4102,8 @@ function loadAdventureProgress() {
     const a = JSON.parse(store.get(ADVENTURE_KEY) || "{}");
     const miniKinds = Array.isArray(a.miniKinds) ? a.miniKinds.filter(x => typeof x === "string") : [];
     if (miniKinds.includes("4") && !miniKinds.includes("rare")) miniKinds.push("rare");
-    return { stars: (a.stars && typeof a.stars === "object") ? a.stars : {}, maxLevel: Math.max(1, Number(a.maxLevel) || 1), minis: Array.isArray(a.minis) ? a.minis.filter(Number.isFinite) : [], bosses: Array.isArray(a.bosses) ? a.bosses.filter(Number.isFinite) : [], miniKinds };
-  } catch { return { stars: {}, maxLevel: 1, minis: [], bosses: [], miniKinds: [] }; }
+    return { stars: (a.stars && typeof a.stars === "object") ? a.stars : {}, maxLevel: Math.max(1, Number(a.maxLevel) || 1), minis: Array.isArray(a.minis) ? a.minis.filter(Number.isFinite) : [], bosses: Array.isArray(a.bosses) ? a.bosses.filter(Number.isFinite) : [], miniKinds, ms: Array.isArray(a.ms) ? a.ms.filter(Number.isFinite) : [] };
+  } catch { return { stars: {}, maxLevel: 1, minis: [], bosses: [], miniKinds: [], ms: [] }; }
 }
 let adventureProgress = loadAdventureProgress();
 function saveAdventureProgress() { store.set(ADVENTURE_KEY, JSON.stringify(adventureProgress)); }
@@ -4118,7 +4118,14 @@ function recordAdventureLevel(lv) {
     if (Date.now() - gateToastAt > 20000) { gateToastAt = Date.now(); try { showFx("🔒 Nivel " + lv + " pide ⚡" + gateReq(lv) + " (tenés " + shopPower() + "). Mejorá en la tienda", "level"); } catch (e) { } }
     return;
   }
-  if (lv > adventureProgress.maxLevel) { adventureProgress.maxLevel = lv; saveAdventureProgress(); }
+  if (lv > adventureProgress.maxLevel) { adventureProgress.maxLevel = lv; saveAdventureProgress(); try { mapMilestone(lv); } catch (e) { } }
+}
+// Hito cada 10 niveles del mapa: premio fijo (una sola vez)
+function mapMilestone(lv) {
+  if (lv % 10 !== 0 || lv > MAP_TOTAL) return; const ms = adventureProgress.ms || (adventureProgress.ms = []); if (ms.includes(lv)) return;
+  ms.push(lv); const k = lv / 10, g = 4 + k * 2, v = k >= 3 ? k : 0;
+  chestProfile.gems += g; chestProfile.violet = (chestProfile.violet | 0) + v; saveChestProfile(); saveAdventureProgress();
+  try { showFx("🏆 HITO NIVEL " + lv + ": +" + g + " 💎" + (v ? " +" + v + " 🟣" : ""), "combo"); audio.levelUp(); haptic([60, 40, 60, 40, 120]); } catch (e) { }
 }
 // Estrellas por nivel: 3 = pila baja (≤8 filas) y sin golpes de jefe, 2 = pila ≤13, 1 = completado
 let lvlPeak = 0, lvlHit = false;
@@ -4127,7 +4134,7 @@ function awardStars(lv) {
   if (MINI_MODE_CHANCE[gameMode] == null || lv > MAP_TOTAL) { lvlPeak = 0; lvlHit = false; return; }
   let n = lvlPeak <= 8 ? 3 : lvlPeak <= 13 ? 2 : 1; if (lvlHit) n = Math.min(n, 2);
   const old = adventureProgress.stars[lv] || 0;
-  if (n > old) { adventureProgress.stars[lv] = n; saveAdventureProgress(); }
+  if (n > old) { adventureProgress.stars[lv] = n; saveAdventureProgress(); if (n === 3) { const bg = isBossLv(lv) ? 3 : 1; chestProfile.gems += bg; saveChestProfile(); try { showFx("⭐⭐⭐ +" + bg + " 💎", "combo"); } catch (e) { } } }
   try { showFx("⭐".repeat(n) + "☆".repeat(3 - n) + " NIVEL " + lv, "level"); } catch (e) { }
   lvlPeak = 0; lvlHit = false;
 }
@@ -7676,6 +7683,16 @@ function hmEdit(on) {   // modo mover: arrastrá cada objeto; se guarda su lugar
     const end = () => { if (!d) return; d.el.classList.remove("drag"); d = null; hmSave(); };
     sc.addEventListener("pointerup", end); sc.addEventListener("pointercancel", end); }
 }
+function overPowerInfo(reason) {   // game over: cuánto ⚡ falta para seguir avanzando en el mapa
+  let el = document.getElementById("overPow");
+  if (!el) { el = document.createElement("p"); el.id = "overPow"; el.style.cssText = "margin:2px auto 6px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;color:#bfe9ff;border:1px solid rgba(110,200,255,.5);background:rgba(110,200,255,.09);text-align:center"; ($("overLoot") || $("overNear")).after(el); }
+  el.hidden = true; if (reason === "win" || MINI_MODE_CHANCE[gameMode] == null || !GATE_ON) return;
+  const pw = shopPower(), mx = adventureProgress.maxLevel; let nl = mx + 1; if (nl > MAP_TOTAL) return;
+  const need = gateReq(nl); if (need <= pw) return;
+  const blocked = level >= nl;
+  el.innerHTML = (blocked ? "🔒 Llegaste al nivel " + level + " pero el mapa no avanza: " : "") + "el nivel " + nl + " del mapa pide <b>⚡" + need + "</b> (tenés ⚡" + pw + ", faltan " + (need - pw) + ")<br><button type=\"button\" id=\"overPowBtn\" style=\"margin-top:6px;padding:6px 14px;border-radius:9px;border:1px solid #6ec3ff;background:rgba(110,200,255,.18);color:#e6f6ff;font:inherit\">🛒 Ir a la tienda</button>";
+  el.hidden = false; const bt = document.getElementById("overPowBtn"); if (bt) bt.onclick = () => { try { window.__shop.open(); } catch (e) { } };
+}
 function chOnGameOver(reason) {
   try { plOnOver(reason); } catch (e) { }   // botin al terminar: cofre ganado + pista del proximo fondo
   const el = (() => { let e = document.getElementById("overLoot"); if (!e) { e = document.createElement("p"); e.id = "overLoot"; const n = $("overNear"); n.after(e); } return e; })();
@@ -8816,6 +8833,7 @@ function gameOver(reason = "top") {
     else if (lvGap <= 3 && gameMode !== "zen") nm = `Te faltaban ${lvGap} ${lvGap === 1 ? "línea" : "líneas"} para el nivel ${level + 1}`;
   }
   near.textContent = "🔥 " + nm; near.hidden = !nm;
+  try { overPowerInfo(reason); } catch (e) { }
   $("overText").textContent = (record ? "¡Nuevo récord! " : "") + `${score} puntos · ${lines} líneas · Nivel ${level}` + (comboCount > 1 ? ` · Combo x${comboCount}` : "") + extra;
   try { skTrack("bestScore", score, true); chOnGameOver(reason); } catch (e) { console.warn(e); }
   try { renderOverStats(); } catch (e) { }
@@ -10227,6 +10245,7 @@ function frame(t) {
       }
     }
     let base = Math.max(80, 800 * Math.pow(.96, level - 1)) * (1 + .04 * chestProfile.slowFall) * fallMulAll();   // curva suave para 100 niveles (antes llegaba al tope en el nivel 12)
+    if (curRule === "rush") base *= .77;
     if (bossActive) base = Math.max(base, 320);          // en un combate de jefe la caida no pasa de cierto limite
     if (skillMs.mirror > 0) base *= 1.9;                  // con el espejo, las piezas caen mas lento para dar tiempo
     if (skillMs.rage > 0) base *= 0.55;
@@ -11288,7 +11307,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-30 13:10";
+const BUILD_STAMP = "2026-11-30 19:05";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
@@ -11451,8 +11470,26 @@ function modsReset() {
   if (curMod) setTimeout(() => { try { showFx(curMod.icon + " " + curMod.name.toUpperCase(), "level"); } catch (e) { } }, 700);
 }
 function fallMulAll() { return (curMod && curMod.fall ? curMod.fall : 1) * (ev ? ev.def.fall : 1); }
-function scoreMulAll() { return (curMod ? curMod.mul : 1) * (ev ? ev.def.score : 1) * tetraPerkScore(); }
+// ---- Reglas especiales de nivel (modos de aventura): niveles x2/x4/x6/x8 desde el 4 ----
+const LV_RULES = { rush: { ic: "⚡", n: "Prisa", d: "las piezas caen más rápido" }, rain: { ic: "🌧️", n: "Lluvia de basura", d: "cae basura cada tanto" }, fog: { ic: "🌫️", n: "Niebla", d: "no se ve la parte de arriba" }, gold: { ic: "💰", n: "Fiebre de oro", d: "puntos ×2" } };
+const LV_ORDER = ["rush", "rain", "fog", "gold"];
+let curRule = null, ruleGame = -1, ruleAcc = 0;
+function ruleFor(lv) { if (lv < 4 || isBossLv(lv) || lv % 2 || MINI_MODE_CHANCE[gameMode] == null) return null; return LV_ORDER[((lv / 10 | 0) + (lv % 10) / 2 - 1) % 4]; }
+function ruleUi(r, say) {
+  const bw = $("boardWrap"); if (!bw) return;
+  let tag = $("ruleTag"); if (!tag) { tag = document.createElement("div"); tag.id = "ruleTag"; tag.style.cssText = "position:absolute;left:6px;top:6px;z-index:6;padding:2px 8px;border-radius:9px;font:700 11px system-ui;color:#fff;background:rgba(20,10,50,.72);border:1px solid rgba(255,255,255,.35);pointer-events:none"; bw.appendChild(tag); }
+  let fog = $("ruleFog"); if (!fog) { fog = document.createElement("div"); fog.id = "ruleFog"; fog.style.cssText = "position:absolute;left:0;right:0;top:0;height:38%;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(205,214,235,.96) 0,rgba(205,214,235,.88) 70%,rgba(205,214,235,0));backdrop-filter:blur(3px)"; bw.appendChild(fog); }
+  tag.hidden = !r; fog.hidden = r !== "fog"; if (r) tag.textContent = LV_RULES[r].ic + " " + LV_RULES[r].n;
+  if (r && say) { try { showFx(LV_RULES[r].ic + " REGLA: " + LV_RULES[r].n + " · " + LV_RULES[r].d, "level"); } catch (e) { } }
+}
+function tickRule(dt) {
+  if (ruleGame !== gameId) { ruleGame = gameId; curRule = null; ruleAcc = 0; ruleUi(null); }
+  const r = ruleFor(level); if (r !== curRule) { curRule = r; ruleAcc = 0; ruleUi(r, true); }
+  if (curRule === "rain" && !bossActive && !miniBossActive && restMs <= 0) { ruleAcc += dt; if (ruleAcc > 28000) { ruleAcc = 0; try { injectGarbage(); } catch (e) { } } }
+}
+function scoreMulAll() { return (curRule === "gold" ? 2 : 1) * (curMod ? curMod.mul : 1) * (ev ? ev.def.score : 1) * tetraPerkScore(); }
 function tickEvents(dt) {
+  try { tickRule(dt); } catch (e) { }
   if (ev) { ev.left -= dt; if (ev.left <= 0) { ev = null; renderChips(); } else if (((ev.left / 1000) | 0) !== ev.sec) { ev.sec = (ev.left / 1000) | 0; renderChips(); } }
   if (!EV_MODES.includes(gameMode) || ev || bossActive || miniBossActive || restMs > 0 || paused) return;
   evNext -= dt; if (evNext > 0) return;
