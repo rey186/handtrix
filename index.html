@@ -4108,9 +4108,9 @@ function loadAdventureProgress() {
 let adventureProgress = loadAdventureProgress();
 function saveAdventureProgress() { store.set(ADVENTURE_KEY, JSON.stringify(adventureProgress)); }
 const GATE_ON = true, GATE_FREE = 12;   // GATE_ON=false desactiva el muro de mejoras
-const SHOP_POWER_KEYS = ["relic", "magnet", "bShield", "restPlus", "scoreMul", "bDmg", "miniPower", "miniReward", "slowFall"];
+const SHOP_POWER_KEYS = ["relic", "magnet", "bShield", "restPlus", "scoreMul", "bDmg", "miniPower", "miniReward", "slowFall", "bClock", "armor", "bounty", "miniShield"];
 function shopPower() { let n = 0; try { SHOP_POWER_KEYS.forEach(k => { n += chestProfile[k] || 0; }); n += 2 * tetraStage().id; } catch (e) { } return n; }
-const gateReq = lv => lv <= GATE_FREE ? 0 : Math.ceil((lv - GATE_FREE) * 0.36);
+const gateReq = lv => lv <= GATE_FREE ? 0 : Math.ceil((lv - GATE_FREE) * 0.45);
 let gateToastAt = 0;
 function recordAdventureLevel(lv) {
   if (MINI_MODE_CHANCE[gameMode] == null) return;
@@ -5825,7 +5825,7 @@ function discoverMiniBoss(id) {
 function spawnMiniBoss(lv) {
   miniBossKind = pickMiniBossIndex(); miniBossRare = MINI_BOSSES[miniBossKind].rare;
   miniBossActive = true; miniBossLevel = lv; miniBossTookHit = false; bossActive = true;
-  discoverMiniBoss(MINI_BOSSES[miniBossKind].id); bossShield = 0; bossDmgMul = 1; bossEveryMul = 1;
+  discoverMiniBoss(MINI_BOSSES[miniBossKind].id); bossShield = chestProfile.miniShield | 0; bossDmgMul = 1; bossEveryMul = 1 + chestProfile.bClock * .05;
   diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = -2600; bossWarned = false;
   $("bossPanel").classList.remove("warn"); $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh();
   recordAdventureLevel(lv); showFx(miniBossRare ? `🌟 ¡MINIJEFE SECRETO! ${bossDef().name} · NIVEL ${lv}` : `⚠ ${bossDef().name} · ${bossDef().powerLabel} · RETO SIN DAÑO (+2 🟣)`, "level"); audio.over(); shakeBoard(); haptic([50, 35, 50]);
@@ -6712,7 +6712,7 @@ function bossSetup() {
   let boosted = false;
   if (!document.body.classList.contains("boss-preview")) {   // aplica el bonus del cofre al jefe que empieza
     boosted = bossBuff.shield > 0 || bossBuff.dmg > 1 || bossBuff.slow > 1 || bossBuff.curseRows > 0;
-    bossShield = bossBuff.shield + chestProfile.bShield; bossDmgMul = bossBuff.dmg * (1 + chestProfile.bDmg * 0.1); bossEveryMul = bossBuff.slow; bossCurseRows = bossBuff.curseRows || 0; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 };
+    bossShield = bossBuff.shield + chestProfile.bShield; bossDmgMul = bossBuff.dmg * (1 + chestProfile.bDmg * 0.1); bossEveryMul = bossBuff.slow * (1 + chestProfile.bClock * .05); bossCurseRows = bossBuff.curseRows || 0; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 };
   }
   bossActive = true; diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
   $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh(); try { audio.bossVoice(bossIdx, "spawn"); } catch (e) { }
@@ -6742,7 +6742,7 @@ function bossDefeated() {
   markBoss(bossIdx % BOSSES.length);
   const bonus = 500 * (bossIdx + 1);
   if (bossNoHit) { try { unlockAch("boss_nohit"); } catch (e) { } }
-  clearSkills(); bossKills++; try { dailyAdd("bosses", 1); } catch (e) { } score += bonus; try { const tg = tetraPerkGems(); if (tg) { chestProfile.gems += tg; saveChestProfile(); showFx("🦊 Tetra: +" + tg + " 💎", "combo"); } } catch (e) { } unlockAch("boss1"); if (bossKills >= 4) unlockAch("boss4");
+  clearSkills(); bossKills++; try { dailyAdd("bosses", 1); } catch (e) { } score += bonus; try { const tg = tetraPerkGems() + (chestProfile.bounty | 0); if (tg) { chestProfile.gems += tg; saveChestProfile(); showFx("👑 Botín: +" + tg + " 💎", "combo"); } } catch (e) { } unlockAch("boss1"); if (bossKills >= 4) unlockAch("boss4");
   showFx("JEFE DERROTADO +" + bonus, "tetris"); audio.levelUp(); try { audio.bossVoice(bossIdx, "die"); } catch (e) { } haptic([40, 40, 90]); worldPulse = Math.max(worldPulse, 1.4);
   flashScreen("rgba(255,210,61,.3)", 500);
   const arena = gameMode === "boss", bname = bossDef().name, gid = gameId;
@@ -7273,8 +7273,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 /* ================= HOGAR: escenario donde vive la mascota ================= */
 const HM_KEY = "handtrix-home-v1";
-const HM_WALL = { aurora: { n: "Aurora", c: 0, bg: "linear-gradient(180deg,#2d2182,#4b2fa3)" }, sunset: { n: "Atardecer", c: 12, cur: "g", bg: "linear-gradient(180deg,#ff9a5a,#c2417a 70%,#6a2a8a)" }, mint: { n: "Menta", c: 12, cur: "g", bg: "linear-gradient(180deg,#2fd6b8,#1b7f9c)" }, galaxy: { n: "Galaxia", c: 25, cur: "v", bg: "radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 45% 70%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 85% 60%,rgba(255,255,255,.8) 0 1px,transparent 2px),linear-gradient(180deg,#0b0638,#33176e)" } };
-const HM_RUG = { r0: { n: "Violeta", c: 0, col: ["#7a4dff", "#c9b5ff"] }, r1: { n: "Rojo", c: 8, cur: "g", col: ["#d63a4a", "#ffb3a0"] }, r2: { n: "Dorado", c: 15, cur: "v", col: ["#e0a81f", "#fff0a0"] } };
+const HM_WALL = { aurora: { n: "Aurora", c: 0, bg: "linear-gradient(180deg,#2d2182,#4b2fa3)" }, sunset: { n: "Atardecer", c: 12, cur: "g", bg: "linear-gradient(180deg,#ff9a5a,#c2417a 70%,#6a2a8a)" }, mint: { n: "Menta", c: 12, cur: "g", bg: "linear-gradient(180deg,#2fd6b8,#1b7f9c)" }, frost: { n: "Escarcha", c: 0, st: 1, bg: "radial-gradient(circle at 25% 25%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 75% 45%,rgba(255,255,255,.8) 0 1px,transparent 2px),linear-gradient(180deg,#a9e6ff,#4b8fd6 70%,#2d3f9c)" }, grove: { n: "Bosque lunar", c: 0, st: 2, bg: "radial-gradient(circle at 78% 22%,rgba(255,255,230,.95) 0 9px,transparent 10px),linear-gradient(180deg,#0f2a4a,#1e5a58 65%,#0d3b2c)" }, cosmos: { n: "Cosmos real", c: 0, st: 3, bg: "radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,#ffe9a0 0 1.5px,transparent 3px),radial-gradient(circle at 50% 75%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 60%,#ffd23d 0 1.5px,transparent 3px),linear-gradient(180deg,#1a0a4a,#6a2aa0 60%,#e0a81f)" }, galaxy: { n: "Galaxia", c: 25, cur: "v", bg: "radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 70% 20%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 45% 70%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 85% 60%,rgba(255,255,255,.8) 0 1px,transparent 2px),linear-gradient(180deg,#0b0638,#33176e)" } };
+const HM_RUG = { r0: { n: "Violeta", c: 0, col: ["#7a4dff", "#c9b5ff"] }, r1: { n: "Rojo", c: 8, cur: "g", col: ["#d63a4a", "#ffb3a0"] }, r2: { n: "Dorado", c: 15, cur: "v", col: ["#e0a81f", "#fff0a0"] }, r3: { n: "Hielo", c: 0, st: 1, col: ["#4b8fd6", "#d6f4ff"] }, r4: { n: "Aurora real", c: 0, st: 3, col: ["#7a4dff", "#4dffd0"] } };
 const HM_EX = { plant: { n: "Planta", ic: "🪴", c: 6, cur: "g", t: "m" }, lamp: { n: "Lámpara", ic: "💡", c: 8, cur: "g", t: "m" },
   sofa: { n: "Sofá", ic: "🛋️", c: 14, cur: "g", t: "m" }, pouf: { n: "Puf", ic: "🟣", c: 8, cur: "g", t: "m" }, shelf: { n: "Biblioteca", ic: "📚", c: 10, cur: "g", t: "m" }, tent: { n: "Casita", ic: "🏕️", c: 12, cur: "g", t: "m" },
   poster: { n: "Cuadro arcoíris", ic: "🖼️", c: 6, cur: "g", t: "p" }, pic1: { n: "Cuadro luna", ic: "🌙", c: 6, cur: "g", t: "p" }, pic2: { n: "Cuadro playa", ic: "🌅", c: 6, cur: "g", t: "p" }, mirror: { n: "Espejo", ic: "🪞", c: 7, cur: "g", t: "p" }, wshelf: { n: "Repisa", ic: "🚀", c: 8, cur: "g", t: "p" }, clock: { n: "Reloj", ic: "⏰", c: 7, cur: "g", t: "p" }, bunting: { n: "Banderines", ic: "🎉", c: 6, cur: "g", t: "p" }, lights: { n: "Luces", ic: "✨", c: 5, cur: "g", t: "p" },
@@ -7631,6 +7631,8 @@ function hmStageMount() { try { const s = hmSize(); hmFeet(); if (p3mount($("hmP
 function hmStageCycle() { tetraStageOverride = tetraStageOverride >= TETRA_STAGES.length - 1 ? -1 : tetraStageOverride + 1; const b = $("hmStg"); if (b) b.textContent = "👁 Etapa: " + (tetraStageOverride < 0 ? "real" : TETRA_STAGES[tetraStageOverride].name); hmStageMount(); }
 function hogarClose() { if (tetraStageOverride >= 0 && !evoBusy) { tetraStageOverride = -1; const b = $("hmStg"); if (b) b.textContent = "👁 Etapa: real"; } const h = $("hogar"); if (h) h.hidden = true; document.body.classList.remove("inhome"); clearInterval(hmT); clearInterval(hmZt); clearTimeout(hmTmo); try { hmAmb.stop(); } catch (e) { } try { menuMusicSync(); } catch (e) { } try { plUI(); } catch (e) { } }
 let hmTab = "m";
+const HM_STN = ["Cachorro", "Joven", "Guardián", "Legendario"];   // perks de Hogar: algunos objetos se desbloquean al evolucionar
+[["sofa", 1], ["tent", 1], ["mirror", 1], ["mbox", 2], ["wshelf", 2], ["skate", 2], ["rocket", 3], ["lights", 3]].forEach(([k, n]) => { HM_EX[k].st = n; });
 const HM_TH = { plant: "plant", lamp: "lamp", poster: "frame", teddy: "bear", duck: "duck", drum: "drum", blocks: "blocks", top: "top" };
 ["sofa", "pouf", "shelf", "tent", "pic1", "pic2", "mirror", "wshelf", "clock", "bunting", "rocket", "spillow", "skate", "xylo", "post", "car", "cushions", "mbox"].forEach(k => HM_TH[k] = k);
 const HM_TABS = [["w", "🎨", "Paredes"], ["r", "🟣", "Tapetes"], ["m", "🛋️", "Muebles"], ["p", "🖼️", "Pared"], ["j", "🧸", "Juguetes"]];
@@ -7640,10 +7642,10 @@ function hmDeco(keep) {
   const isOn = (kd, k) => kd === "w:" ? HM.wall === k : kd === "r:" ? HM.rug === k : !!HM.ex[k];
   const all = kd => kd === "w:" ? Object.keys(HM_WALL).map(k => ["w:", k, HM_WALL[k]]) : kd === "r:" ? Object.keys(HM_RUG).map(k => ["r:", k, HM_RUG[k]]) : Object.keys(HM_EX).map(k => ["e:", k, HM_EX[k]]);
   const tabs = HM_TABS.map(t => { const n = t[0] === "w" ? Object.keys(HM_WALL).length : t[0] === "r" ? Object.keys(HM_RUG).length : 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (hmTab === t[0] ? "on" : "") + '"><i>' + t[1] + '</i>' + t[2] + '</button>'; }).join("");
-  const cards = items().map(([kd, k, o]) => { const own = HM.own.includes(kd + k) || !o.c, on = isOn(kd, k), cu = o.cur === "v" ? "🟣" : "💎", have = o.cur === "v" ? (chestProfile.violet | 0) : chGems(), poor = !own && have < o.c, im = HM_TH[k] && HM_IMG[HM_TH[k]];
+  const cards = items().map(([kd, k, o]) => { const own = HM.own.includes(kd + k) || !o.c, on = isOn(kd, k), lk = (o.st | 0) > tetraStage().id && !HM.own.includes(kd + k) && !on, cu = o.cur === "v" ? "🟣" : "💎", have = o.cur === "v" ? (chestProfile.violet | 0) : chGems(), poor = !own && have < o.c, im = HM_TH[k] && HM_IMG[HM_TH[k]];
     const th = im ? '<img alt="" draggable="false" src="' + im + '">' : o.ic ? '<em>' + o.ic + '</em>' : '<span class="sw" style="background:' + (o.bg || (o.col ? "linear-gradient(90deg," + o.col[0] + "," + o.col[1] + ")" : "#3a2a8a")) + '"></span>';
-    const st = on ? (kd === "e:" ? "✓ Colocado" : "✓ En uso") : own ? (kd === "e:" ? "Colocar" : "Usar") : cu + " " + o.c;
-    return '<button type="button" data-k="' + kd + '" data-id="' + k + '" class="' + (on ? "sel " : "") + (poor ? "poor " : "") + (own || on ? "own" : "") + '"><div class="th">' + th + '</div><b>' + o.n + '</b><small>' + st + '</small></button>'; }).join("");
+    const st = lk ? "🔒 " + HM_STN[o.st] : on ? (kd === "e:" ? "✓ Colocado" : "✓ En uso") : own ? (kd === "e:" ? "Colocar" : "Usar") : cu + " " + o.c;
+    return '<button type="button" data-k="' + kd + '" data-id="' + k + '" class="' + (on ? "sel " : "") + (poor || lk ? "poor " : "") + (own || on ? "own" : "") + '"><div class="th">' + th + '</div><b>' + o.n + '</b><small>' + st + '</small></button>'; }).join("");
   const mine = Object.keys(HM.ex).filter(k => HM.ex[k]).length;
   chShow('<div class="hs"><h3>🛋️ Decorar</h3><div class="hs-st"><span>💎 ' + chGems() + '</span><span>🟣 ' + (chestProfile.violet | 0) + '</span><span>Comodidad ' + hmComfort() + '</span></div></div><div class="hs-tabs">' + tabs + '</div><div class="hs-grid">' + cards + '</div>' +
     '<div class="hs-act"><button type="button" data-mv>✋ Mover objetos</button><button type="button" data-rs>↺ Reordenar</button></div><p class="hs-tip">Tip: no hace falta “limpiar”: quitá un objeto tocándolo de nuevo (no pierde lo comprado) o movelo adonde quieras.</p>',
@@ -7653,6 +7655,7 @@ function hmDeco(keep) {
       b.querySelector("[data-rs]").onclick = () => { HM.pos = {}; hmSave(); hmApply(); chToast("Objetos en su lugar original"); };
       b.querySelectorAll("[data-id]").forEach(x => x.onclick = () => {
         const kind = x.dataset.k, id = x.dataset.id, src = kind === "w:" ? HM_WALL : kind === "r:" ? HM_RUG : HM_EX, o = src[id], key = kind + id, own = HM.own.includes(key) || !o.c;
+        if ((o.st | 0) > tetraStage().id && !HM.own.includes(key) && !(kind === "e:" ? HM.ex[id] : kind === "w:" ? HM.wall === id : HM.rug === id)) { chToast("🔒 Se desbloquea al evolucionar a " + HM_STN[o.st]); return; }
         if (!own) { const cur = o.cur === "v" ? "violet" : "gems", have = cur === "gems" ? chGems() : (chestProfile.violet | 0); if (have < o.c) { chToast("Te faltan " + (o.cur === "v" ? "🟣" : "💎") + ": " + have + "/" + o.c); return; } chestProfile[cur] -= o.c; saveChestProfile(); HM.own.push(key); try { refreshChestShop(); } catch (e) { } }
         if (kind === "w:") HM.wall = id; else if (kind === "r:") HM.rug = id; else HM.ex[id] = !HM.ex[id];
         hmSave(); hmApply(); hmPanel(); plSay("cuddle", 3); hmDeco(); });
@@ -7697,7 +7700,7 @@ const CHEST_BONUSES = [
 ];
 let chestSet = null, chestPicked = false, chestAfter = null;
 const CHEST_PROFILE_KEY = "handtrix-chest-relics-v1";
-function loadChestProfile() { const d = { gems: 0, relic: 0, violet: 0, miniPower: 0, miniReward: 0, magnet: 0, bShield: 0, bDmg: 0, revive: 0, restPlus: 0, scoreMul: 0, slowFall: 0 }, mx = { relic: 5, miniPower: 5, miniReward: 3, magnet: 3, bShield: 3, bDmg: 5, revive: 3, restPlus: 5, scoreMul: 5, slowFall: 5 }; try { const x = JSON.parse(store.get(CHEST_PROFILE_KEY) || "{}"); for (const k in d) d[k] = Math.max(0, Math.min(mx[k] || 1e9, x[k] | 0)); } catch { } return d; }
+function loadChestProfile() { const d = { gems: 0, relic: 0, violet: 0, miniPower: 0, miniReward: 0, magnet: 0, bShield: 0, bDmg: 0, revive: 0, restPlus: 0, scoreMul: 0, slowFall: 0, bClock: 0, armor: 0, bounty: 0, miniShield: 0 }, mx = { relic: 5, miniPower: 5, miniReward: 3, magnet: 3, bShield: 3, bDmg: 5, revive: 3, restPlus: 5, scoreMul: 5, slowFall: 5, bClock: 5, armor: 5, bounty: 3, miniShield: 3 }; try { const x = JSON.parse(store.get(CHEST_PROFILE_KEY) || "{}"); for (const k in d) d[k] = Math.max(0, Math.min(mx[k] || 1e9, x[k] | 0)); } catch { } return d; }
 let chestProfile = loadChestProfile(), bossCurseRows = 0;
 const CHEST_HISTORY_KEY = "handtrix-chest-history-v1";
 function loadChestHistory() { try { const h = JSON.parse(store.get(CHEST_HISTORY_KEY) || "[]"); return Array.isArray(h) ? h.slice(-20) : []; } catch { return []; } }
@@ -7714,7 +7717,11 @@ const SHOP_ITEMS = [
   { key: "restPlus", cur: "gems", max: 5, cost: n => 7 + n * 5, name: "Respiro extendido", color: "#7dffb0", emoji: "😮‍💨", isNew: 1, desc: n => `Los descansos entre jefes duran +${n * 12}% más${n < 5 ? ` (siguiente: +${n * 12 + 12}%)` : ""}.` },
   { key: "scoreMul", cur: "gems", max: 5, cost: n => 9 + n * 6, name: "Multiplicador de puntos", color: "#ffd23d", emoji: "💯", isNew: 1, desc: n => `+${n * 5}% de puntos en cada limpieza${n < 5 ? ` (siguiente: +${n * 5 + 5}%)` : ""}.` },
   { key: "bDmg", cur: "gems", max: 5, cost: n => 8 + n * 5, name: "Espada de neón", color: "#ff7a3d", svg: "sword", desc: n => `+${n * 10}% de daño a los jefes${n < 5 ? ` (siguiente: +${n * 10 + 10}%)` : ""}.` },
+  { key: "bClock", cur: "gems", max: 5, cost: n => 10 + n * 6, name: "Reloj de jefe", color: "#9fd8ff", emoji: "⏳", isNew: 1, desc: n => `Los jefes atacan ${n * 5}% más espaciado${n < 5 ? ` (siguiente: ${n * 5 + 5}%)` : ""}.` },
+  { key: "armor", cur: "gems", max: 5, cost: n => 11 + n * 7, name: "Armadura de pila", color: "#c0c8ff", emoji: "🛡️", isNew: 1, desc: n => `${n * 8}% de chance de desviar un ataque de jefe${n < 5 ? ` (siguiente: ${n * 8 + 8}%)` : ""}.` },
+  { key: "bounty", cur: "gems", max: 3, cost: n => 14 + n * 10, name: "Botín de jefes", color: "#ffd23d", emoji: "👑", isNew: 1, desc: n => `+${n} 💎 extra al derrotar a cada jefe${n < 3 ? ` (siguiente: +${n + 1})` : ""}.` },
   { sec: "🟣 Con monedas violetas · de los minijefes" },
+  { key: "miniShield", cur: "violet", max: 3, cost: n => 7 + n * 5, name: "Coraza violeta", color: "#c58bff", emoji: "🔮", isNew: 1, desc: n => `Cada minijefe empieza con ${n} escudo${n === 1 ? "" : "s"} para vos${n < 3 ? ` (siguiente: ${n + 1})` : ""}.` },
   { key: "miniPower", cur: "violet", max: 5, cost: n => 5 + n * 4, name: "Carga inicial", color: "#b86bff", art: "crystal", desc: n => `+${n * 10}% de poder inicial${n < 5 ? ` (siguiente: +${n * 10 + 10}%)` : ""}.` },
   { key: "miniReward", cur: "violet", max: 3, cost: n => 4 + n * 5, name: "Botín de minijefes", color: "#ff5da8", art: "bag", desc: n => `Cada minijefe te da +${n} moneda${n === 1 ? "" : "s"} extra${n < 3 ? ` (siguiente: +${n + 1})` : ""}.` },
   { key: "slowFall", cur: "violet", max: 5, cost: n => 6 + n * 4, name: "Gravedad suave", color: "#6ec3ff", emoji: "🪶", isNew: 1, desc: n => `Las piezas caen ${n * 4}% más lento${n < 5 ? ` (siguiente: ${n * 4 + 4}%)` : ""}.` },
@@ -8730,6 +8737,10 @@ function bossAttackFx(id) {
   b3hit = 1; b3lunge = 1; b3burst(id);
 }
 function bossAttack() {
+  if (chestProfile.armor && Math.random() < chestProfile.armor * .08) {   // Armadura de pila: desvía el ataque
+    bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
+    showFx("🛡️ ¡ARMADURA DESVIÓ EL ATAQUE!", "tetris"); flashScreen("rgba(192,200,255,.35)", 450); audio.ice(); b3hit = 1; renderBoss(); return;
+  }
   if (bossShield > 0) {   // el escudo del cofre bloquea el ataque
     bossShield--; bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
     showFx("🛡 ¡ESCUDO BLOQUEÓ EL ATAQUE!", "tetris"); flashScreen("rgba(110,200,255,.35)", 450); audio.ice(); b3hit = 1; renderBoss(); return;
@@ -11277,7 +11288,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-29 23:58";
+const BUILD_STAMP = "2026-11-30 13:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
