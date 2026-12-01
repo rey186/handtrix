@@ -1864,7 +1864,7 @@ body{-webkit-touch-callout:none}#board,.pad button{-webkit-touch-callout:none;-w
 #pgProfile .pf-model .pf-pet{width:100%;max-width:170px;height:auto;aspect-ratio:1}
 #pgProfile .pf-model .pf-pet canvas{width:100%!important;height:auto!important}
 #pgProfile .pf-plat{bottom:2px;width:70%;height:16px}
-#pgProfile .pf-name b{font:900 26px/1.05 system-ui,sans-serif;font-style:normal;letter-spacing:.01em;color:#fff;text-shadow:0 2px 0 #1b1470}
+#pgProfile .pf-name b{font:900 22px/1.05 system-ui,sans-serif;word-break:normal;overflow-wrap:anywhere;hyphens:none;font-style:normal;letter-spacing:.01em;color:#fff;text-shadow:0 2px 0 #1b1470}
 #pgProfile .pf-rank{font:900 11px system-ui,sans-serif;box-shadow:0 2px 0 #7a4a00}
 #pgProfile .pf-id{align-items:stretch;gap:8px}
 #pgProfile .pf-xp{width:60px;height:60px}
@@ -11324,7 +11324,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-11-30 21:10";
+const BUILD_STAMP = "2026-12-01 09:40";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
