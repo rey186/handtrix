@@ -5456,7 +5456,7 @@ async function tetraRigLoad() {
 }
 setTimeout(tetraRigLoad, 1500);
 function tetraRigBuild(g, s, T) {
-  const d = (s.rigKey === "pg" && PK_RIGG) ? PK_RIGG : (s.rigKey === "pl" && PK_RIGL) ? PK_RIGL : (s.rigKey === "pj" && PK_RIGJ) ? PK_RIGJ : (s.rigKey === "pc" && PK_RIGC) ? PK_RIGC : (s.rigKey === "j" && TETRA_RIGJ) ? TETRA_RIGJ : (s.rigKey === "c" && TETRA_RIGC) ? TETRA_RIGC : (s.rigKey === "l" && TETRA_RIGL) ? TETRA_RIGL : TETRA_RIG, mat = new T.MeshStandardMaterial({ map: d.map, normalMap: d.nmap, roughness: 0.6, metalness: 0, color: ((d === PK_RIGC || d === PK_RIGJ || d === PK_RIGG || d === PK_RIGL) ? 0xcbc6ff : 0xffffff), emissive: 0xffffff, emissiveMap: d.map, emissiveIntensity: (d === TETRA_RIGL || d === TETRA_RIGJ ? 0.1 : (d === PK_RIGC || d === PK_RIGJ || d === PK_RIGG || d === PK_RIGL) ? 0.12 : 0.42) }); mat.normalScale.set(0.6, 0.6); s.mats.push(mat);
+  const d = (s.rigKey === "pg" && PK_RIGG) ? PK_RIGG : (s.rigKey === "pl" && PK_RIGL) ? PK_RIGL : (s.rigKey === "pj" && PK_RIGJ) ? PK_RIGJ : (s.rigKey === "pc" && PK_RIGC) ? PK_RIGC : (s.rigKey === "j" && TETRA_RIGJ) ? TETRA_RIGJ : (s.rigKey === "c" && TETRA_RIGC) ? TETRA_RIGC : (s.rigKey === "l" && TETRA_RIGL) ? TETRA_RIGL : TETRA_RIG, mat = new T.MeshStandardMaterial({ map: d.map, normalMap: d.nmap, roughness: 0.6, metalness: 0, color: ((d === PK_RIGC || d === PK_RIGJ || d === PK_RIGG || d === PK_RIGL) ? pkTint(T) : 0xffffff), emissive: 0xffffff, emissiveMap: d.map, emissiveIntensity: (d === TETRA_RIGL || d === TETRA_RIGJ ? 0.1 : (d === PK_RIGC || d === PK_RIGJ || d === PK_RIGG || d === PK_RIGL) ? 0.12 : 0.42) }); mat.normalScale.set(0.6, 0.6); s.mats.push(mat);
   const bones = d.nodes.map((n, i) => { const b = new T.Bone(); b.name = "n" + i; if (n.translation) b.position.fromArray(n.translation); if (n.rotation) b.quaternion.fromArray(n.rotation); if (n.scale) b.scale.fromArray(n.scale); return b; });
   d.nodes.forEach((n, i) => (n.children || []).forEach(c => bones[i].add(bones[c])));
   const jb = d.joints.map(i => bones[i]), skel = new T.Skeleton(jb, Array.from({ length: jb.length }, (_, k) => new T.Matrix4().fromArray(d.ibm, k * 16)));
@@ -7431,8 +7431,8 @@ function hmApply() {
 }
 function hmPanel() { if (!hmOpen()) return; const p = $("hmPanel"); plUIfull(p); p.insertAdjacentHTML("beforeend", '<button type="button" class="hm-deco" data-hm="deco">🛋️ DECORAR EL HOGAR · comodidad ' + hmComfort() + '</button>'); }
 const hmOpen = () => { const h = $("hogar"); return !!(h && !h.hidden); };
-function hmSize() { const sc = $("hmScene"); const b = Math.max(92, Math.min(130, Math.round((sc ? sc.clientWidth : 360) * 0.30))); let m = 1; try { if (activePet() === "tetra" || !activePet) m = [0.75, 0.75, 1.5, 2.1][tetraStage().id] || 1; } catch (e) { } return Math.round(b * m); }
-function hmFeet(){ try { const c = $("hmPetC"); if (!c) return; const id = (activePet() === "tetra" || !activePet) ? tetraStage().id : 0; c.style.transform = "translateY(" + (hmSize() * [0.066, 0.048, 0.054, 0.031][id]).toFixed(1) + "px)"; } catch (e) { } }
+function hmSize() { const sc = $("hmScene"); const b = Math.max(92, Math.min(130, Math.round((sc ? sc.clientWidth : 360) * 0.30))); let m = 1; try { m = [0.75, 0.75, 1.5, 2.1][tetraStage().id] || 1; } catch (e) { } return Math.round(b * m * 1.25); }
+function hmFeet(){ try { const c = $("hmPetC"); if (!c) return; const id = tetraStage().id; c.style.transform = "translateY(" + (hmSize() * [0.066, 0.048, 0.054, 0.031][id]).toFixed(1) + "px)"; } catch (e) { } }
 const HM_BOWL = 72, HM_BED = 24, HM_BEDD = 0.58, HM_WATER = 62;
 const plDay = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 function plGiftAvail() { const t = plDay(); if (!PL.gift || PL.gift.d !== t) { PL.gift = { d: t, got: false }; plSave(); } return !PL.gift.got && !PL.sick; }
@@ -11345,7 +11345,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-01 11:20";
+const BUILD_STAMP = "2026-12-02 00:50";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
@@ -11752,7 +11752,7 @@ function renderHomeBadges() {
   $("progressSeasonText").textContent = c.t === 1 ? "1 premio del pase listo para reclamar." : `${c.t} premios del pase listos para reclamar.`;
   $("progressAlerts").hidden = !(c.q || c.t);
   const b = $("seasonBanner"); b.style.setProperty("--sa", th.a); b.style.setProperty("--sb", th.b);
-  $("sbName").textContent = th.name; $("sbInfo").textContent = st.t >= 10 ? "¡Completaste todos los niveles!" : `Nivel ${st.t} de 10 · tocá para ver los premios exclusivos`;
+  $("sbName").textContent = (() => { try { const rs = remoteActive(); return rs && rs.name ? String(rs.name) : th.name; } catch (e) { return th.name; } })(); $("sbInfo").textContent = st.t >= 10 ? "¡Completaste todos los niveles!" : `Nivel ${st.t} de 10 · tocá para ver los premios exclusivos`;
   $("sbDot").hidden = !c.t;
   let pb = false; try { const d = tetraData(); pb = tetraStageFor(d.xp).id > d.seen; } catch (e) { } $("pBadge").hidden = !pb;
 }
@@ -12009,8 +12009,13 @@ async function fetchSeason() {
   if (!onlineConfigured()) return;
   try { const r = await apiFetch("/season", { noAuth: true }); remoteSeason = r.season || null; try { localStorage.setItem("handtrix-season-remote-v1", JSON.stringify(remoteSeason)); } catch (e) { } applyRemoteSeason(); } catch (e) { }
 }
+// una temporada remota solo vale dentro de sus fechas; vencida (o futura) se ignora y manda la del mes
+function remoteActive() {
+  const r = remoteSeason; if (!r || !r.end || !/^\d{4}-\d{2}-\d{2}$/.test(r.end)) return null; const d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  if (r.end && /^\d{4}-\d{2}-\d{2}$/.test(r.end) && t > r.end) return null; if (r.start && /^\d{4}-\d{2}-\d{2}$/.test(r.start) && t < r.start) return null; return r;
+}
 function applyRemoteSeason() {
-  const r = remoteSeason; if (!r || !$("hsSeasonName")) return;
+  const r = remoteActive(); if (!r || !$("hsSeasonName")) return;
   const MES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"], pd = x => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x || ""); return m ? { d: +m[3], m: +m[2] - 1 } : null; };
   if (r.name) $("hsSeasonName").textContent = String(r.name).toUpperCase();
   if (r.number) $("snNum").textContent = "#" + r.number;
@@ -12019,7 +12024,7 @@ function applyRemoteSeason() {
 }
 { const _rq = renderQuests; renderQuests = function () { const v = _rq.apply(this, arguments); try { applyRemoteSeason(); } catch (e) { } return v; }; }
 { const _rs = renderSeasonPage; renderSeasonPage = function () { const v = _rs.apply(this, arguments); try { applyRemoteSeason(); } catch (e) { } return v; }; }
-{ const _sa = seasonAdd; seasonAdd = function (xp) { const m = remoteSeason && remoteSeason.xp_multiplier > 1 ? remoteSeason.xp_multiplier : 1; return _sa.call(this, Math.round(xp * m)); }; }
+{ const _sa = seasonAdd; seasonAdd = function (xp) { const rs = remoteActive(), m = rs && rs.xp_multiplier > 1 ? rs.xp_multiplier : 1; return _sa.call(this, Math.round(xp * m)); }; }
 acctRender(); fetchSeason(); googleInit();
 
 // ---------- Perfil: cuenta, estadísticas y gráficos ----------
@@ -12055,7 +12060,7 @@ function renderProfile() {
   $("pfRank").textContent = `RANGO ${rk.n} · ${rk.name}`; $("pfLv").textContent = rk.n; $("pfXpTxt").textContent = `${within}/500 XP al próximo rango`; try { $("pfXpFill").style.width = Math.round(within / 500 * 100) + "%"; } catch (e) { }
   const C = 2 * Math.PI * 15.9; $("pfRing").innerHTML = `<circle cx="18" cy="18" r="15.9" fill="rgba(10,6,40,.6)" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#pfXg)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${(C * within / 500).toFixed(1)} ${C.toFixed(1)}"/><defs><linearGradient id="pfXg"><stop offset="0" stop-color="#38e8ff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs>`;
   try { const ph = $("pfPet"); if (ph && p3mount(ph, "tetra", 300)) { try { p3.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); p3.r.setSize(300, 300, false); p3.size = 300; } catch (e) { } petPlace(.9, .94); $("pfFox").hidden = true; } else { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } } catch (e) { try { $("pfFox").hidden = false; paintFox($("pfFox"), st.id); } catch (_) { } }
-  $("pfChips").innerHTML = `<span>🦊 Tetra ${st.name}</span><span>🌟 ${th.name} · Nv ${tier.t}/10</span><span>🔥 Racha ${streakNow()} d</span>`;
+  $("pfChips").innerHTML = `<span>🦊 Tetra ${st.name}</span><span>🌟 ${(remoteActive() && remoteActive().name) || th.name} · Nv ${tier.t}/10</span><span>🔥 Racha ${streakNow()} d</span>`;
   const sc = getScores(), bestBy = {}; sc.forEach(e => { bestBy[e.mode] = Math.max(bestBy[e.mode] || 0, e.score || 0); });
   const bestAll = Math.max(career.best || 0, ...Object.values(bestBy), 0), stars = starsTotal(), ach = Object.keys(achState).filter(k => ACHIEVEMENTS[k]).length, achN = Object.keys(ACHIEVEMENTS).length, bosses = adventureProgress.bosses.length;
   const PFI = {"Partidas": "<path d=\"M7 9h10a4 4 0 0 1 4 4v2a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-2a4 4 0 0 1 4-4zM8 11.5v3M6.5 13h3M16 12.5h.01M18 14.5h.01\"/>", "Líneas": "<path d=\"M3 7h18M3 12h18M3 17h18M7 5v14M13 5v14\"/>", "Récord": "<path d=\"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6\"/>", "Jefes": "<path d=\"M5 5l3 4M19 5l-3 4M6 10c0-3 3-5 6-5s6 2 6 5v4c0 4-3 7-6 7s-6-3-6-7zM9 12l2 1-2 1zM15 12l-2 1 2 1z\"/>", "Mapa": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14\"/>", "Estrellas": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>"}; const tiles = [["🎮", pfFmt(career.games), "Partidas", "#38e8ff"], ["📏", pfFmt(career.totalLines), "Líneas", "#4dff9a"], ["🏆", pfFmt(bestAll), "Récord", "#ffd23d"], ["👹", bosses + "/10", "Jefes", "#ff4a4a"], ["🗺️", adventureProgress.maxLevel + "/" + MAP_TOTAL, "Mapa", "#9b6bff"], ["⭐", pfFmt(stars), "Estrellas", "#ff8a1f"]];
@@ -12103,7 +12108,7 @@ safeClick("pfCode", () => $("acctShow").click());
 safeClick("pfLogin", async () => { await $("acctLogin").onclick(); renderProfile(); });
 
 // ---------- Pinki: segunda mascota (conejita verde y lila, mejor amiga de Tetra) ----------
-var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC"];
+var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC", "pinkiHost", "cfgTetra", "evoHost"];
 var PINKI_UNLOCK_LEVEL = 1;   // poné 21 para que se desbloquee al llegar al Reino Violeta (donde conoció a Tetra)
 function activePet() { try { if (!PET_KEY) return "tetra"; return localStorage.getItem(PET_KEY) === "pinki" && pinkiUnlocked() ? "pinki" : "tetra"; } catch (e) { return "tetra"; } }
 function pinkiUnlocked() { try { return adventureProgress.maxLevel >= PINKI_UNLOCK_LEVEL; } catch (e) { return true; } }
@@ -12233,6 +12238,7 @@ function shareCard() {
 { const _tls = tetraLookSave; tetraLookSave = function () { const r = _tls.apply(this, arguments); try { cloudSoon(3000); } catch (e) { } return r; }; }
 // ---- Colores de Pinki (se compran con gemas) ----
 var PINKI_SKIN_KEY = "handtrix-pinki-skin-v1";
+function pkTint(T) { try { const sk = pinkiSkinDef(); if (!sk || sk.id === "lila") return 0xcbc6ff; return new T.Color(sk.p[0]).lerp(new T.Color(0xffffff), .35).getHex(); } catch (e) { return 0xcbc6ff; } }
 var PINKI_SKINS = [
   { id: "lila", name: "Lila clásico", price: 0, p: [0xb894ff, 0x8a63e8, 0x5fe08a], c: "#b894ff" },
   { id: "menta", name: "Menta", price: 10, p: [0x7ff0c0, 0x3fbf8a, 0xb894ff], c: "#7ff0c0" },
@@ -12254,7 +12260,7 @@ function pinkiSkinsRender() {
     b.onclick = () => { try {
       const o = pinkiSkinData();
       if (!own) { if (chestProfile.gems < sk.price) return; chestProfile.gems -= sk.price; saveChestProfile(); o.owned.push(sk.id); try { unlockAch("pinki_look"); } catch (e) { } }
-      o.cur = sk.id; pinkiSkinSave(o); mountTetra(); try { $("pinkiHost").hidden = false; p3mount($("pinkiHost"), "pinki", 150) && (p3.root.scale.setScalar(.85), p3.root.position.y = .05); } catch (e) { } pinkiSkinsRender(); audio.power();
+      o.cur = sk.id; pinkiSkinSave(o); mountTetra(); try { $("pinkiHost").hidden = false; p3mount($("pinkiHost"), "tetra", 150) && petPlace(.9, .94); } catch (e) { } pinkiSkinsRender(); audio.power();
     } catch (e) { console.error(e); } };
     row.appendChild(b); box.appendChild(row);
   });
@@ -12350,7 +12356,7 @@ Object.assign(ACHIEVEMENTS, {
     $("petSub").textContent=pk?"Pinki, la conejita del Reino Violeta y mejor amiga de Tetra.":"Todo sobre Tetra: evolución, ventajas y vestuario.";
     document.querySelectorAll("#petSel button").forEach(b=>b.classList.toggle("on",b.dataset.pet===v));
     if(pk){
-      const h=$("pinkiHost"); try{ h.hidden=false; if(p3mount(h,"pinki",150)){p3.root.scale.setScalar(.85);p3.root.position.y=.05;} else h.hidden=true; }catch(e){ try{h.hidden=true}catch(e2){} }
+      const h=$("pinkiHost"); try{ h.hidden=false; if(p3mount(h,"tetra",150)){petPlace(.9,.94);} else h.hidden=true; }catch(e){ try{h.hidden=true}catch(e2){} }
       try{bondRender()}catch(e){} try{pinkiSkinsRender()}catch(e){} const on=activePet()==="pinki"; const b=$("pinkiPick"); b.textContent=on?"✔ Acompañando":"Elegir a Pinki"; b.disabled=on;
     } else { try{ renderPetPage(); }catch(e){} }
   }
