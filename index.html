@@ -5420,6 +5420,26 @@ async function tetraGlbLoad() {
 }
 setTimeout(tetraGlbLoad, 1800);
 
+// ---- Jefes en 3D (GLB estaticos de Meshy): si cargan, reemplazan a la figura armada con codigo; si fallan, queda la de siempre ----
+const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb" }, BOSS_GLB = {};
+async function glbStatic(url) {
+  const T = THREE, buf = await (await fetch(url)).arrayBuffer(), dv = new DataView(buf);
+  const jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), bin = new Uint8Array(buf, 20 + jl + 8);
+  const acc = i => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], o = (v.byteOffset || 0) + (a.byteOffset || 0), n = { SCALAR: 1, VEC2: 2, VEC3: 3 }[a.type], C = a.componentType === 5125 ? Uint32Array : Float32Array; return new C(bin.buffer.slice(bin.byteOffset + o, bin.byteOffset + o + a.count * n * C.BYTES_PER_ELEMENT)); };
+  const p = J.meshes[0].primitives[0], geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.BufferAttribute(acc(p.attributes.POSITION), 3)); geo.setAttribute("normal", new T.BufferAttribute(acc(p.attributes.NORMAL), 3)); geo.setAttribute("uv", new T.BufferAttribute(acc(p.attributes.TEXCOORD_0), 2)); geo.setIndex(new T.BufferAttribute(acc(p.indices), 1));
+  const tex = async (i, srgb) => { const v = J.bufferViews[J.images[i].bufferView], o = v.byteOffset || 0, url = URL.createObjectURL(new Blob([bin.slice(o, o + v.byteLength)], { type: "image/jpeg" })), im = new Image(); im.src = url; await im.decode(); const t = new T.Texture(im); t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t; };
+  geo.computeBoundingBox(); return { geo, map: await tex(0, true), nmap: await tex(1, false) };
+}
+async function bossGlbLoadAll() {
+  for (const k of Object.keys(BOSS_GLB_FILES)) {
+    if (BOSS_GLB[k]) continue;
+    try { BOSS_GLB[k] = await glbStatic(BOSS_GLB_FILES[k]); } catch (e) { console.warn("boss glb", k, e); continue; }
+    try { if (b3 && b3.root && bossActive && !miniBossActive && (bossIdx % BOSSES.length) === +k) b3set(); } catch (e) { }
+  }
+}
+setTimeout(bossGlbLoadAll, 5000);
+
 let TETRA_RIG = null, TETRA_RIGJ = null, TETRA_RIGC = null, TETRA_RIGL = null, PK_RIGC = null, PK_RIGJ = null, PK_RIGG = null, PK_RIGL = null;
 async function rigParse(url) {
   try {
@@ -5960,9 +5980,23 @@ function b3mat(color, extra) {
   const m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, metalness: 0.5, roughness: 0.3, flatShading: true, ...extra });
   b3.mats.push(m); return m;
 }
+function b3buildGlb(kind, color, g) {   // jefe 3D de Meshy: modelo rigido + animacion en codigo (flota, gira hacia tus piezas, se inclina al enojarse)
+  const s = b3, D = BOSS_GLB[kind], T = THREE, bb = D.geo.boundingBox, hgt = bb.max.y - bb.min.y, k = 5.0 / hgt;
+  const aura = new T.Sprite(new T.SpriteMaterial({ map: b3glowTexture(), color, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
+  aura.scale.setScalar(7.5); aura.position.z = -1.2; g.add(aura); s.aura = aura; s.extra.push(aura.material);
+  const mat = new T.MeshStandardMaterial({ map: D.map, normalMap: D.nmap, normalScale: new T.Vector2(.6, .6), roughness: .55, metalness: .1, emissive: 0xffffff, emissiveMap: D.map, emissiveIntensity: .28, side: T.DoubleSide });
+  mat.userData = { em: 0xffffff, ei: .28 }; s.mats.push(mat);
+  const mesh = new T.Mesh(D.geo, mat), fig = new T.Group(); mesh.scale.setScalar(k); mesh.position.set(-(bb.max.x + bb.min.x) / 2 * k, -(bb.max.y + bb.min.y) / 2 * k, -(bb.max.z + bb.min.z) / 2 * k); fig.add(mesh); g.add(fig);
+  mesh.frustumCulled = false;
+  return { g, upd(t, rg) {
+    fig.rotation.y = Math.sin(t * .55) * .35 + s.look * .3; fig.rotation.x = Math.sin(t * 1.1) * .04 + rg * .12; fig.rotation.z = Math.sin(t * .8) * .03 * (kind === 1 ? 2.2 : 1);
+    fig.position.y = Math.sin(t * 1.6) * .1; fig.scale.setScalar(1 + rg * .05 * Math.sin(t * 12));
+  } };
+}
 function b3build(kind, color) {
   const s = b3, g = new THREE.Group(), P = Math.PI, base = b3mat(color);
   s.pupils = [];
+  if (BOSS_GLB[kind]) { try { return b3buildGlb(kind, color, g); } catch (e) { console.warn("b3buildGlb", e); } }
   // aura de luz detras del jefe
   const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: b3glowTexture(), color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
   aura.scale.setScalar(7.5); aura.position.z = -1.2; g.add(aura); s.aura = aura; s.extra.push(aura.material);
@@ -11345,7 +11379,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-02 00:50";
+const BUILD_STAMP = "2026-12-02 01:25";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
