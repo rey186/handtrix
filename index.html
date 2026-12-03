@@ -711,6 +711,8 @@
   .br-chip { --bc:#888; position:relative; aspect-ratio:1; min-width:0; display:grid; place-items:center; font:inherit; font-size:22px; border-radius:13px; cursor:pointer; color:#fff; padding:0;
     border:1px solid color-mix(in srgb,var(--bc) 50%,transparent); background:linear-gradient(160deg,rgba(34,24,70,.9),rgba(10,8,34,.92)); }
   .br-chip.on { border-color:#ffe27a; box-shadow:0 0 0 1px #ffe27a, 0 0 16px color-mix(in srgb,var(--bc) 70%,transparent); background:radial-gradient(circle,color-mix(in srgb,var(--bc) 35%,transparent),rgba(10,8,34,.92) 75%); }
+  @keyframes rmPulse { 50% { transform:scale(1.04); box-shadow:0 0 22px rgba(255,170,60,.7); } }
+  .btn.big.pulse { animation:rmPulse 1.1s ease-in-out infinite; }
   .br-ic3 { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
   .br-av .br-ic3 { border-radius:50%; }
   .br-chip:has(.br-ic3) { overflow:hidden; }
@@ -4133,7 +4135,7 @@ function mapMilestone(lv) {
   if (lv % 10 !== 0 || lv > MAP_TOTAL) return; const ms = adventureProgress.ms || (adventureProgress.ms = []); if (ms.includes(lv)) return;
   ms.push(lv); const k = lv / 10, g = 4 + k * 2, v = k >= 3 ? k : 0;
   chestProfile.gems += g; chestProfile.violet = (chestProfile.violet | 0) + v; saveChestProfile(); saveAdventureProgress();
-  try { showFx("🏆 HITO NIVEL " + lv + ": +" + g + " 💎" + (v ? " +" + v + " 🟣" : ""), "combo"); audio.levelUp(); haptic([60, 40, 60, 40, 120]); } catch (e) { }
+  try { showFx("🏆 HITO NIVEL " + lv + ": +" + g + " 💎" + (v ? " +" + v + " 🟣" : ""), "combo"); audio.levelUp(); haptic([60, 40, 60, 40, 120]); setTimeout(() => plCelebrate("milestone", 5, 3400), 600); } catch (e) { }
 }
 // Estrellas por nivel: 3 = pila baja (≤8 filas) y sin golpes de jefe, 2 = pila ≤13, 1 = completado
 let lvlPeak = 0, lvlHit = false;
@@ -5226,6 +5228,7 @@ function landingImpact() {
 function hudSet(id, v) { const e = $(id), t = String(v); if (e.textContent !== t) e.textContent = t; }   // no tocar el DOM si el valor no cambio
 function updateHud() {
   refreshMission(); try { renderNextBoss(true); } catch (e) { }
+  if (running && !over && gameBest > 500 && score > gameBest && !recLiveDone) { recLiveDone = true; try { showFx("🏆 ¡NUEVO RÉCORD!", "combo"); audio.levelUp(); haptic([40, 30, 80]); plCelebrate("recordLive", 5, 3200); } catch (e) { } }
   hudSet("score", score); hudSet("level", level);
   hudSet("lines", gameMode === "sprint" ? `${lines}/${SPRINT_LINES}` : lines);
   hudSet("best", Math.max(best, score).toLocaleString("es-AR"));
@@ -6825,7 +6828,7 @@ function bossHit(cleared, spin, perfect) {
   if (bossHp <= 0) bossDefeated(); else renderBoss();
 }
 function bossDefeated() {
-  try { skTrack("bosses", 1); } catch (e) { }
+  try { skTrack("bosses", 1); petReact("cheer"); } catch (e) { }
   if (miniBossActive) { defeatMiniBoss(); return; }
   if (BOSS_LEVEL_MODES.includes(gameMode)) { markAdventureEncounter("boss", level); if (isBossLv(level) && level <= 100) worldWinLv = level; }
   markBoss(bossIdx % BOSSES.length);
@@ -7239,7 +7242,7 @@ const PL_L = {
   boss: ["¡Cuidado, apareció un jefe!", "Uh… ese se ve fuerte", "Tranqui, yo confío en vos"], bossB: ["¡Vamos, a darle!", "¡Un jefe no es nada para vos!"], bossDead: ["¡LO DERROTASTE! 🏆", "¡Jefe vencido! Sos increíble", "¡Sabía que podías!"],
   danger: ["¡Se está llenando!", "Ay ay ay… ¡aguantá!", "¡Arriba, rápido!"], dangerS: ["Respirá hondo, lo tenés controlado", "Calma, calma…"], relief: ["Uf, zafamos", "Qué alivio…", "Eso estuvo cerca"],
   level: ["¡Subimos de nivel!", "¡Nivel nuevo! Esto se pone bueno", "¡Cada vez más rápido!"],
-  overBad: ["No pasa nada, la próxima sale mejor", "Ay… igual lo hiciste bien", "Fue un buen intento. ¿Otra?"], overGood: ["¡Qué partidón!", "¡Eso estuvo genial!", "¡Estoy orgullosa de vos!"], record: ["¡NUEVO RÉCORD! 🎉", "¡Rompiste tu récord! ¡Increíble!"],
+  overBad: ["No pasa nada, la próxima sale mejor", "Ay… igual lo hiciste bien", "Fue un buen intento. ¿Otra?"], overGood: ["¡Qué partidón!", "¡Eso estuvo genial!", "¡Estoy orgullosa de vos!"], record: ["¡NUEVO RÉCORD! 🎉", "¡Rompiste tu récord! ¡Increíble!"], recordLive: ["¡Récord roto! Seguí así 🏆", "¡Pasaste tu mejor marca!", "¡Estás en tu mejor partida!"], milestone: ["¡Hito logrado! 🏆", "¡Qué nivel! Estoy orgullosa", "¡Otro hito para la colección!"], rematch: ["¡Revancha! Esta vez sí 💪", "Vamos de nuevo, con ⚡ de ventaja"],
   feed: ["¡Ñam! Gracias 😋", "¡Qué rico!", "Mmm, justo lo que necesitaba"], full: ["Estoy llena, gracias", "No puedo más 😅"], cuddle: ["Me encantan tus mimos 💛", "Jiji, me hacés cosquillas", "Qué cariñoso/a sos"], cuddleMax: ["Ya estoy re contenta, dejame un ratito"],
   play: ["¡Sí, a jugar! 🎾", "¡Qué divertido!", "¡Otra vez, otra vez!"], tired: ["Estoy cansada para jugar…", "Dejame descansar un poco 😴"],
   sleepy: ["Zzz… zzz…", "5 minutitos más…"], wakeG: ["Mmm… ¿ya es hora?", "Me despertaste… pero igual te quiero"],
@@ -7259,6 +7262,7 @@ function plBubble(txt, pr, ms) {   // un solo canal de mensajes: el globo .tip q
   else { const h = $("tetraHost") && !$("tetraHost").hidden ? $("tetraHost") : null; if (!h) return; let tp = h.querySelector(".tip"); if (!tp) { tp = document.createElement("div"); tp.className = "tip"; h.appendChild(tp); } tp.textContent = txt; tipSide(h, tp); clearTimeout(h._t); h._t = setTimeout(() => tp.remove(), ms); }
   plSayAt = now + ms; plSayPr = pr;
 }
+function plCelebrate(k, pr, ms, txt) { try { petReact("cheer"); if (p3 && p3.root) p3.root.userData.hop = p3.t; if (txt) plBubble(txt, pr || 4, ms); else plSay(k, pr || 4, ms); } catch (e) { } }
 function plSay(k, pr, ms) { try { const l = plLine(k); if (l) plBubble(l, pr || 1, ms); } catch (e) { } }
 function plMoodKey() { if (PL.sick) return "sick"; if (plAsleep()) return "sleep"; if (PL.sat < 25) return "hungry"; if (PL.mood >= 75) return "happy"; if (PL.mood < 35) return "sad"; return "ok"; }
 function plTraits() {
@@ -8861,7 +8865,7 @@ function bossAttack() {
   if (collide(cur.m, cur.x, cur.y) && !reviveTry()) gameOver();
   renderBoss();
 }
-let revivedThisGame = false;
+let revivedThisGame = false, recLiveDone = false, rematchAt = 0;
 function reviveTry() {
   if (chestProfile.revive <= 0 || over || revivedThisGame) return false;
   revivedThisGame = true;
@@ -8893,7 +8897,7 @@ function gameOver(reason = "top") {
   if (gameMode === "daily") {
     const d = dailyData(), rec = score > d.best;
     d.best = Math.max(d.best, score); d.plays++; store.set(DAILYKEY, JSON.stringify(d));
-    const k = bumpStreak();
+    const k = bumpStreak(); if ([3, 7, 14, 30, 60, 100].includes(k)) setTimeout(() => plCelebrate("", 6, 4200, "🔥 ¡Racha de " + k + " días! No la sueltes"), 1200);
     extra = (rec ? " · ¡Mejor del día!" : ` · Mejor de hoy ${d.best}`) + ` · Racha ${k} ${k === 1 ? "día" : "días"}`;
   }
   updateHud();
@@ -8916,6 +8920,7 @@ function gameOver(reason = "top") {
     else if (lvGap <= 3 && gameMode !== "zen") nm = `Te faltaban ${lvGap} ${lvGap === 1 ? "línea" : "líneas"} para el nivel ${level + 1}`;
   }
   near.textContent = "🔥 " + nm; near.hidden = !nm;
+  { const pa = $("playAgain"); if (pa) { if (nm && reason !== "win") { rematchAt = Date.now(); pa.textContent = "🔁 REVANCHA · ⚡25% de ventaja"; pa.classList.add("pulse"); } else { rematchAt = 0; pa.textContent = "▶ OTRA VEZ"; pa.classList.remove("pulse"); } } }
   try { overPowerInfo(reason); } catch (e) { }
   $("overText").textContent = (record ? "¡Nuevo récord! " : "") + `${score} puntos · ${lines} líneas · Nivel ${level}` + (comboCount > 1 ? ` · Combo x${comboCount}` : "") + extra;
   try { skTrack("bestScore", score, true); chOnGameOver(reason); } catch (e) { console.warn(e); }
@@ -8930,7 +8935,7 @@ function gameOver(reason = "top") {
 }
 function reset() {
   restMs = 0; try { skReset(); } catch (e) { }
-  revivedThisGame = false;
+  revivedThisGame = false; recLiveDone = false;
   setTimeout(() => { try { tetraGameSay("¡Vamos!", true); } catch (e) { } }, 300);
   setTimeout(() => { try { b3prewarm(); } catch (e) { } }, 1500);
   grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
@@ -8955,7 +8960,7 @@ function reset() {
   $("boardWrap").classList.toggle("mirror", false);
   $("boardWrap").classList.remove("board-flash", "shake");
   document.body.style.filter = "";
-  updateHud(); drawHold(); spawn(); running = true; if (chestProfile.relic || chestProfile.miniPower) { power = Math.min(100, chestProfile.relic * 5 + chestProfile.miniPower * 10); renderPower(); }
+  updateHud(); drawHold(); spawn(); running = true; if (rematchAt && Date.now() - rematchAt < 120000) { rematchAt = 0; try { power = Math.max(power, 25); renderPower(); showFx("🔁 REVANCHA: ⚡ +25%", "combo"); setTimeout(() => plCelebrate("rematch", 4, 2600), 900); } catch (e) { } } else rematchAt = 0; if (chestProfile.relic || chestProfile.miniPower) { power = Math.max(power, Math.min(100, chestProfile.relic * 5 + chestProfile.miniPower * 10)); renderPower(); }
   $("menu").hidden = true;
   $("menuMain").hidden = false; $("menuOver").hidden = true;
   showPage("home"); showLogoTitle();
@@ -11230,6 +11235,7 @@ $("playAgain").onclick = () => {
   if (document.body.classList.contains("nocam")) { audio.init(); reset(); } else launch(false);   // si jugabas sin camara, no la pide
 };
 $("backMenu").onclick = () => {
+  rematchAt = 0;
   $("menuOver").hidden = true; $("menuHelp").hidden = true; $("menuAch").hidden = true; $("menuCareer").hidden = true; $("menuBosses").hidden = true; $("menuAdmin").hidden = true; $("menuScores").hidden = true; $("menuMain").hidden = false;
   showPage("home"); showLogoTitle();
 };
@@ -11390,7 +11396,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-02 21:40";
+const BUILD_STAMP = "2026-12-02 22:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
