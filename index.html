@@ -6844,7 +6844,7 @@ function bossDefeated() {
   bossChestPending = true; bossActive = false; b3dying = .9; renderBoss();                      // el jefe explota
   if (!b3raf && b3 && !reduceMotion) b3raf = requestAnimationFrame(b3loop); else if (reduceMotion) { b3dying = 0; renderBoss(); }
   audio.refresh(); if (arena) bossIdx++;
-  setTimeout(() => { if (gid === gameId) openChest(bname, () => { bossChestPending = false; if (arena && Math.random() < .22) { pendingBossEncounters.unshift({ kind: "mini", level: Math.max(2, bossKills * 2) }); pendingBossEncounters.push({ kind: "arenaBoss" }); startNextBossEncounter(); } else if (arena) { bossSetup(); bossAtkAcc = -4000; } else { startRest(restBoss()); startNextBossEncounter(); } }); }, reduceMotion ? 200 : 1000);   // arena: respiro de 4 s antes del siguiente
+  setTimeout(() => { if (gid === gameId) openChest(bname, () => { bossChestPending = false; if (weeklyWin) { gameOver("win"); return; } if (arena && Math.random() < .22) { pendingBossEncounters.unshift({ kind: "mini", level: Math.max(2, bossKills * 2) }); pendingBossEncounters.push({ kind: "arenaBoss" }); startNextBossEncounter(); } else if (arena) { bossSetup(); bossAtkAcc = -4000; } else { startRest(restBoss()); startNextBossEncounter(); } }); }, reduceMotion ? 200 : 1000);   // arena: respiro de 4 s antes del siguiente
 }
 function spawnLevelBoss(lv = level) {
   miniBossActive = false; bossIdx = Math.max(0, lv / 10 - 1);
@@ -8914,7 +8914,7 @@ function gameOver(reason = "top") {
   $("menuCareer").hidden = true; $("menuBosses").hidden = true;
   $("menuOver").hidden = false;
   $("menuTitle").classList.remove("logo"); $("menuSub").hidden = $("menuTag").hidden = true;
-  $("menuTitle").textContent = reason === "win" ? "¡SPRINT COMPLETO!" : (gameMode === "time" || gameMode === "daily") && timeLeft <= 0 ? "¡TIEMPO!" : "FIN DEL JUEGO";
+  $("menuTitle").textContent = reason === "win" && weeklyWin ? "👑 ¡FELICIDADES!" : reason === "win" ? "¡SPRINT COMPLETO!" : (gameMode === "time" || gameMode === "daily") && timeLeft <= 0 ? "¡TIEMPO!" : "FIN DEL JUEGO";
   const near = $("overNear"); let nm = "";
   if (reason !== "win") {
     const lvGap = 10 - (lines % 10);
@@ -8925,6 +8925,8 @@ function gameOver(reason = "top") {
   near.textContent = "🔥 " + nm; near.hidden = !nm;
   { const pa = $("playAgain"); if (pa) { if (nm && reason !== "win") { rematchAt = Date.now(); pa.textContent = "🔁 REVANCHA · ⚡25% de ventaja"; pa.classList.add("pulse"); } else { rematchAt = 0; pa.textContent = "▶ OTRA VEZ"; pa.classList.remove("pulse"); } } }
   try { overPowerInfo(reason); } catch (e) { }
+  if (reason === "win" && weeklyWin) { near.textContent = "👑 ¡Venciste a " + weeklyWin.name + ", el jefe de la semana! " + (weeklyWin.first ? "+" + weeklyWin.g + " 💎 +" + weeklyWin.v + " 🟣" : "(premio ya cobrado)"); near.hidden = false; }
+  const wkw = reason === "win" && weeklyWin ? weeklyWin : null; weeklyWin = null;
   $("overText").textContent = (record ? "¡Nuevo récord! " : "") + `${score} puntos · ${lines} líneas · Nivel ${level}` + (comboCount > 1 ? ` · Combo x${comboCount}` : "") + extra;
   try { skTrack("bestScore", score, true); chOnGameOver(reason); } catch (e) { console.warn(e); }
   try { renderOverStats(); } catch (e) { }
@@ -8938,7 +8940,7 @@ function gameOver(reason = "top") {
 }
 function reset() {
   restMs = 0; try { skReset(); } catch (e) { }
-  revivedThisGame = false; recLiveDone = false;
+  revivedThisGame = false; recLiveDone = false; weeklyWin = null;
   setTimeout(() => { try { tetraGameSay("¡Vamos!", true); } catch (e) { } }, 300);
   setTimeout(() => { try { b3prewarm(); } catch (e) { } }, 1500);
   grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
@@ -10871,7 +10873,7 @@ $("calSkip").onclick = () => finishCalibration(true);
 
 // ---------- Jefe de la semana: un jefe con modificador y premio una vez por semana ----------
 const WK_KEY = "handtrix-weekly-v1", WK_MODS = [{ n: "BLINDADO", d: "+50% de vida", hp: 1.5, ev: 1 }, { n: "FURIOSO", d: "ataca 30% más rápido", hp: 1, ev: .7 }, { n: "TITÁN", d: "+25% vida y +15% velocidad", hp: 1.25, ev: .85 }];
-let weeklyRun = false;
+let weeklyRun = false, weeklyWin = null;
 function wkWeek() { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2024, 0, 1)) / (7 * 864e5)); }
 function wkBoss() { let el = 3; try { el = Math.max(3, Math.min(BOSSES.length, 3 + Math.floor((adventureProgress.maxLevel | 0) / 10))); } catch (e) { } return (wkWeek() * 7 + 3) % el; }   // solo jefes acordes a tu avance
 function wkDone() { try { const o = JSON.parse(localStorage.getItem(WK_KEY) || "{}"); return o.w === wkWeek() && o.done; } catch (e) { return false; } }
@@ -10879,8 +10881,9 @@ function wkDaysLeft() { const d = new Date(), dow = (d.getDay() + 6) % 7; return
 function wkReward() { const m = WK_MODS[wkWeek() % WK_MODS.length]; return { g: 10 + Math.round((m.hp - 1) * 10) + (m.ev < 1 ? 4 : 0), v: 3 }; }
 function wkRender() { try { const b = $("weeklyBanner"); if (!b) return; const i = wkBoss(), m = WK_MODS[wkWeek() % WK_MODS.length], r = wkReward(); $("wbName").innerHTML = BOSSES[i].name + " · " + m.n; $("wbInfo").textContent = wkDone() ? "✅ Premio cobrado · nuevo jefe en " + wkDaysLeft() + " d" : m.d + " · 🎁 " + r.g + "💎 + " + r.v + "🟣 · " + wkDaysLeft() + " d"; b.classList.toggle("done", !!wkDone()); } catch (e) { } }
 function wkOnKill() {
-  if (!weeklyRun || wkDone() || gameMode !== "boss" || bossKills !== 0 || bossIdx % BOSSES.length !== wkBoss()) return;
-  const r = wkReward(); weeklyRun = false;
+  if (!weeklyRun || gameMode !== "boss" || bossKills !== 0 || bossIdx % BOSSES.length !== wkBoss()) return;
+  const r = wkReward(), first = !wkDone(); weeklyRun = false; weeklyWin = { name: BOSSES[bossIdx % BOSSES.length].name, g: first ? r.g : 0, v: first ? r.v : 0, first };
+  if (!first) return;
   try { localStorage.setItem(WK_KEY, JSON.stringify({ w: wkWeek(), done: 1 })); } catch (e) { }
   chestProfile.gems += r.g; chestProfile.violet = (chestProfile.violet | 0) + r.v; try { saveChestProfile(); } catch (e) { }
   try { showFx("👑 JEFE DE LA SEMANA: +" + r.g + " 💎 +" + r.v + " 🟣", "combo"); haptic([60, 40, 120]); setTimeout(() => plCelebrate("", 6, 3600, "¡Jefe de la semana vencido! 👑"), 900); } catch (e) { }
@@ -11417,7 +11420,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-02 22:40";
+const BUILD_STAMP = "2026-12-02 23:05";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
