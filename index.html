@@ -5432,7 +5432,7 @@ async function tetraGlbLoad() {
 setTimeout(tetraGlbLoad, 1800);
 
 // ---- Jefes en 3D (GLB estaticos de Meshy): si cargan, reemplazan a la figura armada con codigo; si fallan, queda la de siempre ----
-const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb" }, BOSS_GLB = {};
+const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb", 5: "./boss_espejo.glb" }, BOSS_GLB = {};
 async function glbStatic(url) {
   const T = THREE, buf = await (await fetch(url)).arrayBuffer(), dv = new DataView(buf);
   const jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), bin = new Uint8Array(buf, 20 + jl + 8);
@@ -5994,7 +5994,7 @@ function b3mat(color, extra) {
   b3.mats.push(m); return m;
 }
 function b3buildGlb(kind, color, g) {   // jefe 3D de Meshy: modelo rigido + animacion en codigo (flota, gira hacia tus piezas, se inclina al enojarse)
-  const s = b3, D = BOSS_GLB[kind], T = THREE, bb = D.geo.boundingBox, hgt = bb.max.y - bb.min.y, k = 5.0 / hgt;
+  const s = b3, D = BOSS_GLB[kind], T = THREE, bb = D.geo.boundingBox, hgt = bb.max.y - bb.min.y, wid = bb.max.x - bb.min.x, k = Math.min(5.0 / hgt, 5.3 / wid);   // cabe en alto y en ancho
   const aura = new T.Sprite(new T.SpriteMaterial({ map: b3glowTexture(), color, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
   aura.scale.setScalar(7.5); aura.position.z = -1.2; g.add(aura); s.aura = aura; s.extra.push(aura.material);
   const mat = new T.MeshStandardMaterial({ map: D.map, normalMap: D.nmap, normalScale: new T.Vector2(.6, .6), roughness: .55, metalness: .1, emissive: 0xffffff, emissiveMap: D.map, emissiveIntensity: .28, side: T.DoubleSide });
@@ -8200,7 +8200,7 @@ $("chestOk").onclick = () => {
 };
 
 // ---------- Album de jefes ----------
-const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "😈", "🐙", "🪞", "⛈️", "🌌", "🌑", "👹"];
+const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "😈", "🐙", "<img class=\"br-ic3\" src=\"./boss_espejo_ic.webp\" alt=\"\">", "⛈️", "🌌", "🌑", "👹"];
 try { if (!localStorage.getItem("handtrix-boss-v2")) { const a = JSON.parse(localStorage.getItem("tetris-manos-bosses") || "[]"); if (Array.isArray(a) && a.includes(5)) { a[a.indexOf(5)] = 9; localStorage.setItem("tetris-manos-bosses", JSON.stringify(a)); } localStorage.setItem("handtrix-boss-v2", "1"); } } catch (e) { }
 let albumAll = false;
 function bossSeen() { try { const a = JSON.parse(store.get(BOSSKEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
@@ -11420,7 +11420,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-02 23:05";
+const BUILD_STAMP = "2026-12-02 23:35";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
