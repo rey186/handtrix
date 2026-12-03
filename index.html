@@ -5432,7 +5432,7 @@ async function tetraGlbLoad() {
 setTimeout(tetraGlbLoad, 1800);
 
 // ---- Jefes en 3D (GLB estaticos de Meshy): si cargan, reemplazan a la figura armada con codigo; si fallan, queda la de siempre ----
-const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb", 5: "./boss_espejo.glb" }, BOSS_GLB = {};
+const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb", 4: "./boss_kraken.glb", 5: "./boss_espejo.glb" }, BOSS_GLB = {};
 async function glbStatic(url) {
   const T = THREE, buf = await (await fetch(url)).arrayBuffer(), dv = new DataView(buf);
   const jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), bin = new Uint8Array(buf, 20 + jl + 8);
@@ -8200,7 +8200,7 @@ $("chestOk").onclick = () => {
 };
 
 // ---------- Album de jefes ----------
-const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "😈", "🐙", "<img class=\"br-ic3\" src=\"./boss_espejo_ic.webp\" alt=\"\">", "⛈️", "🌌", "🌑", "👹"];
+const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "😈", "<img class=\"br-ic3\" src=\"./boss_kraken_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_espejo_ic.webp\" alt=\"\">", "⛈️", "🌌", "🌑", "👹"];
 try { if (!localStorage.getItem("handtrix-boss-v2")) { const a = JSON.parse(localStorage.getItem("tetris-manos-bosses") || "[]"); if (Array.isArray(a) && a.includes(5)) { a[a.indexOf(5)] = 9; localStorage.setItem("tetris-manos-bosses", JSON.stringify(a)); } localStorage.setItem("handtrix-boss-v2", "1"); } } catch (e) { }
 let albumAll = false;
 function bossSeen() { try { const a = JSON.parse(store.get(BOSSKEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
