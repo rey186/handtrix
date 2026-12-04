@@ -135,6 +135,18 @@
   .bar { width: 100%; max-width: 320px; height: 6px; background: rgba(255,255,255,.14); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
 
+
+  /* anuncios grandes de logros: estallido de rayos + texto con contorno */
+  .bigpop { position:absolute; left:50%; top:38%; width:100%; transform:translate(-50%,-50%); display:grid; place-items:center; pointer-events:none; z-index:8; animation:bpIn 1.5s cubic-bezier(.2,1.4,.4,1) forwards; }
+  .bigpop .bp-burst { position:absolute; width:150%; aspect-ratio:1; border-radius:50%; opacity:.9; -webkit-mask:radial-gradient(circle, #000 18%, transparent 68%); mask:radial-gradient(circle, #000 18%, transparent 68%); animation:bpSpin 6s linear infinite; background:repeating-conic-gradient(from 0deg, var(--bp2) 0 9deg, transparent 9deg 24deg); }
+  .bigpop .bp-glow { position:absolute; width:90%; aspect-ratio:1.6; border-radius:50%; background:radial-gradient(closest-side, var(--bp2), transparent); opacity:.75; filter:blur(6px); }
+  .bigpop .bp-t { position:relative; font-weight:900; font-style:italic; font-size:clamp(40px, 15vw, 78px); line-height:.95; letter-spacing:.01em; text-align:center; color:var(--bp1); -webkit-text-stroke:.16em #fff; paint-order:stroke fill; text-shadow:0 .07em 0 rgba(0,0,0,.28), 0 0 .5em var(--bp2); transform:rotate(-4deg); }
+  .bigpop .bp-s { position:relative; margin-top:.2em; font-weight:900; font-size:clamp(20px, 7vw, 34px); color:var(--bp1); -webkit-text-stroke:.2em #fff; paint-order:stroke fill; text-shadow:0 .08em 0 rgba(0,0,0,.25); transform:rotate(-2deg); }
+  .bigpop .bp-st { position:absolute; font-size:26px; color:#fff; text-shadow:0 0 10px var(--bp2); animation:bpTw .9s ease-in-out infinite alternate; }
+  @keyframes bpIn { 0% { opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(-8deg); } 14% { opacity:1; transform:translate(-50%,-50%) scale(1.18) rotate(2deg); } 24% { transform:translate(-50%,-50%) scale(.96); } 32% { transform:translate(-50%,-50%) scale(1); } 80% { opacity:1; transform:translate(-50%,-50%) scale(1.03); } 100% { opacity:0; transform:translate(-50%,-62%) scale(.9); } }
+  @keyframes bpSpin { to { transform:rotate(360deg); } }
+  @keyframes bpTw { from { transform:scale(.4) rotate(0); opacity:.4; } to { transform:scale(1.2) rotate(45deg); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .bigpop .bp-burst { animation:none; } }
   .fx-text {
     position: absolute; left: 50%; top: 35%; transform: translate(-50%, -50%);
     font-size: 42px; font-weight: 700; letter-spacing: .06em; pointer-events: none; z-index: 6;
@@ -5103,7 +5115,7 @@ function lock() {
     lastClearWasCombo = true; if (comboCount > gs.maxCombo) gs.maxCombo = comboCount; if (cleared >= 4) gs.tetris++; if (spin) gs.tspins++;
     const mult = Math.min(comboCount, 5);
     const base = (spin === "full" ? TSPIN_PTS[cleared] : spin === "mini" ? MINI_PTS[Math.min(cleared, 2)] : [0, 100, 300, 500, 800][cleared]) * level;
-    score += Math.round(base * mult * (1 + .05 * (typeof chestProfile === "object" ? chestProfile.scoreMul : 0)) * scoreMulAll());
+    lastGain = Math.round(base * mult * (1 + .05 * (typeof chestProfile === "object" ? chestProfile.scoreMul : 0)) * scoreMulAll()); score += lastGain;
     try { bonusPieceCleared(cleared); questOnClear(cleared); } catch (e) { }
     if (spin) unlockAch("tspin");
     // Back-to-back: Tetris o T-Spin con linea, seguidos (una limpieza normal corta la cadena).
@@ -5123,7 +5135,7 @@ function lock() {
     if (perfect) {
       score += 1200 * level;
       worldPulse = 1.4;
-      showFx("PERFECT!", "tetris");
+      if (!bigPop("¡PERFECTO!", "+" + 1200 * level, "gold", 5)) showFx("PERFECT!", "tetris");
       audio.levelUp();
       haptic([40, 30, 40, 30, 60]);
       unlockAch("perfect_clear");
@@ -5137,7 +5149,7 @@ function lock() {
       try { dailyMax("lvl", level); if (curRule) dailyAdd("rule", 1); } catch (e) { }
       recordAdventureLevel(level);
       audio.levelUp();
-      showFx("NIVEL " + level, "level");
+      if (!bigPop("¡NIVEL " + level + "!", "", "green", 3)) showFx("NIVEL " + level, "level");
       haptic([30, 50, 30]);
       worldPulse = Math.max(worldPulse, 1.0);
       // forzar cambio visual del bioma
@@ -5191,8 +5203,14 @@ function showClearFx(n, combo, spinLabel = "") {
   }
   const labels = ["", "LINE", "DOUBLE", "TRIPLE", "TETRIS!"];
   const cls = ["", "", "double", "triple", "tetris"];
-  showFx(spinLabel || labels[n] || "CLEAR", spinLabel ? "tetris" : (cls[n] || ""));
-  if (combo > 1) setTimeout(() => showFx("COMBO x" + combo, "combo"), 400);
+  const gtxt = lastGain ? "+" + lastGain : "", pr = BP_PRAISE[(Math.random() * BP_PRAISE.length) | 0];
+  if (n >= 2 || spinLabel) {
+    if (combo >= 3 && n < 4 && !spinLabel) bigPop("COMBO x" + combo, gtxt + (n === 3 ? " · ¡TRIPLE!" : " · ¡DOBLE!"), "purple", 3);
+    else bigPop(spinLabel ? spinLabel.replace(/\s*\+.*$/, "") : ["", "", "¡DOBLE!", "¡TRIPLE!", "¡TETRIS!"][n], combo >= 2 ? "COMBO x" + combo + " " + gtxt : (n >= 3 ? pr : gtxt), n >= 4 || spinLabel ? "gold" : n === 3 ? "pink" : "cyan", n >= 4 || spinLabel ? 4 : 2);
+  } else {
+    showFx(labels[n] || "CLEAR", cls[n] || "");
+    if (combo > 1) setTimeout(() => { if (!bigPop("COMBO x" + combo, gtxt, "purple", 3)) showFx("COMBO x" + combo, "combo"); }, 400);
+  }
   const board = $("boardWrap");
   board.classList.remove("board-flash");
   if (!reduceMotion) {
@@ -5200,6 +5218,21 @@ function showClearFx(n, combo, spinLabel = "") {
     board.classList.add("board-flash");
     setTimeout(() => board.classList.remove("board-flash"), 260);
   }
+}
+const BP_THEMES = { gold: ["#ff4a1c", "#ffc83a"], purple: ["#7a1cff", "#c077ff"], cyan: ["#0a7bff", "#5fe4ff"], pink: ["#e0148f", "#ff7ac8"], green: ["#10a85a", "#6dffb0"] };
+const BP_PRAISE = ["¡INCREÍBLE!", "¡GENIAL!", "¡ÉPICO!", "¡FENOMENAL!", "¡IMPARABLE!", "¡QUÉ JUGADA!"];
+let bpUntil = 0, bpPri = 0;
+function bigPop(title, sub, theme, pri) {   // anuncio grande para logros; pri mayor reemplaza al anterior, los chicos no pisan a los grandes
+  try {
+    pri = pri || 1; const now = Date.now(); if (now < bpUntil && pri < bpPri) return false;
+    const w = $("boardWrap"); if (!w) return false;
+    w.querySelectorAll(".bigpop").forEach(e => e.remove());
+    const [c1, c2] = BP_THEMES[theme] || BP_THEMES.gold, el = document.createElement("div");
+    el.className = "bigpop"; el.style.setProperty("--bp1", c1); el.style.setProperty("--bp2", c2);
+    el.innerHTML = '<div class="bp-burst"></div><div class="bp-glow"></div>' + [[8, 22], [88, 18], [14, 70], [84, 66], [50, 6]].map(([l, t]) => '<i class="bp-st" style="left:' + l + '%;top:' + t + '%;animation-delay:' + (Math.random() * .5).toFixed(2) + 's">✦</i>').join("") + '<div class="bp-t"></div>' + (sub ? '<div class="bp-s"></div>' : "");
+    el.querySelector(".bp-t").textContent = title; if (sub) el.querySelector(".bp-s").textContent = sub;
+    w.appendChild(el); bpUntil = now + 1100; bpPri = pri; setTimeout(() => el.remove(), 1500); return true;
+  } catch (e) { return false; }
 }
 function showFx(text, cls) {
   const el = document.createElement("div");
@@ -5229,7 +5262,7 @@ function landingImpact() {
 function hudSet(id, v) { const e = $(id), t = String(v); if (e.textContent !== t) e.textContent = t; }   // no tocar el DOM si el valor no cambio
 function updateHud() {
   refreshMission(); try { renderNextBoss(true); } catch (e) { }
-  if (running && !over && gameBest > 500 && score > gameBest && !recLiveDone) { recLiveDone = true; try { showFx("🏆 ¡NUEVO RÉCORD!", "combo"); audio.levelUp(); haptic([40, 30, 80]); plCelebrate("recordLive", 5, 3200); } catch (e) { } }
+  if (running && !over && gameBest > 500 && score > gameBest && !recLiveDone) { recLiveDone = true; try { if (!bigPop("¡NUEVO RÉCORD!", "🏆", "gold", 5)) showFx("🏆 ¡NUEVO RÉCORD!", "combo"); audio.levelUp(); haptic([40, 30, 80]); plCelebrate("recordLive", 5, 3200); } catch (e) { } }
   hudSet("score", score); hudSet("level", level);
   hudSet("lines", gameMode === "sprint" ? `${lines}/${SPRINT_LINES}` : lines);
   hudSet("best", Math.max(best, score).toLocaleString("es-AR"));
@@ -6860,7 +6893,7 @@ function bossDefeated() {
   const bonus = 500 * (bossIdx + 1);
   if (bossNoHit) { try { unlockAch("boss_nohit"); } catch (e) { } }
   clearSkills(); bossKills++; try { dailyAdd("bosses", 1); } catch (e) { } score += bonus; try { const tg = tetraPerkGems() + (chestProfile.bounty | 0); if (tg) { chestProfile.gems += tg; saveChestProfile(); showFx("👑 Botín: +" + tg + " 💎", "combo"); } } catch (e) { } unlockAch("boss1"); if (bossKills >= 4) unlockAch("boss4");
-  showFx("JEFE DERROTADO +" + bonus, "tetris"); audio.levelUp(); try { audio.bossVoice(bossIdx, "die"); } catch (e) { } haptic([40, 40, 90]); worldPulse = Math.max(worldPulse, 1.4);
+  if (!bigPop("¡JEFE DERROTADO!", "+" + bonus, "gold", 6)) showFx("JEFE DERROTADO +" + bonus, "tetris"); audio.levelUp(); try { audio.bossVoice(bossIdx, "die"); } catch (e) { } haptic([40, 40, 90]); worldPulse = Math.max(worldPulse, 1.4);
   flashScreen("rgba(255,210,61,.3)", 500);
   const arena = gameMode === "boss", bname = bossDef().name, gid = gameId;
   bossChestPending = true; bossActive = false; b3dying = .9; renderBoss();                      // el jefe explota
@@ -8890,7 +8923,7 @@ function bossAttack() {
   if (collide(cur.m, cur.x, cur.y) && !reviveTry()) gameOver();
   renderBoss();
 }
-let revivedThisGame = false, recLiveDone = false, rematchAt = 0;
+let revivedThisGame = false, recLiveDone = false, rematchAt = 0, lastGain = 0;
 function reviveTry() {
   if (chestProfile.revive <= 0 || over || revivedThisGame) return false;
   revivedThisGame = true;
@@ -11442,7 +11475,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-03 22:20";
+const BUILD_STAMP = "2026-12-04 10:30";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
