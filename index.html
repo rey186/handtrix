@@ -5432,7 +5432,7 @@ async function tetraGlbLoad() {
 setTimeout(tetraGlbLoad, 1800);
 
 // ---- Jefes en 3D (GLB estaticos de Meshy): si cargan, reemplazan a la figura armada con codigo; si fallan, queda la de siempre ----
-const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb", 4: "./boss_kraken.glb", 5: "./boss_espejo.glb" }, BOSS_GLB = {};
+const BOSS_GLB_FILES = { 0: "./boss_bytrix.glb", 1: "./boss_vortex.glb", 3: "./boss_nemesis.glb", 4: "./boss_kraken.glb", 5: "./boss_espejo.glb" }, BOSS_GLB = {};
 async function glbStatic(url) {
   const T = THREE, buf = await (await fetch(url)).arrayBuffer(), dv = new DataView(buf);
   const jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), bin = new Uint8Array(buf, 20 + jl + 8);
@@ -5993,17 +5993,39 @@ function b3mat(color, extra) {
   const m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.35, metalness: 0.5, roughness: 0.3, flatShading: true, ...extra });
   b3.mats.push(m); return m;
 }
+// Engranajes que giran: se recortan del modelo los triangulos que caen dentro de un disco (centro x,y en espacio del modelo, radio R, solo la cara frontal) y giran como piezas aparte alrededor de Z
+const BOSS_GEARS = { 3: [
+  { c: [0, .62], R: .21, spd: .5 }, { c: [-.50, .30], R: .20, spd: -.8 }, { c: [.49, .30], R: .20, spd: .8 },
+  { c: [.02, -.21], R: .14, spd: -1.1 }, { c: [-.27, -.12], R: .09, spd: 1.6 }, { c: [.26, -.12], R: .09, spd: 1.6 } ] };
+function b3gearGeo(R, teeth) {   // rueda dentada extruida: dientes, aro y cubo central
+  const T = THREE, sh = new T.Shape(), ri = R * .8, n = teeth * 4;
+  for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, tooth = (i % 4 === 1 || i % 4 === 2), r = tooth ? R : ri, x = Math.cos(a) * r, y = Math.sin(a) * r; if (i) sh.lineTo(x, y); else sh.moveTo(x, y); }
+  const hole = new T.Path(); for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2, x = Math.cos(a) * R * .42, y = Math.sin(a) * R * .42; if (i) hole.lineTo(x, y); else hole.moveTo(x, y); } sh.holes.push(hole);
+  for (let k = 0; k < 4; k++) { const sp = new T.Path(), a0 = k * Math.PI / 2 + Math.PI / 4, w = .2; sp.moveTo(Math.cos(a0 - w) * R * .5, Math.sin(a0 - w) * R * .5); sp.lineTo(Math.cos(a0 + w) * R * .5, Math.sin(a0 + w) * R * .5); sp.lineTo(Math.cos(a0 + w) * R * .72, Math.sin(a0 + w) * R * .72); sp.lineTo(Math.cos(a0 - w) * R * .72, Math.sin(a0 - w) * R * .72); sp.closePath(); sh.holes.push(sp); }
+  const g = new T.ExtrudeGeometry(sh, { depth: R * .22, bevelEnabled: true, bevelThickness: R * .05, bevelSize: R * .04, bevelSegments: 1, curveSegments: 6 }); return g;
+}
 function b3buildGlb(kind, color, g) {   // jefe 3D de Meshy: modelo rigido + animacion en codigo (flota, gira hacia tus piezas, se inclina al enojarse)
   const s = b3, D = BOSS_GLB[kind], T = THREE, bb = D.geo.boundingBox, hgt = bb.max.y - bb.min.y, wid = bb.max.x - bb.min.x, k = Math.min(5.0 / hgt, 5.3 / wid);   // cabe en alto y en ancho
   const aura = new T.Sprite(new T.SpriteMaterial({ map: b3glowTexture(), color, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
   aura.scale.setScalar(7.5); aura.position.z = -1.2; g.add(aura); s.aura = aura; s.extra.push(aura.material);
   const mat = new T.MeshStandardMaterial({ map: D.map, normalMap: D.nmap, normalScale: new T.Vector2(.6, .6), roughness: .55, metalness: .1, emissive: 0xffffff, emissiveMap: D.map, emissiveIntensity: .28, side: T.DoubleSide });
   mat.userData = { em: 0xffffff, ei: .28 }; s.mats.push(mat);
-  const mesh = new T.Mesh(D.geo, mat), fig = new T.Group(); mesh.scale.setScalar(k); mesh.position.set(-(bb.max.x + bb.min.x) / 2 * k, -(bb.max.y + bb.min.y) / 2 * k, -(bb.max.z + bb.min.z) / 2 * k); fig.add(mesh); g.add(fig);
+  const GS = window.__nogear ? null : BOSS_GEARS[kind], mesh = new T.Mesh(D.geo, mat), gearP = [];
+  if (GS) {   // engranajes dorados que giran, apoyados sobre los pintados del modelo
+    const gm = new T.MeshStandardMaterial({ color: 0xf0a31c, metalness: .55, roughness: .38, emissive: 0xff8a00, emissiveIntensity: .22 }); gm.userData = { em: 0xff8a00, ei: .22 }; s.mats.push(gm);
+    const pos = D.geo.attributes.position;
+    GS.forEach(q => {
+      let zf = -1e9; for (let v = 0; v < pos.count; v++) { const dx = pos.getX(v) - q.c[0], dy = pos.getY(v) - q.c[1]; if (dx * dx + dy * dy < q.R * q.R * .5) zf = Math.max(zf, pos.getZ(v)); }
+      const m = new T.Mesh(b3gearGeo(q.R, q.teeth || Math.round(q.R * 56)), gm); m.position.set(q.c[0], q.c[1], zf - q.R * .1); m.userData.spd = q.spd; mesh.add(m); gearP.push(m);
+    });
+  }
+  const fig = new T.Group(); mesh.scale.setScalar(k); mesh.position.set(-(bb.max.x + bb.min.x) / 2 * k, -(bb.max.y + bb.min.y) / 2 * k, -(bb.max.z + bb.min.z) / 2 * k); fig.add(mesh); g.add(fig);
   mesh.frustumCulled = false;
   return { g, upd(t, rg) {
     fig.rotation.y = Math.sin(t * .55) * .35 + s.look * .3; fig.rotation.x = Math.sin(t * 1.1) * .04 + rg * .12; fig.rotation.z = Math.sin(t * .8) * .03 * (kind === 1 ? 2.2 : 1);
+    if (window.__gstill) { fig.rotation.set(0, 0, 0); t = 0; rg = 0; }
     fig.position.y = Math.sin(t * 1.6) * .1; fig.scale.setScalar(1 + rg * .05 * Math.sin(t * 12));
+    for (let i = 0; i < gearP.length; i++) gearP[i].rotation.z = t * GS[i].spd * (1 + rg * 1.6);
   } };
 }
 function b3build(kind, color) {
@@ -8200,7 +8222,7 @@ $("chestOk").onclick = () => {
 };
 
 // ---------- Album de jefes ----------
-const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "😈", "<img class=\"br-ic3\" src=\"./boss_kraken_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_espejo_ic.webp\" alt=\"\">", "⛈️", "🌌", "🌑", "👹"];
+const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=\"./boss_bytrix_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_vortex_ic.webp\" alt=\"\">", "💎", "<img class=\"br-ic3\" src=\"./boss_nemesis_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_kraken_ic.webp\" alt=\"\">", "<img class=\"br-ic3\" src=\"./boss_espejo_ic.webp\" alt=\"\">", "⛈️", "🌌", "🌑", "👹"];
 try { if (!localStorage.getItem("handtrix-boss-v2")) { const a = JSON.parse(localStorage.getItem("tetris-manos-bosses") || "[]"); if (Array.isArray(a) && a.includes(5)) { a[a.indexOf(5)] = 9; localStorage.setItem("tetris-manos-bosses", JSON.stringify(a)); } localStorage.setItem("handtrix-boss-v2", "1"); } } catch (e) { }
 let albumAll = false;
 function bossSeen() { try { const a = JSON.parse(store.get(BOSSKEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
@@ -11420,7 +11442,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-03 21:10";
+const BUILD_STAMP = "2026-12-03 22:20";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
