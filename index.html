@@ -5198,8 +5198,10 @@ function lock() {
     try { bonusPieceCleared(cleared); questOnClear(cleared); } catch (e) { }
     if (spin) unlockAch("tspin");
     // Back-to-back: Tetris o T-Spin con linea, seguidos (una limpieza normal corta la cadena).
+    b2bHit = false;
     if (cleared === 4 || spin) {
       if (backToBackTetris) {
+        b2bHit = true;
         const bonus = Math.round(base * 0.5);
         score += bonus;
         showFx("BACK-TO-BACK +" + bonus, "combo");
@@ -5234,7 +5236,12 @@ function lock() {
       // forzar cambio visual del bioma
       lastThemeId = "";
     }
-    addPower(cleared * 10 + (spin ? 15 : 0) + (perfect ? 50 : 0));
+    // MAESTRÍA: cuanto más alto el nivel, más vale pensar. Los singles cargan poco; Tetris, T-Spin, B2B y combos dan "calma" (el tiempo se congela) y más poder.
+    { const hi = level >= 20, big = cleared >= 4 || spin;
+      addPower(Math.round((cleared === 1 && hi ? cleared * 4 : cleared * 10) + (spin ? 15 : 0) + (perfect ? 50 : 0) + (cleared >= 4 ? Math.min(25, 8 + level * .4) : 0)));
+      let calm = 0; if (big) calm = 2000 + Math.min(3000, level * 40) + (b2bHit ? 1200 : 0); else if (comboCount >= 4) calm = 1000 + Math.min(1500, comboCount * 200); else if (cleared === 3 && hi) calm = 1200;
+      if (perfect) calm += 3000;
+      calmTxt = ""; if (calm > 0 && lvBase() >= 1 && gameMode !== "zen") { freezeMs = Math.min(9000, Math.max(freezeMs, 0) + calm); $("boardWrap").classList.add("frozen"); calmTxt = " · ❄ +" + (calm / 1000).toFixed(1).replace(/\.0$/, "") + " s calma"; } }
     if (bossActive) bossHit(cleared, spin, perfect);
     if (level > prevLevel) {
       if (BOSS_LEVEL_MODES.includes(gameMode) && isBossLv(level)) pendingBossEncounters.push({ kind: "boss", level });
@@ -5271,6 +5278,7 @@ function injectGarbage() {
   row[hole] = null;
   grid.push(row);
 }
+let calmTxt = "", b2bHit = false;
 function showClearFx(n, combo, spinLabel = "") {
   // Pulso visual sincronizado con las líneas: más intenso en Tetris y combos.
   const wrap = $("boardWrap");
@@ -5282,7 +5290,7 @@ function showClearFx(n, combo, spinLabel = "") {
   }
   const labels = ["", "LINE", "DOUBLE", "TRIPLE", "TETRIS!"];
   const cls = ["", "", "double", "triple", "tetris"];
-  const gtxt = lastGain ? "+" + lastGain : "", pr = BP_PRAISE[(Math.random() * BP_PRAISE.length) | 0];
+  const gtxt = (lastGain ? "+" + lastGain : "") + (calmTxt || ""), pr = BP_PRAISE[(Math.random() * BP_PRAISE.length) | 0];
   if (n >= 2 || spinLabel) {
     if (combo >= 3 && n < 4 && !spinLabel) bigPop("COMBO x" + combo, gtxt + (n === 3 ? " · ¡TRIPLE!" : " · ¡DOBLE!"), "purple", 3);
     else bigPop(spinLabel ? spinLabel.replace(/\s*\+.*$/, "") : ["", "", "¡DOBLE!", "¡TRIPLE!", "¡TETRIS!"][n], combo >= 2 ? "COMBO x" + combo + " " + gtxt : (n >= 3 ? pr : gtxt), n >= 4 || spinLabel ? "gold" : n === 3 ? "pink" : "cyan", n >= 4 || spinLabel ? 4 : 2);
@@ -11608,7 +11616,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 21:45";
+const BUILD_STAMP = "2026-12-05 22:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
