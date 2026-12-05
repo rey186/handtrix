@@ -1,4 +1,4 @@
-<!doctypeype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -137,6 +137,7 @@
 
 
   /* anuncios grandes de logros: estallido de rayos + texto con contorno */
+  .bigpop-clip { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:8; contain:paint; }
   .bigpop { position:absolute; left:50%; top:38%; width:100%; transform:translate(-50%,-50%); display:grid; place-items:center; pointer-events:none; z-index:8; animation:bpIn 1.5s cubic-bezier(.2,1.4,.4,1) forwards; }
   .bigpop .bp-burst { position:absolute; width:150%; aspect-ratio:1; border-radius:50%; opacity:.9; -webkit-mask:radial-gradient(circle, #000 18%, transparent 68%); mask:radial-gradient(circle, #000 18%, transparent 68%); animation:bpSpin 6s linear infinite; background:repeating-conic-gradient(from 0deg, var(--bp2) 0 9deg, transparent 9deg 24deg); }
   .bigpop .bp-glow { position:absolute; width:90%; aspect-ratio:1.6; border-radius:50%; background:radial-gradient(closest-side, var(--bp2), transparent); opacity:.75; filter:blur(6px); }
@@ -1232,6 +1233,7 @@ body:has(#bossPanel:not([hidden])) .board-wrap > #bPause.chip { top:190px; left:
 </style>
 <style id="nextBossCss">
 .next-boss { position:relative; width:100%; max-width:520px; height:20px; border-radius:10px; overflow:hidden; border:1px solid rgba(255,93,168,.5); background:rgba(10,8,34,.75); flex-shrink:0; }
+.next-boss[hidden] { display:block !important; visibility:hidden; }   /* reserva el espacio: nada se corre al aparecer/desaparecer */
 .next-boss i { position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,rgba(255,93,168,.55),rgba(255,210,61,.55)); transition:width .3s; }
 .next-boss span { position:relative; display:block; text-align:center; font-size:10px; line-height:18px; font-weight:700; letter-spacing:.04em; color:#fff; text-shadow:0 1px 2px #000; }
 .next-boss.rest { border-color:rgba(109,255,208,.6); } .next-boss.rest i { background:linear-gradient(90deg,rgba(109,255,208,.5),rgba(80,200,255,.5)); }
@@ -5226,12 +5228,12 @@ function bigPop(title, sub, theme, pri) {   // anuncio grande para logros; pri m
   try {
     pri = pri || 1; const now = Date.now(); if (now < bpUntil && pri < bpPri) return false;
     const w = $("boardWrap"); if (!w) return false;
-    w.querySelectorAll(".bigpop").forEach(e => e.remove());
+    w.querySelectorAll(".bigpop-clip").forEach(e => e.remove());
     const [c1, c2] = BP_THEMES[theme] || BP_THEMES.gold, el = document.createElement("div");
     el.className = "bigpop"; el.style.setProperty("--bp1", c1); el.style.setProperty("--bp2", c2);
     el.innerHTML = '<div class="bp-burst"></div><div class="bp-glow"></div>' + [[8, 22], [88, 18], [14, 70], [84, 66], [50, 6]].map(([l, t]) => '<i class="bp-st" style="left:' + l + '%;top:' + t + '%;animation-delay:' + (Math.random() * .5).toFixed(2) + 's">✦</i>').join("") + '<div class="bp-t"></div>' + (sub ? '<div class="bp-s"></div>' : "");
     el.querySelector(".bp-t").textContent = title; if (sub) el.querySelector(".bp-s").textContent = sub;
-    w.appendChild(el); bpUntil = now + 1100; bpPri = pri; setTimeout(() => el.remove(), 1500); return true;
+    const cl = document.createElement("div"); cl.className = "bigpop-clip"; cl.appendChild(el); w.appendChild(cl); bpUntil = now + 1100; bpPri = pri; setTimeout(() => cl.remove(), 1500); return true;
   } catch (e) { return false; }
 }
 function showFx(text, cls) {
@@ -5702,7 +5704,9 @@ function tetraGameSay(msg, hop) {
     h.style.pointerEvents = "none";   // la mascota no intercepta toques de los controles
     try { h.dataset.stage = String(tetraStage().id); h.dataset.pet = activePet(); } catch (e) { }
     if (hop && p3 && p3.root) p3.root.userData.hop = p3.t;
-    if (msg) { let tp = h.querySelector(".tip"); if (!tp) { tp = document.createElement("div"); tp.className = "tip"; h.appendChild(tp); } tp.textContent = msg; tipSide(h, tp); clearTimeout(h._t); h._t = setTimeout(() => tp.remove(), 2400); }
+    if (msg && false) { let tp = h.querySelector(".tip");   // sin globos de texto durante la partida
+    }
+    if (false) { let tp = h.querySelector(".tip"); if (!tp) { tp = document.createElement("div"); tp.className = "tip"; h.appendChild(tp); } tp.textContent = msg; tipSide(h, tp); clearTimeout(h._t); h._t = setTimeout(() => tp.remove(), 2400); }
   } catch (e) { h.hidden = true; }
 }
 // al volver al menú, la mascota de la partida desaparece (y vuelve la del menú)
@@ -11475,7 +11479,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-04 10:30";
+const BUILD_STAMP = "2026-12-04 22:30";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
