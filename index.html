@@ -5423,7 +5423,7 @@ function mapPetPlace(first) {
   const m = adventureProgress.maxLevel, nodes = $("mpNodes"), th = $("tetraHost"); if (th) th.hidden = true;
   if (m < first || m > first + 9) { try { mountTetra(); } catch (e) { } return; }
   const [x, y] = mapPosFor(mapPage)[m - first], host = document.createElement("div"); host.id = "mpPet";
-  host.style.left = `calc(${(x / 1536 * 100).toFixed(2)}% + 2cqw)`; host.style.top = `calc(${(y / 640 * 100).toFixed(2)}% + 27cqh)`;
+  host.style.left = `calc(${(x / 1536 * 100).toFixed(2)}% + 5cqw)`; host.style.top = `${((y + 112) / 640 * 100).toFixed(2)}%`;
   nodes.appendChild(host);
   const st = $("mpStage"), size = Math.round(Math.max(64, Math.min(120, (st.clientHeight || 300) * .3)));
   host.style.setProperty("--ps", size + "px");
@@ -11557,7 +11557,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 11:30";
+const BUILD_STAMP = "2026-12-05 12:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
