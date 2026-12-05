@@ -1036,6 +1036,19 @@
   .shop-item .buy:disabled { background:rgba(255,255,255,.08); color:#8b86b0; box-shadow:none; cursor:default; }
   .chest-shop-box p { color:#c5bce9; font-size:13px; }
   .chest-shop-box button { margin:5px; }
+  /* Cofres de fin de mundo: caen rebotando, brillan, tiemblan y sueltan monedas al abrir */
+  #chestMenu .chest-row.world .chest:not(.open) { animation: wcDrop .85s cubic-bezier(.3,1.5,.5,1) both, wcRattle 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * .25s), calc(1s + var(--i) * .25s); }
+  #chestMenu .chest-row.world .chest:not(.open)::before { content:""; position:absolute; left:50%; top:40%; width:170%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; pointer-events:none; z-index:-1; background:repeating-conic-gradient(from 0deg, rgba(255,214,107,.45) 0 8deg, transparent 8deg 22deg); -webkit-mask:radial-gradient(circle,#000 8%,transparent 66%); mask:radial-gradient(circle,#000 8%,transparent 66%); animation:chestRays 7s linear infinite; }
+  #chestMenu .chest-row.world .chest:not(.open) .lidgroup { animation: wcLid 2.2s ease-in-out infinite; animation-delay: calc(1s + var(--i) * .25s); transform-box: fill-box; transform-origin: 8% 90%; }
+  #chestMenu .chest-row.world .chest:not(.open) svg { animation: wcGlow 1.6s ease-in-out infinite alternate; }
+  #chestMenu .chest-row.world .chest.open { animation: chestReveal .55s cubic-bezier(.2,1.2,.3,1) both; }
+  .wcoin { position:absolute; left:50%; top:30%; font-size:20px; font-style:normal; pointer-events:none; opacity:0; animation:wcCoin 1.5s cubic-bezier(.2,.8,.3,1) forwards; z-index:3; }
+  @keyframes wcDrop { 0% { transform:translateY(-130vh) scale(.8) rotate(-12deg); } 100% { transform:none; } }
+  @keyframes wcRattle { 0%,62%,100% { transform:rotate(0); } 68% { transform:rotate(-5deg) translateY(-3px); } 74% { transform:rotate(5deg) translateY(-3px); } 80% { transform:rotate(-4deg); } 86% { transform:rotate(3deg); } 92% { transform:rotate(0); } }
+  @keyframes wcLid { 0%,60%,100% { transform:rotate(0); } 72%,80% { transform:rotate(-14deg); } }
+  @keyframes wcGlow { from { filter:drop-shadow(0 10px 10px rgba(0,0,0,.56)) drop-shadow(0 0 6px rgba(255,214,107,.35)); } to { filter:drop-shadow(0 10px 10px rgba(0,0,0,.56)) drop-shadow(0 0 20px rgba(255,214,107,.95)); } }
+  @keyframes wcCoin { 0% { opacity:1; transform:translate(-50%,0) scale(.5); } 55% { opacity:1; transform:translate(calc(-50% + var(--dx)), var(--dy)) scale(1.1) rotate(180deg); } 100% { opacity:0; transform:translate(calc(-50% + var(--dx) * 1.2), calc(var(--dy) + 140px)) scale(.9) rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { #chestMenu .chest-row.world .chest, #chestMenu .chest-row.world .chest::before { animation:none !important; } }
   @keyframes chestFloat { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-5px) rotate(-1deg)} }
   @keyframes chestReveal { 0%{transform:scale(.88) rotateY(-8deg)} 65%{transform:scale(1.12) rotateY(4deg)} 100%{transform:scale(1.06)} }
   @media (max-height:700px) { .home-showcase { padding:9px 12px; } .home-monster { height:clamp(160px,30vh,205px); } .home-showcase p { font-size:10px; } .home-feature-row { margin-top:6px; } .home-menu { gap:7px; } }
@@ -2475,6 +2488,9 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #skillBar{position:fixed;left:6px;bottom:235px;z-index:4;display:flex;flex-direction:column;gap:6px}
 #skillBar.g2{flex-direction:row;flex-wrap:wrap;width:98px}
 #skillBar[hidden]{display:none}
+#mpPet{position:absolute;width:var(--ps,90px);height:var(--ps,90px);transform:translate(-50%,-86%);pointer-events:none;z-index:6;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+#mpPet::after{content:"";position:absolute;left:50%;bottom:6%;width:62%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+#mpPet canvas{width:100%!important;height:100%!important;display:block}
 #bossWarn{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;justify-content:space-between;background:rgba(40,0,0,.78);animation:bwFlash .8s ease-in-out infinite}
 #bossWarn[hidden]{display:none}
 #bossWarn .bw-bar{height:34px;background:repeating-linear-gradient(-45deg,#ffd21a 0 22px,#111 22px 44px);box-shadow:0 0 22px #ff2a2a}
@@ -5391,6 +5407,7 @@ function renderMapPage() {
       nodes += `<button class="mi ${st} ${boss ? "boss" : ""} ${lv === mapSel ? "sel" : ""}" data-lv="${lv}" style="left:${(x / 1536 * 100).toFixed(2)}%;top:${(y / 640 * 100).toFixed(2)}%" aria-label="Nivel ${lv}"><span class="mi-badge"><i>${ic}</i><b>N${lv}</b></span><span class="mi-dot">${dot}</span>${st === "done" ? `<span class="mi-st" data-s="${starsOf(lv)}">${"★".repeat(starsOf(lv))}${"☆".repeat(3 - starsOf(lv))}</span>` : ""}</button>`;
     });
     $("mpNodes").innerHTML = nodes;
+    try { mapPetPlace(first); } catch (e) { }
     $("miPrev").onclick = () => $("mpPrev").click(); $("miNext").onclick = () => $("mpNext").click();
   }
   const lv = mapSel, st = mapState(lv), kind = mapKind(lv), boss = isBossLv(lv), mini = isMiniLv(lv), th = MAP_THEMES[(lv - 1) % 10];
@@ -5400,6 +5417,18 @@ function renderMapPage() {
   const stEl = $("mpState"); stEl.textContent = st === "done" ? "COMPLETADO" : st === "cur" ? "EN CURSO" : "BLOQUEADO"; stEl.className = st;
   $("mpEn").textContent = boss || mini ? 1 : 0; $("mpCh").textContent = boss ? 1 : 0; $("mpBo").textContent = boss ? BOSSES[(lv / 10 - 1) % BOSSES.length].name : "No disponible";
   $("mpRw").textContent = boss ? "Cofre + 💎" : mini ? "+2 🟣" : "Puntos";
+}
+// La mascota se para sobre el nodo del nivel actual
+function mapPetPlace(first) {
+  const m = adventureProgress.maxLevel, nodes = $("mpNodes"), th = $("tetraHost"); if (th) th.hidden = true;
+  if (m < first || m > first + 9) { try { mountTetra(); } catch (e) { } return; }
+  const [x, y] = mapPosFor(mapPage)[m - first], host = document.createElement("div"); host.id = "mpPet";
+  host.style.left = `calc(${(x / 1536 * 100).toFixed(2)}% + 5cqw)`; host.style.top = `calc(${(y / 640 * 100).toFixed(2)}% + 19cqh)`;
+  nodes.appendChild(host);
+  const st = $("mpStage"), size = Math.round(Math.max(64, Math.min(120, (st.clientHeight || 300) * .3)));
+  host.style.setProperty("--ps", size + "px");
+  if (p3mount(host, "tetra", size)) { try { p3.root.scale.setScalar(.95); p3.root.position.y = 0; } catch (e) { } }
+  else host.remove();
 }
 function openMap() {
   mapSel = Math.min(MAP_TOTAL, adventureProgress.maxLevel); mapPage = Math.floor((mapSel - 1) / 10); mapAll = false;
@@ -8243,9 +8272,9 @@ function openChest(bname, after) {
   if (over || !running) return;
   chestAfter = after; chestSet = rollChests(); chestPicked = false;
   paused = true; pauseReason = "chest"; softDrop = false; keys.down = false;
-  const row = $("chestRow"); row.innerHTML = "";
+  const row = $("chestRow"); row.innerHTML = ""; row.classList.toggle("world", !!worldWinLv);
   chestSet.forEach((c, i) => {
-    const el = document.createElement("button"); el.className = "chest"; el.style.animationDelay = (i * 0.18) + "s";
+    const el = document.createElement("button"); el.className = "chest"; if (worldWinLv) el.style.setProperty("--i", i); else el.style.animationDelay = (i * 0.18) + "s";
     el.innerHTML = chestSVG() + `<b class="cr">&nbsp;</b><small class="chest-clue">${c.clue}</small><span class="cb"></span>`; el.onclick = () => pickChest(i); row.appendChild(el);
   });
   $("chestTitle").textContent = `¡${bname} DERROTADO!`; $("chestSub").textContent = "Elegí un cofre sorpresa: te ayuda con el próximo jefe";
@@ -8270,6 +8299,9 @@ function applyChest(c) {
   score += c.rar.pts; updateHud(); return gemDrop;
 }
 function chestFx(el, r, main) {   // cada rareza tiene su propio efecto
+  if (el.parentNode && el.parentNode.classList.contains("world")) {   // fin de mundo: lluvia de monedas
+    for (let k = 0; k < (main ? 14 : 7); k++) { const c = document.createElement("i"); c.className = "wcoin"; c.textContent = r === 2 ? "💎" : "🪙"; c.style.setProperty("--dx", (Math.random() * 140 - 70) + "px"); c.style.setProperty("--dy", (-60 - Math.random() * 90) + "px"); c.style.animationDelay = (Math.random() * .35) + "s"; el.appendChild(c); setTimeout(() => c.remove(), 1900); }
+  }
   const n = [8, 16, 28][r];
   for (let s = 0; s < n; s++) {
     const p = document.createElement("b"); p.className = "spk";
@@ -11080,6 +11112,7 @@ Object.entries(SKINS).forEach(([id, sk]) => {
   const _sp=showPage;
   showPage=function(p){const was=!$("pgSettings").hidden||!$("pgProfile").hidden;_sp.apply(this,arguments);try{$('menu').classList.toggle('cfg-open',p==='settings');}catch(e){}
     try{if(p==="settings"){build();sync();const h=$("cfgTetra");const th=$("tetraHost");if(th)th.hidden=true;if(h&&typeof p3mount==="function"){p3mount(h,"tetra",112);if(p3&&p3.root){petPlace(.9,.94);}}}
+      else if(p!=="map"&&document.getElementById("mpPet")){document.getElementById("mpPet").remove();if(typeof mountTetra==="function")mountTetra();}
       else if(was&&p!=="profile"&&typeof mountTetra==="function"){const h=$("cfgTetra");if(h)h.innerHTML="";mountTetra();}}catch(e){}};
 })();
 
@@ -11524,7 +11557,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 10:00";
+const BUILD_STAMP = "2026-12-05 11:00";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
