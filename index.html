@@ -2475,6 +2475,8 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #skillBar{position:fixed;left:6px;bottom:235px;z-index:4;display:flex;flex-direction:column;gap:6px}
 #skillBar.g2{flex-direction:row;flex-wrap:wrap;width:98px}
 #skillBar[hidden]{display:none}
+#skillBar button.locked{display:none}   /* habilidades bloqueadas fuera de la vista */
+body.nocam .touch-help{display:none !important}   /* sin cartel de ayuda tapando el tablero */
 #skillBar button{position:relative;width:46px;height:46px;border-radius:14px;border:2px solid #d4b062;background:linear-gradient(180deg,#27404f,#101c25);color:#fff;padding:0;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 box-shadow:0 0 10px rgba(212,176,98,.35),inset 0 0 0 2px #14232d}
 #skillBar button i{font-style:normal;font-size:24px;line-height:1}
@@ -11482,7 +11484,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-04 23:40";
+const BUILD_STAMP = "2026-12-05 09:00";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
