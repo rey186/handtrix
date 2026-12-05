@@ -2488,6 +2488,31 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #skillBar{position:fixed;left:6px;bottom:235px;z-index:4;display:flex;flex-direction:column;gap:6px}
 #skillBar.g2{flex-direction:row;flex-wrap:wrap;width:98px}
 #skillBar[hidden]{display:none}
+#packOv{position:fixed;inset:0;z-index:2100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(40,20,100,.9),rgba(4,2,20,.96));touch-action:manipulation}
+#packOv[hidden]{display:none}
+#packOv .pk-glow{position:absolute;left:50%;top:46%;width:150vmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--pc) 45%,transparent) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 62%);mask:radial-gradient(circle,#000 6%,transparent 62%);animation:chestRays 12s linear infinite;opacity:.8}
+#packOv .pk-stage{position:relative;width:min(62vw,250px);aspect-ratio:289/583;max-height:62vh}
+#packOv .pk-pack{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.7)) drop-shadow(0 0 22px var(--pc));animation:pkDrop .8s cubic-bezier(.3,1.4,.5,1) both,pkBob 2.4s ease-in-out .9s infinite;cursor:pointer}
+#packOv.shake .pk-pack{animation:pkShake .12s linear infinite}
+#packOv.open .pk-pack{animation:pkOpen .55s ease-in forwards}
+#packOv .pk-card{position:absolute;inset:-4% -12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:18px;border:3px solid var(--pc);background:linear-gradient(160deg,#2b1670,#120838 70%);box-shadow:0 0 30px var(--pc),inset 0 0 26px rgba(255,255,255,.12);opacity:0;transform:scale(.4) rotate(-6deg);pointer-events:none}
+#packOv.open .pk-card{animation:pkCard .7s cubic-bezier(.2,1.3,.4,1) .35s forwards}
+#packOv .pk-card::before{content:"";position:absolute;inset:0;border-radius:15px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:pkShine 2.6s ease-in-out 1.1s infinite}
+#packOv .pk-in{width:68%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:76px;border-radius:50%;overflow:hidden;border:2px solid var(--pc);background:radial-gradient(circle,rgba(255,255,255,.14),rgba(0,0,0,.35));box-shadow:0 0 18px var(--pc)}
+#packOv .pk-in .br-ic3{width:100%;height:100%;object-fit:cover}
+#packOv .pk-nm{font:900 22px system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-align:center;padding:0 8px;text-shadow:0 0 12px var(--pc)}
+#packOv .pk-tag{font:800 11px system-ui,sans-serif;letter-spacing:.28em;color:var(--pc)}
+#packOv .pk-new{position:absolute;top:10px;right:-6px;padding:4px 12px;border-radius:6px;background:linear-gradient(180deg,#ff5d5d,#b3121b);color:#fff;font:900 12px system-ui,sans-serif;letter-spacing:.1em;transform:rotate(8deg);box-shadow:0 0 12px rgba(255,60,60,.8)}
+#packOv .pk-hint{margin-top:22px;font:800 14px system-ui,sans-serif;letter-spacing:.08em;color:#fff;animation:pkPulse 1.2s ease-in-out infinite}
+#packOv .pk-go{margin-top:22px;padding:14px 34px;border-radius:16px;border:3px solid #ffd23d;background:linear-gradient(180deg,#46e04a,#14891c);color:#fff;font:900 18px system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 0 18px rgba(70,224,74,.7);animation:pkPulse 1s ease-in-out infinite}
+#packOv .pk-go[hidden]{display:none}
+@keyframes pkDrop{0%{transform:translateY(-120vh) rotate(-14deg)}100%{transform:none}}
+@keyframes pkBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes pkShake{0%{transform:translate(-4px,2px) rotate(-3deg)}25%{transform:translate(4px,-2px) rotate(3deg)}50%{transform:translate(-3px,-3px) rotate(-2deg)}75%{transform:translate(3px,3px) rotate(2deg)}100%{transform:translate(-4px,2px) rotate(-3deg)}}
+@keyframes pkOpen{0%{transform:scale(1);opacity:1;filter:brightness(1)}60%{transform:scale(1.25);opacity:1;filter:brightness(3)}100%{transform:scale(1.6);opacity:0;filter:brightness(5)}}
+@keyframes pkCard{0%{opacity:0;transform:scale(.4) rotate(-6deg)}100%{opacity:1;transform:none}}
+@keyframes pkShine{0%,40%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes pkPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
 #mpPet{position:absolute;width:var(--ps,90px);height:var(--ps,90px);transform:translate(-50%,-86%);pointer-events:none;z-index:6;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 #mpPet::after{content:"";position:absolute;left:50%;bottom:6%;width:62%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
 #mpPet canvas{width:100%!important;height:100%!important;display:block}
@@ -6089,8 +6114,8 @@ function defeatMiniBoss() {
   else if (loot.id === "sticks") { bag.push("I", "I"); }
   chestProfile.violet += reward; saveChestProfile(); try { dailyAdd("minis", 1); } catch (e) { } markAdventureEncounter("mini", miniBossLevel); clearSkills(); bossActive = false; miniBossActive = false; b3dying = .55; renderBoss();
   showFx(`${miniBossRare ? "RARO · " : ""}MINIJEFE · +${reward} 🟣${cleanBonus ? " · RETO LIMPIO +2" : ""} · ${loot.label}`, "tetris"); score += 500 * miniBossLevel; updateHud(); audio.levelUp(); haptic([35, 35, 75]);
-  startRest(restMini());
-  startNextBossEncounter();
+  { const mk = MINI_BOSSES[miniBossKind] || {}, gid = gameId; const nx = () => { startRest(restMini()); startNextBossEncounter(); };
+    try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", color: mk.color, rarity: mk.rarity }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
 }
 // --- modelos 3D: cada jefe tiene forma, aura, particulas y comportamiento propios ---
 let b3 = null, b3raf = 0, b3hit = 0, b3spawn = 0, b3last = 0, b3dying = 0, b3lunge = 0, b3rage = 0, b3clock = 0, b3glowTex = null, b3charge = 0;
@@ -7015,10 +7040,28 @@ function bossHit(cleared, spin, perfect) {
   showFx("-" + dmg + " " + bossDef().name, "combo");
   if (bossHp <= 0) bossDefeated(); else renderBoss();
 }
+// ---------- Sobre de figuritas: al derrotar a un jefe/minijefe se abre y sale su carta ----------
+let packJob = null;
+function packReveal(j, cb) {
+  if (over || !running) { cb(); return; }
+  let ov = document.getElementById("packOv");
+  if (!ov) { ov = document.createElement("div"); ov.id = "packOv"; ov.hidden = true; document.body.appendChild(ov); }
+  const boss = j.kind === "boss", gid = gameId;
+  ov.className = boss ? "boss" : "mini"; ov.style.setProperty("--pc", j.color || (boss ? "#ffd23d" : "#b48cff"));
+  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_mini") + '.webp"><div class="pk-card"><div class="pk-in">' + (j.icon || "👹") + '</div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-tag">' + (boss ? "JEFE" : "MINIJEFE") + (j.rarity ? " · " + j.rarity : "") + '</div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : "") + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
+  const wasPaused = paused, wasReason = pauseReason; paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; ov.hidden = false;
+  try { audio.levelUp(); } catch (e) { }
+  const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
+  const open = () => { if (opened) return; opened = true; hint.hidden = true; ov.classList.add("shake"); try { haptic([30, 40, 30, 40, 90]); audio.combo(4); } catch (e) { }
+    setTimeout(() => { ov.classList.remove("shake"); ov.classList.add("open"); try { audio.clear(4, 6); flashScreen("rgba(255,255,255,.55)", 380); haptic([40, 30, 80]); } catch (e) { } setTimeout(() => { go.hidden = false; }, 900); }, 650); };
+  pack.onclick = open; ov.querySelector(".pk-stage").onclick = open;
+  go.onclick = () => { ov.hidden = true; ov.classList.remove("open", "shake"); if (gid !== gameId) return; paused = wasPaused; pauseReason = wasReason; if (!wasPaused) { pauseReason = null; lastT = 0; } cb(); };
+}
 function bossDefeated() {
   try { skTrack("bosses", 1); petReact("cheer"); } catch (e) { }
   if (miniBossActive) { defeatMiniBoss(); return; }
   if (BOSS_LEVEL_MODES.includes(gameMode)) { markAdventureEncounter("boss", level); if (isBossLv(level) && level <= 100) worldWinLv = level; }
+  { const bi = bossIdx % BOSSES.length; packJob = { kind: "boss", name: bossDef().name, icon: BOSS_ICONS[bi], isNew: !bossSeen().includes(bi), color: BOSSES[bi].color || "#ffd23d" }; }
   markBoss(bossIdx % BOSSES.length); try { wkOnKill(); } catch (e) { }
   const bonus = 500 * (bossIdx + 1);
   if (bossNoHit) { try { unlockAch("boss_nohit"); } catch (e) { } }
@@ -8322,6 +8365,7 @@ function rollChests() {
 }
 function openChest(bname, after) {
   if (over || !running) return;
+  if (packJob) { const j = packJob; packJob = null; packReveal(j, () => openChest(bname, after)); return; }
   chestAfter = after; chestSet = rollChests(); chestPicked = false;
   paused = true; pauseReason = "chest"; softDrop = false; keys.down = false;
   const row = $("chestRow"); row.innerHTML = ""; row.classList.toggle("world", !!worldWinLv);
@@ -9145,7 +9189,7 @@ function reset() {
   holdType = null; canHold = true; paused = false; pauseReason = null; resumeAt = 0;
   comboCount = 0; comboHudLast = 0; lastClearWasCombo = false; backToBackTetris = false; timeLeft = 120; timeAcc = 0;
   gs = { pieces: 0, maxCombo: 0, tetris: 0, tspins: 0, maxH: 0 };
-  gameId++; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 }; bossCurseRows = 0; bossShield = 0; bossDmgMul = 1; bossEveryMul = 1; chestAfter = null; $("chestMenu").hidden = true;
+  packJob = null; gameId++; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 }; bossCurseRows = 0; bossShield = 0; bossDmgMul = 1; bossEveryMul = 1; chestAfter = null; $("chestMenu").hidden = true;
   mirrorMode = false; mirrorTimer = 0; try { modsReset(); } catch (e) { console.warn(e); } clearSkills(); power = 0; powerNext = 0; freezeMs = 0; $("boardWrap").classList.remove("frozen"); renderPower(); trailParticles = []; particles = []; clearFx = []; pillars = [];
   stats = { hardDrops: 0, heldThisGame: false, linesNoHold: 0, chaosTime: 0 };
   clearTimeout(microChallengeTimer); lastMicroChallenge = ""; startMicroChallenge();
@@ -9177,7 +9221,7 @@ function setPause(reason) {
   $("banner").hidden = false;
 }
 function resume() {
-  if (!paused || pauseReason === "chest" || pauseReason === "count" || pauseReason === "warn") return;
+  if (!paused || pauseReason === "chest" || pauseReason === "count" || pauseReason === "warn" || pauseReason === "pack") return;
   paused = false; pauseReason = null; resumeAt = 0; lastT = 0;
   $("banner").hidden = true; audio.resumeCtx();
   const pb = $("bPause"); if (pb) { pb.textContent = "Pausar"; pb.setAttribute("aria-pressed", "false"); }
@@ -11616,7 +11660,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 22:10";
+const BUILD_STAMP = "2026-12-05 22:50";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
