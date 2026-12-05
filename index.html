@@ -5222,7 +5222,7 @@ function lock() {
       worldPulse = Math.max(worldPulse, 0.55 + comboCount * 0.12);
     }
     const prevLevel = level;
-    level = 1 + (lines / 10 | 0); try { skTrack("level", level, true); fxLevel(level); } catch (e) { } try{gameBgSet();}catch(e){}
+    level = lvBase() + (lines / 10 | 0); try { skTrack("level", level, true); fxLevel(level); } catch (e) { } try{gameBgSet();}catch(e){}
     if (level > prevLevel) {
       awardStars(prevLevel);
       try { dailyMax("lvl", level); if (curRule) dailyAdd("rule", 1); } catch (e) { }
@@ -5412,6 +5412,8 @@ const MAP_THEMES = [
   { top: "#63e04b", mid: "#2f9a2f", glow: "#46ff9a", d: "grass" }, { top: "#3f9a55", mid: "#1d5a35", glow: "#5fe08a", d: "forest" }, { top: "#8a4bff", mid: "#4a1d96", glow: "#b07bff", d: "crystal" }, { top: "#ff7a2a", mid: "#a02a10", glow: "#ff8a3a", d: "lava" }, { top: "#d6f0ff", mid: "#5c8fd0", glow: "#9fd8ff", d: "ice" },
   { top: "#4a4f7a", mid: "#22244a", glow: "#8890ff", d: "tower" }, { top: "#b26bff", mid: "#5a2aa8", glow: "#d09bff", d: "crystal" }, { top: "#2fe8c2", mid: "#127a6a", glow: "#5fffe0", d: "ruins" }, { top: "#7a5bff", mid: "#3b2a8a", glow: "#a58bff", d: "crystal" }, { top: "#ff4a2a", mid: "#8a1a10", glow: "#ff6a4a", d: "lava" }];
 let mapPage = 0, mapSel = 1, mapAll = false;
+let advBase = 1;   // JUGAR AVENTURA empieza en el nivel del mapa elegido (no en el 1)
+const lvBase = () => gameMode === "classic" ? advBase : 1;
 const MAP_W2 = ["Bosque Sombrío", "Reino Violeta", "Tierras de Fuego", "Cristalia · Hogar de Tetra"];
 const mapWorldName = lv => (lv > 10 && lv <= 50 ? MAP_W2[Math.floor((lv - 11) / 10)] : MAP_WORLDS[(lv - 1) % 10]) + (lv > 50 ? " · " + MAP_REINOS[Math.min(4, Math.floor((lv - 51) / 10))] : "");
 function mapIslandSVG(th) {
@@ -5509,7 +5511,7 @@ $("mpPrev").onclick = () => { if (mapPage > 0) { $("mpEw").textContent = mapPage
 $("mpNext").onclick = () => { if (mapPage < MAP_TOTAL / 10 - 1) { $("mpEw").textContent = mapPage + 2; mapPage++; mapSel = mapPage * 10 + 1; renderMapPage(); $("mpScroll").scrollLeft = 0; } };
 $("mpView").onclick = () => { mapAll = !mapAll; renderMapPage(); };
 $("mpBack").onclick = () => showPage("home");
-$("mpPlay").onclick = () => { selectMode("classic"); showPage("play"); renderAdventureMap(); openCtrlSheet(); };
+$("mpPlay").onclick = () => { selectMode("classic"); advBase = Math.max(1, Math.min(mapSel, adventureProgress.maxLevel)); showPage("play"); renderAdventureMap(); openCtrlSheet(); };
 
 function makeTetraDraggable(el, key, onTap) {
   if (!el || el._drag) return; el._drag = true;
@@ -6015,8 +6017,8 @@ function renderNextBoss(force) {
   const bar = el.querySelector("i"), txt = el.querySelector("span");
   if (restMs > 0) { el.classList.add("rest"); bar.style.width = "100%"; txt.textContent = "😮‍💨 Descanso · " + sec + " s"; return; }
   el.classList.remove("rest");
-  const nb = level % 10 === 0 ? level + 10 : (Math.floor(level / 10) + 1) * 10, need = (nb - 1) * 10, start = Math.max(0, (nb - 11) * 10), left = Math.max(0, need - lines);
-  bar.style.width = Math.max(3, Math.min(100, (lines - start) / (need - start) * 100)) + "%";
+  const nb = level % 10 === 0 ? level + 10 : (Math.floor(level / 10) + 1) * 10, need = (nb - 1) * 10, start = Math.max(0, (nb - 11) * 10), vl = lines + (lvBase() - 1) * 10, left = Math.max(0, need - vl);
+  bar.style.width = Math.max(3, Math.min(100, (vl - start) / (need - start) * 100)) + "%";
   txt.textContent = "👹 Próximo jefe: nivel " + nb + " · faltan " + left + (left === 1 ? " línea" : " líneas");
 }
 // ---------- Alerta de jefe: sirena + pantalla de peligro; la pelea empieza al tocar el botón ----------
@@ -9129,7 +9131,7 @@ function reset() {
   setTimeout(() => { try { tetraGameSay("¡Vamos!", true); } catch (e) { } }, 300);
   setTimeout(() => { try { b3prewarm(); } catch (e) { } }, 1500);
   grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-  gbgCur=-2;   score = 0; gameBest = best; lines = 0; level = 1; over = false; bag = []; nextType = null; dropAcc = 0; elapsedMs = 0; bossIdx = gameMode === "boss" ? arenaStart : 0; bossKills = 0; lvlPeak = 0; lvlHit = false; bossActive = false; miniBossActive = false; miniBossLevel = 0; miniBossKind = 0; miniBossTookHit = false; miniBossRare = false; pendingBossEncounters = []; bossChestPending = false; b3dying = 0; if (gameMode === "boss") bossSetup(); else renderBoss();
+  gbgCur=-2;   score = 0; gameBest = best; lines = 0; level = lvBase(); over = false; bag = []; nextType = null; dropAcc = 0; elapsedMs = 0; bossIdx = gameMode === "boss" ? arenaStart : 0; bossKills = 0; lvlPeak = 0; lvlHit = false; bossActive = false; miniBossActive = false; miniBossLevel = 0; miniBossKind = 0; miniBossTookHit = false; miniBossRare = false; pendingBossEncounters = []; bossChestPending = false; b3dying = 0; if (gameMode === "boss") bossSetup(); else renderBoss();
   try{gameBgSet(true);}catch(e){}
   rnd = gameMode === "daily" ? mulberry32(+todayStr().replace(/-/g, "")) : Math.random;   // misma secuencia de piezas todo el dia
   holdType = null; canHold = true; paused = false; pauseReason = null; resumeAt = 0;
@@ -10522,7 +10524,7 @@ function frame(t) {
         showFx(mirrorMode ? "ESPEJO" : "NORMAL", "level");
       }
     }
-    let base = Math.max(80, 800 * Math.pow(.96, level - 1)) * (1 + .04 * chestProfile.slowFall) * fallMulAll();   // curva suave para 100 niveles (antes llegaba al tope en el nivel 12)
+    let base = Math.max(80, 800 * Math.pow(.96, (lvBase() > 1 ? Math.min(level, 45) : level) - 1)) * (1 + .04 * chestProfile.slowFall) * fallMulAll();   // curva suave para 100 niveles (antes llegaba al tope en el nivel 12)
     if (curRule === "rush") base *= .77;
     if (bossActive) base = Math.max(base, 320);          // en un combate de jefe la caida no pasa de cierto limite
     if (skillMs.mirror > 0) base *= 1.9;                  // con el espejo, las piezas caen mas lento para dar tiempo
@@ -11076,7 +11078,7 @@ function wkOnKill() {
 }
 setTimeout(() => { wkRender(); setInterval(wkRender, 60000); const b = $("weeklyBanner"); if (b) b.onclick = () => { selectMode("boss"); arenaStart = wkBoss(); weeklyRun = true; openCtrlSheet(); }; }, 0);
 function selectMode(m) {
-  gameMode = m; arenaStart = 0; weeklyRun = false;
+  gameMode = m; arenaStart = 0; weeklyRun = false; advBase = 1;
   document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("sel", b.dataset.mode === m));
   const mi = $("modeInfo"); if (mi) mi.textContent = modeInfoText(m);
 }
@@ -11606,7 +11608,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 21:20";
+const BUILD_STAMP = "2026-12-05 21:45";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
