@@ -4214,7 +4214,7 @@ let gateToastAt = 0;
 function recordAdventureLevel(lv) {
   if (MINI_MODE_CHANCE[gameMode] == null) return;
   if (GATE_ON && lv > adventureProgress.maxLevel && shopPower() < gateReq(lv)) {
-    if (Date.now() - gateToastAt > 20000) { gateToastAt = Date.now(); try { showFx("🔒 Nivel " + lv + " pide ⚡" + gateReq(lv) + " (tenés " + shopPower() + "). Mejorá en la tienda", "level"); } catch (e) { } }
+    if (Date.now() - gateToastAt > 20000) { gateToastAt = Date.now(); try { bpUntil = 0; bigPop("🔒 NIVEL " + lv + " BLOQUEADO", "Pide ⚡" + gateReq(lv) + " · tenés ⚡" + shopPower() + " · mejorá en la tienda", "cyan", 7); } catch (e) { } }
     return;
   }
   if (lv > adventureProgress.maxLevel) { adventureProgress.maxLevel = lv; saveAdventureProgress(); try { mapMilestone(lv); } catch (e) { } }
@@ -11606,7 +11606,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 21:00";
+const BUILD_STAMP = "2026-12-05 21:20";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
