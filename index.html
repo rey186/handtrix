@@ -3049,6 +3049,48 @@ html body #hmPet.hmz .tip { bottom: 48% !important; }
 #menuOver .over-rw{border:2px solid #f5b800!important;border-radius:14px!important;background:linear-gradient(180deg,rgba(60,24,150,.92),rgba(30,8,86,.94))!important}
 #menuOver #playAgain{background:var(--ui-verde) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#073000!important;min-height:58px;clip-path:none!important;border-radius:0!important}
 #menuOver .btn.ghost,#menuOver #saveScore{clip-path:none!important;border:2px solid #f5b800!important;border-radius:14px!important;background:linear-gradient(180deg,#6a2ee0,#3b1494 55%,#2a0e6e)!important;box-shadow:0 3px 0 #1a0850!important;color:#fff!important;font-weight:800!important;text-transform:none!important;min-height:44px}
+
+/* ===== Game Over futurista ===== */
+#menu:has(#menuOver:not([hidden])){justify-content:flex-start!important;overflow-y:auto!important;padding-top:max(14px,env(safe-area-inset-top))!important;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(90,60,255,.45),transparent 60%),radial-gradient(90% 50% at 50% 100%,rgba(255,60,160,.35),transparent 70%),repeating-linear-gradient(0deg,rgba(120,180,255,.07) 0 1px,transparent 1px 38px),repeating-linear-gradient(90deg,rgba(120,180,255,.07) 0 1px,transparent 1px 38px),#070520!important}
+#menu:has(#menuOver:not([hidden])) .logo-wrap{background:none!important;border:0!important;box-shadow:none!important;min-height:72px!important;padding:0!important;margin:0!important}
+body:has(#menuOver:not([hidden])) #hdFox{display:none!important}
+#menu:has(#menuOver:not([hidden])) #hubMusic{display:none}
+#menu:has(#menuOver:not([hidden])) #menuTitle:not(.logo){margin-top:8px!important;font-size:30px!important;letter-spacing:.14em;background:linear-gradient(90deg,#3dffe6,#8a7bff 50%,#ff5dd8);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 0 10px rgba(110,160,255,.8));animation:ovGlitch 3.2s steps(1) infinite}
+@keyframes ovGlitch{0%,92%,100%{transform:none}93%{transform:translateX(-3px) skewX(-6deg)}95%{transform:translateX(3px)}97%{transform:translateX(-2px) skewX(4deg)}}
+#menuOver{flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:10px!important;padding-bottom:22px}
+#menuOver > *{width:100%}
+#overText{order:1;position:relative;margin:2px 0!important;padding:14px 10px 12px!important;border-radius:6px;background:linear-gradient(180deg,rgba(20,14,70,.85),rgba(8,6,36,.9));border:1px solid rgba(110,180,255,.35);text-transform:none!important;overflow:hidden;
+  background-image:linear-gradient(180deg,rgba(20,14,70,.85),rgba(8,6,36,.9)),repeating-linear-gradient(0deg,rgba(120,200,255,.06) 0 1px,transparent 1px 4px)}
+#overText::before,#overText::after{content:"";position:absolute;width:16px;height:16px;border:2px solid #3dffe6;pointer-events:none;filter:drop-shadow(0 0 5px #3dffe6)}
+#overText::before{left:4px;top:4px;border-right:0;border-bottom:0}#overText::after{right:4px;bottom:4px;border-left:0;border-top:0}
+.ov-score{display:flex;flex-direction:column;align-items:center;line-height:1}
+.ov-score small{font:700 11px system-ui,sans-serif;letter-spacing:.35em;color:#8fd0ff;margin-bottom:6px}
+.ov-score b{font:900 46px/1 ui-monospace,Consolas,monospace;color:#fff;letter-spacing:.04em;text-shadow:0 0 14px #5aa8ff,0 0 30px #7a4dff}
+.ov-rec{font:900 12px system-ui,sans-serif;letter-spacing:.25em;color:#ffd23d;margin-bottom:8px;animation:ovBlink 1.2s ease-in-out infinite;text-shadow:0 0 10px #ffb300}
+@keyframes ovBlink{50%{opacity:.45}}
+.ov-chips,.ov-extra{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.ov-chips span{font:600 12px system-ui,sans-serif;color:#cfe4ff;padding:4px 10px;border-radius:999px;border:1px solid rgba(110,180,255,.45);background:rgba(60,100,255,.15)}
+.ov-chips span b{color:#fff}
+.ov-extra span{font:600 11px system-ui,sans-serif;color:#ffd9a0}
+#overNear{order:2;font-size:13px!important;margin:0!important}
+#overLoot{order:3;font-size:13px!important;line-height:1.35;margin:0!important;padding:8px 10px!important;border-radius:10px;border:1px solid rgba(255,210,61,.45)!important;background:rgba(255,210,61,.08)!important;color:#ffe9a8!important;white-space:pre-line}
+#overPow{order:3}
+#overStats{order:4;margin:0!important;width:100%!important}
+#overStats .os{position:relative;overflow:hidden}
+#overStats .os::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(160,220,255,.28),transparent);animation:ovSweep 4s ease-in-out infinite}
+@keyframes ovSweep{0%,60%{left:-60%}100%{left:130%}}
+#overStats .os:nth-child(n+5){display:none}#overStats.all .os:nth-child(n+5){display:flex}
+#ovMore{order:5;width:auto!important;padding:5px 16px;border-radius:999px;border:1px solid rgba(110,180,255,.5);background:rgba(40,60,160,.35);color:#bfe0ff;font:700 12px system-ui,sans-serif}
+#overRewards{order:6}
+#initialsBox{order:7}
+#playAgain{order:8}
+#shareScore,#backMenu{order:9;width:calc(50% - 5px)!important;margin:0!important;min-height:44px}
+#menuOver #initialsBox{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+#menuOver #initialsBox[hidden]{display:none}
+#menuOver #initialsBox .initials{margin:0}
+#menuOver #playAgain{margin-top:6px!important}
+
 #menuOver #saveScore{background:linear-gradient(180deg,#f5b800,#c98a00 55%,#8a5a00)!important;color:#2a1600!important}
 #menuOver #backMenu{border-image:none!important}
 #menuOver .initials input{border:2px solid #f5b800!important;border-radius:12px!important;background:#1a0850!important;color:#fff!important}
@@ -9063,7 +9105,14 @@ function gameOver(reason = "top") {
   try { overPowerInfo(reason); } catch (e) { }
   if (reason === "win" && weeklyWin) { near.textContent = "👑 ¡Venciste a " + weeklyWin.name + ", el jefe de la semana! " + (weeklyWin.first ? "+" + weeklyWin.g + " 💎 +" + weeklyWin.v + " 🟣" : "(premio ya cobrado)"); near.hidden = false; }
   const wkw = reason === "win" && weeklyWin ? weeklyWin : null; weeklyWin = null;
-  $("overText").textContent = (record ? "¡Nuevo récord! " : "") + `${score} puntos · ${lines} líneas · Nivel ${level}` + (comboCount > 1 ? ` · Combo x${comboCount}` : "") + extra;
+  { const ot = $("overText"), ex = String(extra || "").replace(/^\s*·\s*/, "").split(" · ").filter(Boolean);
+    ot.innerHTML = (record ? '<div class="ov-rec">★ NUEVO RÉCORD ★</div>' : "") + '<div class="ov-score"><small>PUNTUACIÓN</small><b id="ovScoreN">0</b></div>' +
+      '<div class="ov-chips"><span>📏 <b>' + lines + '</b> líneas</span><span>🎚️ Nivel <b>' + level + '</b></span>' + (comboCount > 1 ? '<span>🔗 Combo <b>x' + comboCount + '</b></span>' : "") + '</div>' +
+      (ex.length ? '<div class="ov-extra">' + ex.map(t => "<span>" + t + "</span>").join("") + "</div>" : "");
+    const n = document.getElementById("ovScoreN"), t0 = performance.now(), dur = Math.min(1400, 400 + score / 25);
+    const tick = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(score * (1 - Math.pow(1 - k, 3))); if (n) n.textContent = v.toLocaleString("es-AR"); if (k < 1 && n && n.isConnected) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    let mb = document.getElementById("ovMore"); if (!mb) { mb = document.createElement("button"); mb.id = "ovMore"; mb.type = "button"; mb.onclick = () => { const o = $("overStats").classList.toggle("all"); mb.textContent = o ? "▴ Menos estadísticas" : "▾ Más estadísticas"; }; $("overStats").after(mb); }
+    $("overStats").classList.remove("all"); mb.textContent = "▾ Más estadísticas"; try { $("menu").scrollTop = 0; } catch (e) { } }
   try { skTrack("bestScore", score, true); chOnGameOver(reason); } catch (e) { console.warn(e); }
   try { renderOverStats(); } catch (e) { }
   $("initialsBox").hidden = false;
@@ -11557,7 +11606,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 12:10";
+const BUILD_STAMP = "2026-12-05 21:00";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
