@@ -2475,6 +2475,18 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #skillBar{position:fixed;left:6px;bottom:235px;z-index:4;display:flex;flex-direction:column;gap:6px}
 #skillBar.g2{flex-direction:row;flex-wrap:wrap;width:98px}
 #skillBar[hidden]{display:none}
+#bossWarn{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;justify-content:space-between;background:rgba(40,0,0,.78);animation:bwFlash .8s ease-in-out infinite}
+#bossWarn[hidden]{display:none}
+#bossWarn .bw-bar{height:34px;background:repeating-linear-gradient(-45deg,#ffd21a 0 22px,#111 22px 44px);box-shadow:0 0 22px #ff2a2a}
+#bossWarn .bw-box{margin:auto;text-align:center;padding:0 18px;max-width:420px}
+#bossWarn .bw-ic{font-size:76px;line-height:1;color:#ffd21a;text-shadow:0 0 24px #ff2a2a;animation:bwPulse .8s ease-in-out infinite}
+#bossWarn .bw-t{font:900 46px/1.1 system-ui,sans-serif;letter-spacing:.08em;color:#ff3b3b;text-shadow:0 3px 0 #500,0 0 26px #ff1e1e}
+#bossWarn .bw-s{margin-top:6px;font:800 18px system-ui,sans-serif;color:#fff;letter-spacing:.05em}
+#bossWarn .bw-n{margin:10px 0 24px;font:900 30px system-ui,sans-serif;color:#ffd21a;text-shadow:0 0 14px #ff8a00;letter-spacing:.08em}
+#bossWarn .bw-go{font:900 19px system-ui,sans-serif;color:#fff;padding:16px 26px;border-radius:16px;border:3px solid #ffd21a;background:linear-gradient(180deg,#ff4a3a,#a80f12);box-shadow:0 0 22px rgba(255,60,40,.8);animation:bwPulse .9s ease-in-out infinite}
+#bossWarn .bw-go:active{transform:scale(.95)}
+@keyframes bwFlash{0%,100%{background:rgba(40,0,0,.78)}50%{background:rgba(110,0,0,.82)}}
+@keyframes bwPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 #skillBar button.locked{display:none}   /* habilidades bloqueadas fuera de la vista */
 body.nocam .touch-help{display:none !important}   /* sin cartel de ayuda tapando el tablero */
 #skillBar button{position:relative;width:46px;height:46px;border-radius:14px;border:2px solid #d4b062;background:linear-gradient(180deg,#27404f,#101c25);color:#fff;padding:0;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
@@ -4714,6 +4726,9 @@ const audio = (() => {
       else if (k === "dance") { [0, .18, .36, .54].forEach((d, i) => sfx("triangle", 660 + (i % 2) * 220, .1, .09, 0, d)); }
     },
     power() { if (!ctx || !on) return; const t = T0(); [72, 79, 84, 91].forEach((m, i) => { bell(hz(m), t + i * .06, .5, .13, (i - 1.5) * .25); }); hiss(t, .3, .07, 1200, 7000, 1); },
+    siren() { if (!ctx || !on) return () => {}; let alive = true;
+      const play = () => { if (!alive) return; const t = T0(); for (let i = 0; i < 4; i++) { voice("sawtooth", 620, t + i * .8, .4, .2, sfxBus || master, 960); voice("sawtooth", 960, t + i * .8 + .4, .4, .2, sfxBus || master, 620); } };
+      play(); const iv = setInterval(play, 3200); return () => { alive = false; clearInterval(iv); }; },
     bomb() { if (!ctx || !on) return; const t = T0(); thud(t, 120, 24, .9, .7); thud(t + .02, 70, 22, 1.1, .55); hiss(t, .8, .35, 3000, 120, .5); hiss(t + .05, .5, .2, 900, 80, .6); },
     ice() { if (!ctx || !on) return; const t = T0(); hiss(t, .7, .14, 9000, 1800, 3); [96, 100, 103, 108].forEach((m, i) => bell(hz(m), t + i * .08 + .05, .8, .1, (i - 1.5) * .3)); },
     bossSkill(id) {
@@ -5933,10 +5948,35 @@ function renderNextBoss(force) {
   bar.style.width = Math.max(3, Math.min(100, (lines - start) / (need - start) * 100)) + "%";
   txt.textContent = "👹 Próximo jefe: nivel " + nb + " · faltan " + left + (left === 1 ? " línea" : " líneas");
 }
+// ---------- Alerta de jefe: sirena + pantalla de peligro; la pelea empieza al tocar el botón ----------
+let bossWarnStop = null;
+function bossWarnShow(next) {
+  if (paused || over || !running) return false;
+  let el = document.getElementById("bossWarn");
+  if (!el) { el = document.createElement("div"); el.id = "bossWarn"; el.hidden = true;
+    el.innerHTML = '<div class="bw-bar"></div><div class="bw-box"><div class="bw-ic">⚠</div><div class="bw-t">¡ALERTA!</div><div class="bw-s"></div><div class="bw-n"></div><button type="button" class="bw-go">⚔ ¡ENFRENTAR AL JEFE!</button></div><div class="bw-bar"></div>';
+    document.body.appendChild(el); }
+  const nm = next.kind === "mini" ? "MINIJEFE" : next.kind === "arenaBoss" ? "JEFE" : (BOSSES[Math.max(0, Math.min(BOSSES.length - 1, next.level / 10 - 1))] || {}).name || "JEFE";
+  el.querySelector(".bw-s").textContent = next.kind === "mini" ? "Un minijefe se acerca" : "¡Jefe aproximándose!";
+  el.querySelector(".bw-n").textContent = nm;
+  paused = true; pauseReason = "warn"; softDrop = false; keys.down = false;
+  el.hidden = false; try { bossWarnStop = audio.siren(); } catch (e) { } try { haptic([120, 60, 120, 60, 200]); } catch (e) { }
+  const gid = gameId;
+  el.querySelector(".bw-go").onclick = () => {
+    if (bossWarnStop) { try { bossWarnStop(); } catch (e) { } bossWarnStop = null; }
+    el.hidden = true; if (gid !== gameId) return;
+    paused = false; pauseReason = null; lastT = 0; launchBossEncounter(next);
+  };
+  return true;
+}
 function startNextBossEncounter() {
   if (bossActive || bossChestPending || over || !running || !pendingBossEncounters.length) return;
   if (restMs > 0) return;
   const next = pendingBossEncounters.shift();
+  try { if (bossWarnShow(next)) return; } catch (e) { }
+  launchBossEncounter(next);
+}
+function launchBossEncounter(next) {
   if (next.kind === "mini") spawnMiniBoss(next.level); else if (next.kind === "arenaBoss") { bossSetup(); bossAtkAcc = -4000; } else spawnLevelBoss(next.level);
 }
 function discoverMiniBoss(id) {
@@ -9046,7 +9086,7 @@ function setPause(reason) {
   $("banner").hidden = false;
 }
 function resume() {
-  if (!paused || pauseReason === "chest" || pauseReason === "count") return;
+  if (!paused || pauseReason === "chest" || pauseReason === "count" || pauseReason === "warn") return;
   paused = false; pauseReason = null; resumeAt = 0; lastT = 0;
   $("banner").hidden = true; audio.resumeCtx();
   const pb = $("bPause"); if (pb) { pb.textContent = "Pausar"; pb.setAttribute("aria-pressed", "false"); }
@@ -11484,7 +11524,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-05 09:00";
+const BUILD_STAMP = "2026-12-05 10:00";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
