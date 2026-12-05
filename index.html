@@ -5239,6 +5239,7 @@ function bigPop(title, sub, theme, pri) {   // anuncio grande para logros; pri m
   } catch (e) { return false; }
 }
 function showFx(text, cls) {
+  return;   // sin textos de colores en partida: solo los anuncios grandes (bigPop)
   const el = document.createElement("div");
   el.className = "fx-text " + (cls || "");
   el.textContent = text;
@@ -11481,7 +11482,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-04 23:10";
+const BUILD_STAMP = "2026-12-04 23:40";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
