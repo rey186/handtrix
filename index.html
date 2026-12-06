@@ -2515,7 +2515,11 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #packOv .pk-art .pk-in{position:relative;width:86%;animation:pkFloat 3s ease-in-out infinite}
 #packOv .pk-stars{font-size:20px;letter-spacing:.12em;color:#ffd23d;text-shadow:0 0 10px #ffa600}#packOv .pk-stars span{color:rgba(255,255,255,.22);text-shadow:none}
 #packOv .pk-tag{margin-top:2px;padding:3px 14px;border-radius:999px;border:1px solid var(--pc);background:color-mix(in srgb,var(--pc) 22%,transparent);letter-spacing:.2em}
-#packOv .pk-dup{position:absolute;bottom:12px;font:700 10px system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+#packOv .pk-st{display:flex;flex-direction:column;gap:4px;width:88%;margin-top:4px;position:relative;z-index:2}
+#packOv .pk-st div{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pc) 70%,transparent);background:rgba(8,4,30,.62);text-align:center}
+#packOv .pk-st b{font:800 9px system-ui,sans-serif;letter-spacing:.16em;color:var(--pc)}
+#packOv .pk-st span{font:700 12px system-ui,sans-serif;color:#fff;line-height:1.2}
+#packOv .pk-dup{position:relative;margin-top:2px;font:700 10px system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.55)}
 #packOv .pk-foil{position:absolute;inset:0;border-radius:15px;pointer-events:none;mix-blend-mode:screen;opacity:.5;background:conic-gradient(from 20deg at 30% 20%,rgba(255,0,150,.35),rgba(0,220,255,.35),rgba(255,230,0,.35),rgba(120,255,120,.35),rgba(255,0,150,.35));-webkit-mask:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);mask:linear-gradient(115deg,transparent 30%,#000 50%,transparent 70%);-webkit-mask-size:260% 100%;mask-size:260% 100%;animation:pkFoil 3.2s ease-in-out 1.2s infinite}
 @keyframes pkFoil{0%{-webkit-mask-position:130% 0;mask-position:130% 0}100%{-webkit-mask-position:-130% 0;mask-position:-130% 0}}
 @keyframes pkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -6142,7 +6146,7 @@ function defeatMiniBoss() {
   chestProfile.violet += reward; saveChestProfile(); try { dailyAdd("minis", 1); } catch (e) { } markAdventureEncounter("mini", miniBossLevel); clearSkills(); bossActive = false; miniBossActive = false; b3dying = .55; renderBoss();
   showFx(`${miniBossRare ? "RARO · " : ""}MINIJEFE · +${reward} 🟣${cleanBonus ? " · RETO LIMPIO +2" : ""} · ${loot.label}`, "tetris"); score += 500 * miniBossLevel; updateHud(); audio.levelUp(); haptic([35, 35, 75]);
   { const mk = MINI_BOSSES[miniBossKind] || {}, gid = gameId; const nx = () => { startRest(restMini()); startNextBossEncounter(); };
-    try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", art: MINI_ART.has(String(mk.id)) ? String(mk.id) : "", color: mk.color, rarity: mk.rarity, tier: mk.tier | 0 }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
+    try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", art: MINI_ART.has(String(mk.id)) ? String(mk.id) : "", color: mk.color, rarity: mk.rarity, tier: mk.tier | 0, power: mk.powerLabel, sup: miniSkillText(mk) }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
 }
 // --- modelos 3D: cada jefe tiene forma, aura, particulas y comportamiento propios ---
 let b3 = null, b3raf = 0, b3hit = 0, b3spawn = 0, b3last = 0, b3dying = 0, b3lunge = 0, b3rage = 0, b3clock = 0, b3glowTex = null, b3charge = 0;
@@ -7076,7 +7080,7 @@ function packReveal(j, cb) {
   if (!ov) { ov = document.createElement("div"); ov.id = "packOv"; ov.hidden = true; document.body.appendChild(ov); }
   const boss = j.kind === "boss", gid = gameId;
   ov.className = boss ? "boss" : "mini"; ov.style.setProperty("--pc", boss ? "#ffd23d" : ["#4fc3ff", "#5dff6a", "#ff5a3c", "#d45cff", "#ffd23d"][Math.max(0, Math.min(4, j.tier | 0))]);
-  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art ? " art" : "") + '">' + (j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div><div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
+  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art ? " art" : "") + '">' + (j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div>' + (j.power || j.sup ? '<div class="pk-st">' + (j.power ? '<div><b>⚡ PODER</b><span>' + String(j.power).replace(/</g, "") + '</span></div>' : "") + (j.sup ? '<div><b>💥 SÚPER ATAQUE</b><span>' + String(j.sup).replace(/</g, "") + '</span></div>' : "") + '</div>' : "") + '<div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
   const wasPaused = paused, wasReason = pauseReason; paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; ov.hidden = false;
   try { audio.levelUp(); } catch (e) { }
   const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
@@ -7089,7 +7093,7 @@ function bossDefeated() {
   try { skTrack("bosses", 1); petReact("cheer"); } catch (e) { }
   if (miniBossActive) { defeatMiniBoss(); return; }
   if (BOSS_LEVEL_MODES.includes(gameMode)) { markAdventureEncounter("boss", level); if (isBossLv(level) && level <= 100) worldWinLv = level; }
-  { const bi = bossIdx % BOSSES.length; packJob = { kind: "boss", name: bossDef().name, icon: BOSS_ICONS[bi], isNew: !bossSeen().includes(bi), color: BOSSES[bi].color || "#ffd23d" }; }
+  { const bi = bossIdx % BOSSES.length; packJob = { kind: "boss", name: bossDef().name, icon: BOSS_ICONS[bi], isNew: !bossSeen().includes(bi), color: BOSSES[bi].color || "#ffd23d", power: bossSkillOf(bi).label, sup: bossSkillOf(bi).desc }; }
   markBoss(bossIdx % BOSSES.length); try { wkOnKill(); } catch (e) { }
   const bonus = 500 * (bossIdx + 1);
   if (bossNoHit) { try { unlockAch("boss_nohit"); } catch (e) { } }
@@ -9044,7 +9048,7 @@ function renderAlbum() {
       detail: it => {
         const m = MINI_BOSSES.find(x => x.id === it.id);
         if (it.locked) return { tag: m.rarity, hint: m.rare ? "SECRETO · cerca de 1,2% de probabilidad por encuentro" : "Desconocido hasta encontrarlo en una partida." };
-        return { tag: m.rarity, rows: [["⚡ Poder", m.powerLabel], ["Efecto", miniSkillText(m)]], hint: m.rare ? "Encuentro secreto descubierto" : "Identidad descubierta", action: { label: "👁 Verlo en 3D", run: () => miniPreview(MINI_BOSSES.indexOf(m)) } };
+        return { tag: m.rarity, rows: [["⚡ Poder", m.powerLabel], ["Efecto", miniSkillText(m)]], hint: m.rare ? "Encuentro secreto descubierto" : "Identidad descubierta", action: MINI_ART.has(String(m.id)) ? null : { label: "👁 Verlo en 3D", run: () => miniPreview(MINI_BOSSES.indexOf(m)) } };
       } });
     albumMiniBr.root = mh;
   }
@@ -9076,7 +9080,7 @@ function renderAdminCatalog() {
       items: () => MINI_BOSSES.map(m => ({ id: m.id, icon: miniIcon(m), name: m.name, color: m.color, group: m.rarity, rare: m.rare, found: miniFound(m), locked: false })),
       detail: it => {
         const m = MINI_BOSSES.find(x => x.id === it.id);
-        return { tag: m.rarity + (m.rare ? " · SECRETO" : ""), rows: [["⚡ Poder", m.powerLabel], ["Efecto", miniSkillText(m)], ["Filas", m.rows], ["Duración", ((m.duration || 0) / 1000).toFixed(2) + " s"], ["Cristales", m.crystals], ["Probabilidad", (m.weight / totalWeight * 100).toFixed(2) + "% por encuentro"], ["Estado", miniFound(m) ? "Encontrado ✓" : "Aún no encontrado"]], action: { label: "👁 Verlo en 3D", run: () => miniPreview(MINI_BOSSES.indexOf(m)) } };
+        return { tag: m.rarity + (m.rare ? " · SECRETO" : ""), rows: [["⚡ Poder", m.powerLabel], ["Efecto", miniSkillText(m)], ["Filas", m.rows], ["Duración", ((m.duration || 0) / 1000).toFixed(2) + " s"], ["Cristales", m.crystals], ["Probabilidad", (m.weight / totalWeight * 100).toFixed(2) + "% por encuentro"], ["Estado", miniFound(m) ? "Encontrado ✓" : "Aún no encontrado"]], action: MINI_ART.has(String(m.id)) ? null : { label: "👁 Verlo en 3D", run: () => miniPreview(MINI_BOSSES.indexOf(m)) } };
       } });
     const bonuses = CHEST_BONUSES.map(b => ({ id: b.name, prize: b.id, icon: b.icon, name: b.name, color: "#ffd23d", b })).concat([{ id: "gold", prize: "special", icon: "🌟", name: "Cofre dorado", color: "#ffe27a" }]);
     admChestBr = makeBrowser($("admChestBrowser"), {
@@ -11690,7 +11694,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-06 12:50";
+const BUILD_STAMP = "2026-12-06 13:25";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
