@@ -733,6 +733,11 @@
   .br-chip .ck { position:absolute; top:2px; right:4px; font-size:10px; color:#4dff8a; }
   .br-chip small { position:absolute; bottom:2px; left:0; right:0; font-size:8px; letter-spacing:.04em; color:#cfc7f3; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; padding:0 2px; }
   .br-chip.rare-chip { --bc:#f1c75b; }
+  .br-img { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
+  .br-chip .br-img { width:86%; height:86%; filter:drop-shadow(0 0 5px var(--bc)); }
+  .br-av.art { width:168px; height:168px; border-radius:22px; background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--bc) 38%,#1a1240),#05041a 82%); box-shadow:0 0 30px color-mix(in srgb,var(--bc) 60%,transparent); }
+  .br-av.art .br-img { width:92%; height:92%; filter:drop-shadow(0 0 12px var(--bc)); }
+  .br-chip.locked .br-img { filter:grayscale(1) brightness(0); opacity:.5; }
   .br-av.stage { width:150px; height:150px; border-radius:22px; overflow:hidden; background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--bc) 30%,#1a1240),#05041a 80%); }
   .p3cv { width:100%; height:100%; display:block; }
   #chestPrize { width:120px; height:120px; margin:0 auto 4px; border-radius:20px; overflow:hidden; border:1px solid color-mix(in srgb,var(--rc,#ffd23d) 55%,transparent); background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc,#ffd23d) 28%,#1a1240),#05041a 80%); box-shadow:0 0 22px color-mix(in srgb,var(--rc,#ffd23d) 40%,transparent); }
@@ -8981,6 +8986,7 @@ function makeBrowser(root, cfg) {
       ${d.rows && d.rows.length ? `<div class="br-rows">${d.rows.map(r => `<div class="br-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>` : ""}
       ${d.hint ? `<p class="br-hint">${d.hint}</p>` : ""}<div class="br-act"></div><div class="br-pos">${st.sel + 1} / ${list.length}</div></div>
       <button class="br-nav" aria-label="Siguiente" ${list.length < 2 ? "disabled" : ""}>›</button>`;
+    { const av0 = det.querySelector(".br-av"); if (av0 && av0.querySelector(".br-img")) av0.classList.add("art"); }
     if (cfg.stage && it.prize) { const av = det.querySelector(".br-av"); if (av) { const old = av.innerHTML; av.classList.add("stage"); if (!cfg.stage(av, it)) { av.classList.remove("stage"); av.innerHTML = old; } } }
     const nav = det.querySelectorAll(".br-nav");
     nav[0].onclick = () => { st.sel = (st.sel - 1 + list.length) % list.length; render(); };
@@ -9003,6 +9009,7 @@ const MINI_FILTERS = [{ id: "all", label: "Todos" }, { id: "COMÚN", label: "Com
 const MINI_SKILL_NAMES = { rage: "Frenesí: acelera la caída", vortex: "Espejo: invierte controles", crystal: "Cristales: agrega bloques", glitch: "Glitch: distorsiona la vista", ink: "Tinta: cubre el tablero" };
 const BOSS_HINTS = ["Llegá al nivel 10", "Llegá al nivel 20", "Llegá al nivel 30", "Llegá al nivel 40", "Llegá al nivel 50", "Llegá al nivel 60", "Llegá al nivel 70", "Llegá al nivel 80", "Llegá al nivel 90", "Jefe final · nivel 100"];
 const bossSkillOf = i => i < BOSS_SKILLS.length ? BOSS_SKILLS[i] : { label: "CAOS TOTAL", desc: "dos habilidades a la vez" };
+const miniIcon = m => MINI_ART.has(String(m.id)) ? `<img class="br-img" src="mini_${m.id}.webp" alt="" draggable="false">` : (m.rare ? "🌟" : m.icon);
 const miniFound = m => adventureProgress.miniKinds.includes(m.id);
 const miniSkillText = m => (Array.isArray(m.skill) ? m.skill : [m.skill]).map(id => MINI_SKILL_NAMES[id] || id).join(" + ");
 
@@ -9033,7 +9040,7 @@ function renderAlbum() {
     albumBossBr.root = bh;
     albumMiniBr = makeBrowser(mh, {
       filters: MINI_FILTERS,
-      items: () => MINI_BOSSES.map(m => ({ id: m.id, icon: m.rare ? "🌟" : m.icon, name: m.name, color: m.color, group: m.rarity, rare: m.rare, found: miniFound(m), locked: albumAll ? false : !miniFound(m) })),
+      items: () => MINI_BOSSES.map(m => ({ id: m.id, icon: miniIcon(m), name: m.name, color: m.color, group: m.rarity, rare: m.rare, found: miniFound(m), locked: albumAll ? false : !miniFound(m) })),
       detail: it => {
         const m = MINI_BOSSES.find(x => x.id === it.id);
         if (it.locked) return { tag: m.rarity, hint: m.rare ? "SECRETO · cerca de 1,2% de probabilidad por encuentro" : "Desconocido hasta encontrarlo en una partida." };
@@ -9066,7 +9073,7 @@ function renderAdminCatalog() {
     admBossBr.root = $("admBossBrowser");
     admMiniBr = makeBrowser($("admMiniBrowser"), {
       filters: MINI_FILTERS,
-      items: () => MINI_BOSSES.map(m => ({ id: m.id, icon: m.rare ? "🌟" : m.icon, name: m.name, color: m.color, group: m.rarity, rare: m.rare, found: miniFound(m), locked: false })),
+      items: () => MINI_BOSSES.map(m => ({ id: m.id, icon: miniIcon(m), name: m.name, color: m.color, group: m.rarity, rare: m.rare, found: miniFound(m), locked: false })),
       detail: it => {
         const m = MINI_BOSSES.find(x => x.id === it.id);
         return { tag: m.rarity + (m.rare ? " · SECRETO" : ""), rows: [["⚡ Poder", m.powerLabel], ["Efecto", miniSkillText(m)], ["Filas", m.rows], ["Duración", ((m.duration || 0) / 1000).toFixed(2) + " s"], ["Cristales", m.crystals], ["Probabilidad", (m.weight / totalWeight * 100).toFixed(2) + "% por encuentro"], ["Estado", miniFound(m) ? "Encontrado ✓" : "Aún no encontrado"]], action: { label: "👁 Verlo en 3D", run: () => miniPreview(MINI_BOSSES.indexOf(m)) } };
@@ -11683,7 +11690,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-06 11:00";
+const BUILD_STAMP = "2026-12-06 12:50";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
