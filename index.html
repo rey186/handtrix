@@ -2518,6 +2518,9 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #packOv.open .pk-card{animation:pkCard .7s cubic-bezier(.2,1.3,.4,1) .35s forwards}
 #packOv .pk-card::before{content:"";position:absolute;inset:0;border-radius:15px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:pkShine 2.6s ease-in-out 1.1s infinite}
 #packOv .pk-in{width:68%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:86px;border-radius:50%;overflow:hidden;border:2px solid var(--pc);background:radial-gradient(circle,rgba(255,255,255,.14),rgba(0,0,0,.35));box-shadow:0 0 18px var(--pc)}
+#packOv .pk-in.art{width:118%;overflow:visible;border:0;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 35%,transparent),transparent 68%);box-shadow:none;border-radius:0}
+#packOv .pk-in.art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px var(--pc))}
+#packOv .pk-art:has(.art){margin:0 0 4px}
 #packOv .pk-in .br-ic3{width:100%;height:100%;object-fit:cover}
 #packOv .pk-nm{font:900 22px system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-align:center;padding:0 8px;text-shadow:0 0 12px var(--pc)}
 #packOv .pk-tag{font:800 11px system-ui,sans-serif;letter-spacing:.28em;color:var(--pc)}
@@ -6134,7 +6137,7 @@ function defeatMiniBoss() {
   chestProfile.violet += reward; saveChestProfile(); try { dailyAdd("minis", 1); } catch (e) { } markAdventureEncounter("mini", miniBossLevel); clearSkills(); bossActive = false; miniBossActive = false; b3dying = .55; renderBoss();
   showFx(`${miniBossRare ? "RARO · " : ""}MINIJEFE · +${reward} 🟣${cleanBonus ? " · RETO LIMPIO +2" : ""} · ${loot.label}`, "tetris"); score += 500 * miniBossLevel; updateHud(); audio.levelUp(); haptic([35, 35, 75]);
   { const mk = MINI_BOSSES[miniBossKind] || {}, gid = gameId; const nx = () => { startRest(restMini()); startNextBossEncounter(); };
-    try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", color: mk.color, rarity: mk.rarity, tier: mk.tier | 0 }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
+    try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", art: MINI_ART.has(String(mk.id)) ? String(mk.id) : "", color: mk.color, rarity: mk.rarity, tier: mk.tier | 0 }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
 }
 // --- modelos 3D: cada jefe tiene forma, aura, particulas y comportamiento propios ---
 let b3 = null, b3raf = 0, b3hit = 0, b3spawn = 0, b3last = 0, b3dying = 0, b3lunge = 0, b3rage = 0, b3clock = 0, b3glowTex = null, b3charge = 0;
@@ -7061,13 +7064,14 @@ function bossHit(cleared, spin, perfect) {
 }
 // ---------- Sobre de figuritas: al derrotar a un jefe/minijefe se abre y sale su carta ----------
 let packJob = null;
+const MINI_ART = new Set(["0", "1", "2", "3", "4", "5", "6", "7", "8", "38"]);   // minijefes con ilustración propia (mini_<id>.webp)
 function packReveal(j, cb) {
   if (over || !running) { cb(); return; }
   let ov = document.getElementById("packOv");
   if (!ov) { ov = document.createElement("div"); ov.id = "packOv"; ov.hidden = true; document.body.appendChild(ov); }
   const boss = j.kind === "boss", gid = gameId;
   ov.className = boss ? "boss" : "mini"; ov.style.setProperty("--pc", boss ? "#ffd23d" : ["#4fc3ff", "#5dff6a", "#ff5a3c", "#d45cff", "#ffd23d"][Math.max(0, Math.min(4, j.tier | 0))]);
-  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in">' + (j.icon || "👹") + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div><div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
+  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art ? " art" : "") + '">' + (j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div><div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
   const wasPaused = paused, wasReason = pauseReason; paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; ov.hidden = false;
   try { audio.levelUp(); } catch (e) { }
   const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
@@ -11679,7 +11683,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-06 09:30";
+const BUILD_STAMP = "2026-12-06 10:30";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
