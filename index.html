@@ -566,6 +566,7 @@
   .boss-bar i { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, var(--bc), #fff3); transition: width .25s ease; box-shadow: 0 0 12px var(--bc); }
   .boss-bar span { position: relative; display: block; text-align: center; font-size: 10px; line-height: 14px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
   .boss-atk { grid-column: 2; display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+  #bossArmor { background: linear-gradient(90deg,#9ff0ff,#2f86ff) !important; box-shadow: 0 0 12px #5ec8ff !important; width: 0; opacity: .95; border-right: 2px solid #fff; } .boss-bar:not(.armored) #bossArmor { display: none; } .boss-bar.armored #bossHp { opacity: .35; } .boss-bar.armored { border-color: #7fe9ff; box-shadow: 0 0 10px #4fb8ff88; }
   .boss-bar.thin { height: 6px; border-radius: 4px; } .boss-bar.thin i { background: #ffd23d; box-shadow: 0 0 8px #ffd23d; transition: none; width: 0; }
   .boss-panel.warn { animation: bossWarn .5s ease-in-out infinite alternate; }
   .boss-panel.warn .boss-bar.thin i { background: #ff4d6d; box-shadow: 0 0 10px #ff4d6d; }
@@ -2499,16 +2500,16 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 #packOv .pk-stage{position:relative;width:min(62vw,250px);aspect-ratio:289/583;max-height:62vh}
 #packOv .pk-pack{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.7)) drop-shadow(0 0 22px var(--pc));animation:pkDrop .8s cubic-bezier(.3,1.4,.5,1) both,pkBob 2.4s ease-in-out .9s infinite;cursor:pointer}
 #packOv.shake .pk-pack{animation:pkShake .12s linear infinite}
-#packOv.open .pk-pack{animation:pkBody .75s ease-in .55s forwards;pointer-events:none;clip-path:polygon(0 12.5%,7% 14.5%,15% 12%,23% 14.8%,31% 12.3%,40% 14.6%,48% 12%,57% 14.8%,65% 12.4%,74% 14.6%,82% 12.2%,91% 14.7%,100% 12.5%,100% 100%,0 100%)}
+#packOv.open .pk-pack{animation:pkBody 1.2s ease-in 1.5s forwards;pointer-events:none;clip-path:polygon(0 12.5%,7% 14.5%,15% 12%,23% 14.8%,31% 12.3%,40% 14.6%,48% 12%,57% 14.8%,65% 12.4%,74% 14.6%,82% 12.2%,91% 14.7%,100% 12.5%,100% 100%,0 100%)}
 #packOv .pk-top{}
-#packOv .pk-lid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3;filter:drop-shadow(0 0 18px var(--pc));clip-path:polygon(0 0,100% 0,100% 12.5%,91% 14.7%,82% 12.2%,74% 14.6%,65% 12.4%,57% 14.8%,48% 12%,40% 14.6%,31% 12.3%,23% 14.8%,15% 12%,7% 14.5%,0 12.5%);transform-origin:8% 13%;animation:pkLid .8s cubic-bezier(.3,.1,.6,1) forwards}
-#packOv .pk-beam{position:absolute;left:-6%;right:-6%;bottom:87.5%;height:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#fff 0,color-mix(in srgb,var(--pc) 70%,#fff) 25%,transparent 70%);filter:blur(5px);opacity:0;animation:pkBeam 1.1s ease-out .05s forwards;transform-origin:50% 100%}
+#packOv .pk-lid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3;filter:drop-shadow(0 0 18px var(--pc));clip-path:polygon(0 0,100% 0,100% 12.5%,91% 14.7%,82% 12.2%,74% 14.6%,65% 12.4%,57% 14.8%,48% 12%,40% 14.6%,31% 12.3%,23% 14.8%,15% 12%,7% 14.5%,0 12.5%);transform-origin:8% 13%;animation:pkLid 1.7s cubic-bezier(.25,.1,.4,1) forwards}
+#packOv .pk-beam{position:absolute;left:-6%;right:-6%;bottom:87.5%;height:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#fff 0,color-mix(in srgb,var(--pc) 70%,#fff) 25%,transparent 70%);filter:blur(5px);opacity:0;animation:pkBeam 2.2s ease-out .05s forwards;transform-origin:50% 100%}
 #packOv.open .pk-card{z-index:1}
 #packOv.open .pk-stage{overflow:visible}
 #packOv .pk-go{position:relative;z-index:5}
 #packOv .pk-stage{pointer-events:auto}
 #packOv.open .pk-stage{pointer-events:none}
-#packOv .pk-sp{position:absolute;left:50%;top:48%;width:9px;height:9px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc),0 0 18px #fff;opacity:0;animation:pkSp 1.1s ease-out forwards;pointer-events:none;z-index:4}
+#packOv .pk-sp{position:absolute;left:50%;top:48%;width:9px;height:9px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc),0 0 18px #fff;opacity:0;animation:pkSp 1.4s ease-out forwards;pointer-events:none;z-index:4}
 @keyframes pkSp{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
 #packOv .pk-c{position:absolute;width:26px;height:26px;border:3px solid var(--pc);filter:drop-shadow(0 0 5px var(--pc));pointer-events:none}
 #packOv .pk-c.a{left:8px;top:8px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}#packOv .pk-c.b{right:8px;top:8px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
@@ -2529,7 +2530,7 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 @keyframes pkFoil{0%{-webkit-mask-position:130% 0;mask-position:130% 0}100%{-webkit-mask-position:-130% 0;mask-position:-130% 0}}
 @keyframes pkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 #packOv .pk-card{position:absolute;inset:-4% -12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:18px;border:3px solid var(--pc);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pc) 38%,#1a0c4a),#0b0626 72%);box-shadow:0 0 30px var(--pc),inset 0 0 26px rgba(255,255,255,.12);opacity:0;transform:scale(.4) rotate(-6deg);pointer-events:none}
-#packOv.open .pk-card{animation:pkCardUp .9s cubic-bezier(.2,1.1,.4,1) .3s forwards}
+#packOv.open .pk-card{animation:pkCardUp 1.6s cubic-bezier(.2,1.05,.4,1) 1.1s forwards}
 #packOv .pk-card::before{content:"";position:absolute;inset:0;border-radius:15px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:pkShine 2.6s ease-in-out 1.1s infinite}
 #packOv .pk-in{width:68%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:86px;border-radius:50%;overflow:hidden;border:2px solid var(--pc);background:radial-gradient(circle,rgba(255,255,255,.14),rgba(0,0,0,.35));box-shadow:0 0 18px var(--pc)}
 #packOv .pk-in.art{width:118%;overflow:visible;border:0;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 35%,transparent),transparent 68%);box-shadow:none;border-radius:0}
@@ -2546,8 +2547,8 @@ body.nocam #board{background:linear-gradient(180deg,rgba(6,5,26,.30),rgba(10,6,3
 @keyframes pkBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
 @keyframes pkShake{0%{transform:translate(-4px,2px) rotate(-3deg)}25%{transform:translate(4px,-2px) rotate(3deg)}50%{transform:translate(-3px,-3px) rotate(-2deg)}75%{transform:translate(3px,3px) rotate(2deg)}100%{transform:translate(-4px,2px) rotate(-3deg)}}
 @keyframes pkOpen{0%{transform:scale(1);opacity:1;filter:brightness(1)}60%{transform:scale(1.25);opacity:1;filter:brightness(3)}100%{transform:scale(1.6);opacity:0;filter:brightness(5)}}
-@keyframes pkLid{0%{transform:none;opacity:1}25%{transform:translate(-6%,-4%) rotate(-10deg)}100%{transform:translate(-70%,-170%) rotate(-62deg);opacity:0}}
-@keyframes pkBeam{0%{opacity:0;height:0}25%{opacity:1;height:120%}100%{opacity:0;height:260%}}
+@keyframes pkLid{0%{transform:none;opacity:1}30%{transform:translate(-4%,-3%) rotate(-7deg)}55%{transform:translate(-14%,-22%) rotate(-22deg);opacity:1}100%{transform:translate(-70%,-170%) rotate(-62deg);opacity:0}}
+@keyframes pkBeam{0%{opacity:0;height:0}20%{opacity:1;height:110%}60%{opacity:1;height:200%}100%{opacity:0;height:260%}}
 @keyframes pkBody{0%{transform:none;opacity:1}100%{transform:translateY(60px) scale(.92);opacity:0}}
 @keyframes pkCardUp{0%{opacity:0;transform:translateY(28%) scale(.55)}45%{opacity:1;transform:translateY(-6%) scale(1.06) rotate(1.5deg)}100%{opacity:1;transform:none}}
 @keyframes pkCard{0%{opacity:0;transform:scale(.4) rotate(-6deg)}100%{opacity:1;transform:none}}
@@ -3646,7 +3647,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
   <aside class="boss-panel" id="bossPanel" hidden aria-live="polite">
     <canvas id="boss3d" aria-hidden="true"></canvas>
     <div class="boss-head"><span class="boss-tag">JEFE <b id="bossNum">1</b></span><b class="boss-name" id="bossName">GLITCH</b><span class="boss-skill" id="bossSkill"></span><span class="boss-skill" id="bossBuffs" style="color:#7dffe0"></span></div>
-    <div class="boss-bar" role="img" aria-label="Vida del jefe"><i id="bossHp"></i><span id="bossHpTxt">10 / 10</span></div>
+    <div class="boss-bar" role="img" aria-label="Vida del jefe"><i id="bossHp"></i><i id="bossArmor"></i><span id="bossHpTxt">10 / 10</span></div>
     <div class="boss-prev-ctl"><button class="btn ghost small" id="bpPrev">‹ Anterior</button><button class="btn small" id="bpClose">Cerrar</button><button class="btn ghost small" id="bpAtk">⚡ Probar ataque</button><button class="btn ghost small" id="bpNext">Siguiente ›</button></div>
     <div class="boss-atk"><span>ATAQUE</span><div class="boss-bar thin"><i id="bossAtk"></i></div></div>
   </aside>
@@ -4852,7 +4853,7 @@ const audio = (() => {
     siren() { if (!ctx || !on) return () => {}; let alive = true;
       const play = () => { if (!alive) return; const t = T0(); for (let i = 0; i < 4; i++) { voice("sawtooth", 620, t + i * .8, .4, .2, sfxBus || master, 960); voice("sawtooth", 960, t + i * .8 + .4, .4, .2, sfxBus || master, 620); } };
       play(); const iv = setInterval(play, 3200); return () => { alive = false; clearInterval(iv); }; },
-    rip() { if (!ctx || !on) return; const t = T0(); hiss(t, .42, .26, 7000, 1100, 2); hiss(t + .05, .3, .16, 3500, 600, 1); thud(t + .38, 160, 40, .35, .35); },
+    rip() { if (!ctx || !on) return; const t = T0(); hiss(t, .9, .26, 7000, 900, 2); hiss(t + .1, .7, .16, 3500, 500, 1); hiss(t + 1.1, .6, .12, 2500, 5000, 1); thud(t + 1.15, 160, 40, .35, .35); },
     bomb() { if (!ctx || !on) return; const t = T0(); thud(t, 120, 24, .9, .7); thud(t + .02, 70, 22, 1.1, .55); hiss(t, .8, .35, 3000, 120, .5); hiss(t + .05, .5, .2, 900, 80, .6); },
     ice() { if (!ctx || !on) return; const t = T0(); hiss(t, .7, .14, 9000, 1800, 3); [96, 100, 103, 108].forEach((m, i) => bell(hz(m), t + i * .08 + .05, .8, .1, (i - 1.5) * .3)); },
     bossSkill(id) {
@@ -6047,6 +6048,7 @@ function pickMiniBossIndex() {
 let arenaStart = 0, bossNoHit = true;   // arenaStart: jefe con el que arranca la Arena (rejugar)
 let bossIdx = 0, bossHp = 0, bossAtkAcc = 0, bossWarned = false, bossActive = false, bossKills = 0;
 let miniBossActive = false, miniBossLevel = 0, miniBossKind = 0, miniBossTookHit = false, miniBossRare = false, pendingBossEncounters = [], bossChestPending = false;
+let bossArmor = 0, bossArmorMax = 0, bossArmor2 = false;
 let bossShield = 0, bossDmgMul = 1, bossEveryMul = 1, bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 }, gameId = 0;
 // Dificultad por nivel: pasado el nivel libre, jefes con mas vida y ataques mas rapidos; el poder de tienda (⚡) alivia parte
 let diffLock = null;
@@ -6069,7 +6071,7 @@ function bossDef0() {
     return { ...m, hp: Math.min(34, 6 + Math.round(miniBossLevel * .3) + tierHp), every: Math.max(m.rare ? 8500 : 10500, (m.rare ? 15000 : 22000) - (miniBossLevel - 2) * 250 - m.tier * 450), mini: true };
   }
   const b = BOSSES[bossIdx % BOSSES.length], lap = Math.floor(bossIdx / BOSSES.length);
-  let hp = b.hp + lap * 6, ev = Math.max(6500, b.every - lap * 1500) * bossEveryMul;
+  let hp = Math.round((b.hp + lap * 6) * 1.7), ev = Math.max(6500, b.every - lap * 1500) * bossEveryMul;
   if (weeklyRun && gameMode === "boss" && bossKills === 0) { const m = WK_MODS[wkWeek() % WK_MODS.length]; hp = Math.round(hp * m.hp); ev = Math.round(ev * m.ev); }
   return { ...b, hp, every: ev };
 }
@@ -6133,7 +6135,7 @@ function spawnMiniBoss(lv) {
   miniBossKind = pickMiniBossIndex(); miniBossRare = MINI_BOSSES[miniBossKind].rare;
   miniBossActive = true; miniBossLevel = lv; miniBossTookHit = false; bossActive = true;
   discoverMiniBoss(MINI_BOSSES[miniBossKind].id); bossShield = chestProfile.miniShield | 0; bossDmgMul = 1; bossEveryMul = 1 + chestProfile.bClock * .05;
-  diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = -2600; bossWarned = false;
+  diffFreeze(); bossHp = bossDef().hp; bossArmor = 0; bossAtkAcc = -2600; bossWarned = false;
   $("bossPanel").classList.remove("warn"); $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh();
   recordAdventureLevel(lv); showFx(miniBossRare ? `🌟 ¡MINIJEFE SECRETO! ${bossDef().name} · NIVEL ${lv}` : `⚠ ${bossDef().name} · ${bossDef().powerLabel} · RETO SIN DAÑO (+2 🟣)`, "level"); audio.over(); shakeBoard(); haptic([50, 35, 50]);
 }
@@ -6159,7 +6161,7 @@ function defeatMiniBoss() {
     try { packReveal({ kind: "mini", name: mk.name || "Minijefe", icon: mk.icon || "👾", art: MINI_ART.has(String(mk.id)) ? String(mk.id) : "", color: mk.color, rarity: mk.rarity, tier: mk.tier | 0, power: mk.powerLabel, sup: miniSkillText(mk) }, () => { if (gid === gameId) nx(); }); } catch (e) { nx(); } }
 }
 // --- modelos 3D: cada jefe tiene forma, aura, particulas y comportamiento propios ---
-let b3 = null, b3raf = 0, b3hit = 0, b3spawn = 0, b3last = 0, b3dying = 0, b3lunge = 0, b3rage = 0, b3clock = 0, b3glowTex = null, b3charge = 0;
+let b3PR = 1.5, b3slow = 0, b3lr = 0, b3 = null, b3raf = 0, b3hit = 0, b3spawn = 0, b3last = 0, b3dying = 0, b3lunge = 0, b3rage = 0, b3clock = 0, b3glowTex = null, b3charge = 0;
 // Un solo contexto WebGL compartido para el jefe 3D y la mascota/cofres (menos memoria y menos peleas con el bucle del tablero).
 // Cada vista dibuja en una zona del canvas compartido y la copia a su propio canvas 2D. Si falla, vuelve al renderer propio.
 let glSh = null;
@@ -6559,7 +6561,7 @@ function b3fx(dt) {
 }
 function b3clear() {
   const s = b3; if (!s || !s.root) return;
-  s.sc.remove(s.root); s.root.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  s.sc.remove(s.root); const _sh = new Set(Object.values(BOSS_GLB).map(d => d && d.geo)); s.root.traverse(o => { if (o.geometry && !_sh.has(o.geometry)) o.geometry.dispose(); });
   s.mats.forEach(m => m.dispose()); s.extra.forEach(m => m.dispose()); s.mats = []; s.extra = []; s.root = null;
 }
 // ---------- Minijefes 3D: 50 diseños propios ----------
@@ -6990,10 +6992,27 @@ function b3set() {
   b3frame(performance.now());
   if (!b3raf && !reduceMotion) b3raf = requestAnimationFrame(b3loop);
 }
+// Cada jefe se mueve distinto: su forma de flotar y su propia manera de atacar
+function b3pose(K, t, L, rg) {
+  const TAU = Math.PI * 2, P = { x: 0, y: 0, z: L * 1.4, rx: 0, ry: 0, rz: 0, s: 1 };
+  switch (K) {
+    case 0: P.rz = Math.sin(t * 1.1) * .05; P.z = L * 1.5; break;                                                                        // BYTRIX: embiste
+    case 1: P.rz = Math.sin(t * 1.3) * .14; P.ry = Math.sin(t * .9) * .25 + (1 - L) * TAU; P.z = L * .8; break;                           // VORTEX: gira en remolino
+    case 2: P.x = Math.sin(t * .8) * .45; P.y = Math.sin(t * 1.6) * .22 - Math.sin(L * Math.PI) * 1.2; P.rx = L * .4; P.z = L; break;    // OMEGA: deriva y aplasta
+    case 3: P.y = -Math.abs(Math.sin(t * 1.1)) * .22; P.x = Math.sin(L * 30) * .14 * L; P.z = L * 1.7; break;                              // NEMESIS: pisadas pesadas
+    case 4: P.x = Math.sin(t * 1.2) * .5 + Math.sin(L * TAU * 1.5) * 1.3 * L; P.rz = Math.sin(t * 1.2 + 1) * .12; P.z = L * .8; break;     // KRAKEN: ondula y azota
+    case 5: P.rx = Math.sin(t * .7) * .2 + (1 - L) * TAU; P.z = L * .6; break;                                                              // ESPEJO: da una vuelta de campana
+    case 6: P.x = (Math.sin(t * 9) > .96 ? (Math.random() - .5) * .5 : 0) + Math.sin(t * 37) * .03 + (Math.random() - .5) * L * .9; P.y = (Math.random() - .5) * L * .5; P.z = L * 1.2; break;   // TORMENTA: tiembla y salta
+    case 7: P.y = Math.sin(t * .9) * .3 + .25 + L * .9; P.s = 1 + L * .15; P.z = L * .8; break;                                              // AURORA: flota alto y se eleva
+    case 8: P.s = 1 + Math.sin(t * 3) * .04 + Math.sin(L * Math.PI) * .35; P.z = L; break;                                                   // ECLIPSE: late y se infla
+    default: P.ry = Math.sin(t * .7) * .4 + (1 - L) * TAU; P.rz = Math.sin(t * .5) * .08; P.z = L * 1.8; P.y = Math.sin(L * Math.PI) * .4;  // jefe final: gira y se lanza
+  }
+  return P;
+}
 function b3frame(now) {
   const s = b3; if (!s || !s.root) return;
   const w = s.cv.clientWidth | 0, h = s.cv.clientHeight | 0;
-  if (w && h && s.size !== w * 1000 + h) { s.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); s.r.setSize(w, h, false); s.cam.aspect = w / h; s.cam.updateProjectionMatrix(); s.size = w * 1000 + h; }
+  if (w && h && s.size !== w * 1000 + h) { s.r.setPixelRatio(Math.min(devicePixelRatio || 1, b3PR)); s.r.setSize(w, h, false); s.cam.aspect = w / h; s.cam.updateProjectionMatrix(); s.size = w * 1000 + h; }
   const dt = Math.min(.05, (now - b3last) / 1000 || .016); b3last = now;
   const warn = bossActive ? Math.max(bossWarned ? 1 : 0, Math.pow(b3charge, 3) * .6) : 0;   // se enciende en rojo a medida que carga el ataque
   b3rage += (warn - b3rage) * Math.min(1, dt * 6);
@@ -7009,9 +7028,10 @@ function b3frame(now) {
     if (b3dying <= 0) { renderBoss(); }
   }
   const root = s.root;
-  root.scale.setScalar(sc);
-  root.position.set(Math.sin(now / 38) * (b3hit * .14 + b3rage * .05), (reduceMotion ? 0 : Math.sin(t * 1.6) * .12), b3lunge * 1.4);
-  root.rotation.y = spin;
+  const PO = reduceMotion ? { x: 0, y: 0, z: b3lunge * 1.4, rx: 0, ry: 0, rz: 0, s: 1 } : b3pose(((s.kind | 0) % 10 + 10) % 10, t, b3lunge, b3rage);
+  root.scale.setScalar(sc * PO.s);
+  root.position.set(Math.sin(now / 38) * (b3hit * .14 + b3rage * .05) + PO.x, (reduceMotion ? 0 : Math.sin(t * 1.6) * .12) + PO.y, PO.z);
+  root.rotation.set(PO.rx, spin + PO.ry, PO.rz);
   const pulse = b3rage * (.35 + .3 * Math.sin(t * 14));
   s.mats.forEach(m => {
     if (m.userData && m.userData.ei !== undefined) { m.emissive.setHex(m.userData.em).lerp(s.red, b3rage * .5); m.emissiveIntensity = m.userData.ei + b3hit * 1.1 + pulse * .6 + flash * .8; }
@@ -7027,7 +7047,13 @@ function b3frame(now) {
 function b3loop(now) {
   b3raf = 0;
   if (!b3 || !(bossActive || b3dying > 0 || (b3.fx && b3.fx.t > 0))) return;
-  if (!document.hidden) b3frame(now);
+  const busy = b3hit > 0 || b3lunge > 0 || b3dying > 0 || b3spawn > 0 || (b3.fx && b3.fx.t > 0);
+  if (!document.hidden && (busy || now - b3lr >= 30)) {   // en calma el jefe se dibuja a ~30 fps: menos calor y batería
+    const t0 = performance.now(); b3lr = now; b3frame(now);
+    const cost = performance.now() - t0;
+    b3slow = cost > 9 ? b3slow + 1 : Math.max(0, b3slow - 2);
+    if (b3slow > 40 && b3PR > 1) { b3PR = 1; b3.size = 0; b3slow = 0; }   // el celu sufre: baja la resolución del jefe
+  }
   b3raf = requestAnimationFrame(b3loop);
 }
 // ---------- Galeria: ver los jefes 3D sin jugar ----------
@@ -7060,7 +7086,7 @@ function bossSetup() {
     boosted = bossBuff.shield > 0 || bossBuff.dmg > 1 || bossBuff.slow > 1 || bossBuff.curseRows > 0;
     bossShield = bossBuff.shield + chestProfile.bShield; bossDmgMul = bossBuff.dmg * (1 + chestProfile.bDmg * 0.1); bossEveryMul = bossBuff.slow * (1 + chestProfile.bClock * .05); bossCurseRows = bossBuff.curseRows || 0; bossBuff = { shield: 0, dmg: 1, slow: 1, curseRows: 0 };
   }
-  bossActive = true; diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = 0; bossWarned = false; $("bossPanel").classList.remove("warn");
+  bossActive = true; diffFreeze(); bossHp = bossDef().hp; bossAtkAcc = 0; bossArmor2 = false; bossArmorMax = bossArmor = miniBossActive ? 0 : Math.max(6, Math.round(bossHp * .55)); bossWarned = false; $("bossPanel").classList.remove("warn");
   $("bossPanel").hidden = false; renderBoss(true); b3set(); audio.refresh(); try { audio.bossVoice(bossIdx, "spawn"); } catch (e) { }
   if (boosted) showFx("🎁 BONUS ACTIVO", "level");
 }
@@ -7069,14 +7095,25 @@ function renderBoss(full) {
   const b = bossDef();
   if (full) { p.style.setProperty("--bc", b.color); $("bossNum").textContent = b.mini ? "MINI" : b.final ? "FINAL" : bossIdx + 1; $("bossName").textContent = b.name; const sk = skillsFor(bossIdx % BOSSES.length); $("bossSkill").textContent = b.mini ? "⚡ " + MINI_BOSSES[miniBossKind].label : b.final ? "⚡ CAOS TOTAL" : "⚡ " + sk[0].label; }
   $("bossHp").style.width = Math.max(0, bossHp / b.hp * 100) + "%";
+  { const br = $("bossHp").parentNode, ar = bossArmor > 0; br.classList.toggle("armored", ar); $("bossArmor").style.width = ar ? Math.max(4, bossArmor / Math.max(1, bossArmorMax) * 100) + "%" : "0"; }
   $("bossBuffs").textContent = (bossShield ? `🛡${bossShield} ` : "") + (bossDmgMul > 1 ? `⚔×${bossDmgMul} ` : "") + (bossEveryMul > 1 ? `⏳×${bossEveryMul}` : "");
-  $("bossHpTxt").textContent = Math.max(0, bossHp) + " / " + b.hp;
+  $("bossHpTxt").textContent = bossArmor > 0 ? "🛡 " + bossArmor + " / " + bossArmorMax : Math.max(0, bossHp) + " / " + b.hp;
   b3charge = Math.max(0, Math.min(1, bossAtkAcc / b.every));
   $("bossAtk").style.width = Math.max(0, Math.min(100, bossAtkAcc / b.every * 100)) + "%";
 }
 function bossHit(cleared, spin, perfect) {
   const dmg = Math.ceil(([0, 1, 2, 3, 5][cleared] + (spin ? 2 : 0) + (perfect ? 5 : 0) + (comboCount >= 3 ? 1 : 0)) * bossDmgMul);
-  bossHp -= dmg; b3hit = 1; try { if (bossHp > 0 && !miniBossActive) audio.bossVoice(bossIdx, "hit"); } catch (e) { }
+  const _b = bossDef();
+  if (bossArmor > 0 && !miniBossActive) {   // la armadura absorbe los golpes hasta romperse
+    bossArmor = Math.max(0, bossArmor - dmg); b3hit = 1; const p0 = $("bossPanel"); p0.classList.remove("hit"); void p0.offsetWidth; p0.classList.add("hit");
+    showFx("-" + dmg + " 🛡", "combo");
+    if (bossArmor <= 0) { try { bigPop("¡ARMADURA ROTA!", "ahora sí le haces daño", "cyan", 5); audio.bossVoice(bossIdx, "hit"); haptic([60, 40, 100]); flashScreen("rgba(120,220,255,.35)", 300); shakeBoard(); } catch (e) { } }
+    renderBoss(); return;
+  }
+  bossHp -= dmg; b3hit = 1;
+  if (!miniBossActive && !bossArmor2 && bossHp > 0 && bossHp <= _b.hp * .4) {   // a mitad de camino se refuerza una vez
+    bossArmor2 = true; bossArmorMax = bossArmor = Math.max(4, Math.round(_b.hp * .25)); try { bigPop("¡SE REFUERZA!", "rompe la armadura otra vez", "cyan", 5); haptic([40, 30, 40]); } catch (e) { }
+  } try { if (bossHp > 0 && !miniBossActive) audio.bossVoice(bossIdx, "hit"); } catch (e) { }
   const p = $("bossPanel"); p.classList.remove("hit"); void p.offsetWidth; p.classList.add("hit");
   showFx("-" + dmg + " " + bossDef().name, "combo");
   if (bossHp <= 0) bossDefeated(); else renderBoss();
@@ -7095,7 +7132,7 @@ function packReveal(j, cb) {
   try { audio.levelUp(); } catch (e) { }
   const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
   const open = () => { if (opened) return; opened = true; hint.hidden = true; ov.classList.add("shake"); try { haptic([30, 40, 30, 40, 90]); audio.combo(4); } catch (e) { }
-    setTimeout(() => { ov.classList.remove("shake"); { const st0 = ov.querySelector(".pk-stage"), lid = document.createElement("img"); lid.className = "pk-lid"; lid.alt = ""; lid.src = pack.src; st0.appendChild(lid); const bm = document.createElement("i"); bm.className = "pk-beam"; st0.appendChild(bm); } try { audio.rip(); } catch (e) { } ov.classList.add("open"); for (let k = 0; k < 26; k++) { const sp = document.createElement("i"); sp.className = "pk-sp"; const an = Math.random() * 6.28, d = 90 + Math.random() * 190; sp.style.setProperty("--dx", Math.cos(an) * d + "px"); sp.style.setProperty("--dy", Math.sin(an) * d + "px"); sp.style.animationDelay = (Math.random() * .25) + "s"; ov.querySelector(".pk-stage").appendChild(sp); } try { audio.clear(4, 6); flashScreen("rgba(255,255,255,.55)", 380); haptic([40, 30, 80]); } catch (e) { } setTimeout(() => { go.hidden = false; }, 900); }, 650); };
+    setTimeout(() => { ov.classList.remove("shake"); { const st0 = ov.querySelector(".pk-stage"), lid = document.createElement("img"); lid.className = "pk-lid"; lid.alt = ""; lid.src = pack.src; st0.appendChild(lid); const bm = document.createElement("i"); bm.className = "pk-beam"; st0.appendChild(bm); } try { audio.rip(); } catch (e) { } ov.classList.add("open"); for (let k = 0; k < 26; k++) { const sp = document.createElement("i"); sp.className = "pk-sp"; const an = Math.random() * 6.28, d = 90 + Math.random() * 190; sp.style.setProperty("--dx", Math.cos(an) * d + "px"); sp.style.setProperty("--dy", Math.sin(an) * d + "px"); sp.style.animationDelay = (.9 + Math.random() * .5) + "s"; ov.querySelector(".pk-stage").appendChild(sp); } try { haptic([20, 20, 20, 20, 20]); } catch (e) { } setTimeout(() => { try { audio.clear(4, 6); flashScreen("rgba(255,255,255,.55)", 420); haptic([40, 30, 80]); } catch (e) { } }, 1000); setTimeout(() => { go.hidden = false; }, 2900); }, 650); };
   pack.onclick = open; ov.querySelector(".pk-stage").onclick = open;
   go.onclick = () => { ov.hidden = true; ov.classList.remove("open", "shake"); if (gid !== gameId) return; paused = wasPaused; pauseReason = wasReason; if (!wasPaused) { pauseReason = null; lastT = 0; } cb(); };
 }
@@ -7224,7 +7261,7 @@ function usePower() {
     for (let i = 0; i < 3; i++) { const y = ROWS - 1 - i; if (grid[y].some(Boolean)) removed++; }
     grid.splice(ROWS - 3, 3); for (let i = 0; i < 3; i++) grid.unshift(Array(COLS).fill(null));
     score += 100 * removed; if (!bigPop("💣 ¡BOMBA!", removed ? "Limpiaste " + removed + (removed === 1 ? " fila" : " filas") : "¡Boom!", "gold", 7)) showFx("💥 ¡BOMBA DE ENERGÍA!", "tetris"); triggerBombFx(); audio.bomb(); shakeBoard(); flashScreen("rgba(255,190,55,.48)", 550); haptic([60, 30, 90]);
-    if (bossActive) { bossHp -= 2; b3hit = 1; $("bossPanel").classList.remove("hit"); void $("bossPanel").offsetWidth; $("bossPanel").classList.add("hit"); if (bossHp <= 0) bossDefeated(); else renderBoss(); }
+    if (bossActive) { if (bossArmor > 0) bossArmor = Math.max(0, bossArmor - 2); else bossHp -= 2; b3hit = 1; $("bossPanel").classList.remove("hit"); void $("bossPanel").offsetWidth; $("bossPanel").classList.add("hit"); if (bossHp <= 0) bossDefeated(); else renderBoss(); }
     updateHud();
   } else {
     freezeMs = 5000; $("boardWrap").classList.add("frozen"); if (!bigPop("❄ ¡CONGELADO!", "Tiempo detenido 5 s", "cyan", 7)) showFx("❄ TIEMPO CONGELADO", "level"); audio.ice(); flashScreen("rgba(120,220,255,.3)", 450); haptic([30, 30, 30]);
@@ -7334,7 +7371,7 @@ function skUse(id) {
   else if (id === "slow") { skSlowMs = 8000; try { showFx("🐢 CÁMARA LENTA", "level"); audio.ice(); flashScreen("rgba(140,255,200,.25)", 400); } catch (e) { } }
   else if (id === "row") { grid.splice(ROWS - 1, 1); grid.unshift(Array(COLS).fill(null)); score += 50 * level; try { audio.clear(1, 0); showFx("✂️ FILA ELIMINADA", "level"); flashScreen("rgba(255,255,255,.25)", 250); } catch (e) { } updateHud(); }
   else if (id === "strike") {
-    if (bossActive) { bossHp -= 3; b3hit = 1; try { $("bossPanel").classList.remove("hit"); void $("bossPanel").offsetWidth; $("bossPanel").classList.add("hit"); } catch (e) { } if (bossHp <= 0) bossDefeated(); else renderBoss(); showFx("⚔️ ¡GOLPE AL JEFE!", "tetris"); }
+    if (bossActive) { if (bossArmor > 0) bossArmor = Math.max(0, bossArmor - 3); else bossHp -= 3; b3hit = 1; try { $("bossPanel").classList.remove("hit"); void $("bossPanel").offsetWidth; $("bossPanel").classList.add("hit"); } catch (e) { } if (bossHp <= 0) bossDefeated(); else renderBoss(); showFx("⚔️ ¡GOLPE AL JEFE!", "tetris"); }
     else { score += 200 * level; showFx("⚔️ +" + 200 * level + " PUNTOS", "level"); updateHud(); }
     try { audio.bomb(); shakeBoard(); } catch (e) { }
   }
@@ -11704,7 +11741,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-07 09:00";
+const BUILD_STAMP = "2026-12-07 12:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
