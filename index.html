@@ -2991,7 +2991,12 @@ html body.nocam .top { padding-right:6px !important; box-sizing:border-box; }
 html body.nocam .pieces > div:last-child { margin-right:2px; }
 html body .tgame { width:140px !important; height:140px !important; }
 .tgame { isolation:isolate; }
-.tgame { background: radial-gradient(ellipse 33% 6.5% at 50% 93%, #efe4ff 0%, #a98bff 62%, #7a5cf0 97%, transparent 100%), radial-gradient(ellipse 33% 6.5% at 50% 96.5%, #3a2390 96%, transparent 100%), radial-gradient(ellipse 40% 9% at 50% 98%, rgba(0,0,0,.45) 40%, transparent 100%); }
+.tgame { background:
+  radial-gradient(ellipse 25% 5.2% at 50% 92.6%, transparent 79%, #7df3ff 83%, #d9fbff 88%, #7df3ff 93%, transparent 100%),
+  radial-gradient(ellipse 22% 4.4% at 50% 92.6%, #ffffff 0%, #c9eaff 35%, #8fb4ff 72%, #7a5cf0 96%, transparent 100%),
+  radial-gradient(ellipse 22% 4.4% at 50% 94.4%, #5a3fd8 0%, #2a1a78 96%, transparent 100%),
+  radial-gradient(ellipse 22% 4.2% at 50% 96%, #1d1156 96%, transparent 100%),
+  radial-gradient(ellipse 36% 7% at 50% 98.6%, rgba(125,243,255,.45) 0%, rgba(122,92,240,.28) 45%, transparent 100%); }
 html body .tgame:not(.dragged) { left:-10px; right:auto; top:33vh; bottom:auto; }   /* lugar por defecto: columna izquierda libre, sobre los poderes (no tapa el tablero) */
 html body #hmPet.hmz .tip { bottom: 48% !important; }
 /* Fix: botón Google sin recuadro blanco; botones de Temporada sin desborde */
@@ -11741,7 +11746,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-07 17:50";
+const BUILD_STAMP = "2026-12-07 19:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
