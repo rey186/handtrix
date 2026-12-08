@@ -3649,8 +3649,8 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .tm-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .tm-stage .fl{position:absolute;left:50%;bottom:4%;width:78%;height:22%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,61,139,.55),rgba(122,60,255,.25) 60%,transparent);border:2px solid rgba(255,140,220,.5);box-shadow:0 0 30px rgba(255,61,139,.6);animation:tmPulse 2.4s ease-in-out infinite}
 @keyframes tmPulse{50%{box-shadow:0 0 46px rgba(255,61,139,.9);opacity:.8}}
-.tm-stage .bs{position:relative;max-height:96%;max-width:80%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,150,40,.55)) drop-shadow(0 12px 10px rgba(0,0,0,.6));animation:tmFloat 3.2s ease-in-out infinite}
-@keyframes tmFloat{50%{transform:translateY(-8px)}}
+.tm-stage .bs{position:absolute;bottom:8%;left:50%;translate:-50% 0;max-height:86%;max-width:82%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,150,40,.55)) drop-shadow(0 12px 10px rgba(0,0,0,.6));animation:tmFloat 3.2s ease-in-out infinite}
+@keyframes tmFloat{50%{transform:translateY(-4px)}}
 .tm-stage.fled .bs{filter:grayscale(1) brightness(.6)}.tm-stage .win{position:relative;max-height:96%;max-width:86%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,210,61,.7));animation:tmFloat 3s ease-in-out infinite}
 .tm-stage .tag{position:absolute;top:2%;left:50%;translate:-50% 0;padding:4px 14px;border-radius:12px;font-weight:900;letter-spacing:.1em;font-size:13px;background:rgba(20,14,50,.85);border:2px solid #ffd23d;color:#ffd23d}
 .tm-dock{display:flex;flex-direction:column;gap:8px}
