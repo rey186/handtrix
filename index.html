@@ -3671,6 +3671,9 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .tm-two small{font-size:11px;opacity:.85;text-align:center;line-height:1.25}
 .tm-two input{width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:2px solid #7a3cff;background:#0c0b1c;color:#fff;font-size:19px;text-align:center;letter-spacing:.16em;text-transform:uppercase}
 .tm-two .g{background:linear-gradient(180deg,#3fd763,#1f9d45);box-shadow:0 4px 0 #0f5a27}
+.tm-pick{display:flex;gap:6px;justify-content:center}.tm-pick button{all:unset;box-sizing:border-box;position:relative;flex:1;max-width:72px;text-align:center;border-radius:12px;padding:4px 2px 3px;background:rgba(20,14,50,.86);border:2px solid #4a3a90;cursor:pointer}.tm-pick button.on{border-color:#ffd23d;box-shadow:0 0 12px rgba(255,210,61,.55)}.tm-pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.tm-pick span{display:block;font-size:9px;font-weight:800;margin-top:2px}.tm-pick em{position:absolute;top:-7px;left:50%;translate:-50% 0;font-style:normal;font-size:8px;font-weight:900;background:#ffd23d;color:#3a2000;border-radius:6px;padding:1px 4px;white-space:nowrap}
+.tm-note small{opacity:.85;font-size:11px}
+.tm-react{display:flex;align-items:center;gap:8px}.tm-react .rl{flex:1;min-width:0;font-size:11px;line-height:1.35;background:rgba(12,8,34,.6);border-radius:10px;padding:4px 8px;min-height:34px;display:flex;flex-direction:column;justify-content:center}.tm-react .rl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-react .rb{display:flex;gap:6px}.tm-react .rb button{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;background:rgba(20,14,50,.9);border:2px solid #7a3cff}.tm-react .rb button:active{transform:scale(.9)}
 .tm-msg{min-height:16px;text-align:center;font-size:12px;color:#ffb3b3}
 @media (orientation:landscape) and (max-height:520px){
  .tm-scr{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px}
@@ -12449,14 +12452,18 @@ async function loginPanelShow(after) {
 
 // ---------- Jefe en equipo (cooperativo): el servidor suma el daño de todos al mismo jefe ----------
 const TEAM_ON_KEY = "handtrix-team-on";
-let teamState = null, teamBusy = false;
+let teamState = null, teamBusy = false, teamCfg = { featured: 3, bosses: [3, 0, 1, 4, 5] }, teamPick = -1;
+const TM_HP = { 3: 3000, 0: 2200, 1: 2600, 4: 3200, 5: 3500 };
+const TM_REACT = { fire: "🔥", clap: "👏", help: "🆘", go: "💪" }, TM_RTXT = { fire: "¡Fuego!", clap: "¡Bien!", help: "¡Ayuda!", go: "¡Vamos!" };
+const teamAgo = s => s < 90 ? "recién" : s < 5400 ? "hace " + Math.round(s / 60) + " min" : "hace " + Math.round(s / 3600) + " h";
+function teamTier(d) { return (d >= 1000 ? 25 : d >= 400 ? 10 : 0); }
 const teamBoss = t => { const i = (t && t.boss) | 0; return { i, name: (BOSSES[i] || {}).name || "Jefe", icon: BOSS_ICONS[i] || "👹" }; };
 const teamFmt = sec => { sec = Math.max(0, sec | 0); const h = sec / 3600 | 0, m = (sec % 3600) / 60 | 0; return h >= 1 ? h + " h " + m + " min" : m + " min"; };
 const teamEsc = x => String(x).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
 function teamLink(code) { return location.origin + location.pathname + "?equipo=" + code; }
 async function teamLoad() {
   if (!acctGet() || !apiBase()) { teamState = null; return null; }
-  const r = await apiFetch("/team"); teamState = r.team || null; teamBadgeSet();
+  const r = await apiFetch("/team"); teamState = r.team || null; if (r.bosses) teamCfg = { featured: r.featured, bosses: r.bosses }; teamBadgeSet();
   try { store.set(TEAM_ON_KEY, teamState && teamState.status === "active" ? "1" : ""); } catch (e) { }
   return teamState;
 }
@@ -12477,17 +12484,19 @@ async function teamOpen(prefill) {
   teamRender(prefill);
 }
 const TM_COL = [["#ff7a2e", "#ff3d4a"], ["#38b6ff", "#7a3cff"], ["#3fd763", "#14a0a0"], ["#ff3d8b", "#b13dff"], ["#ffd23d", "#ff8a2e"]];
-function teamBossImg(b, cls) { return '<img class="' + cls + '" alt="" src="./team_boss.webp" onerror="this.onerror=null;this.src=\'./boss_' + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + '_ic.webp\'">'; }
+function teamBossImg(b, cls) { const ic = "./boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + "_ic.webp"; return '<img class="' + cls + '" alt="" src="' + (b.i === 3 ? "./team_boss.webp" : ic) + '" onerror="this.onerror=null;this.src=\'' + ic + '\'">'; }
 function teamRender(prefill) {
   const box = $("teamBox"), t = teamState, b = teamBoss(t || { boss: 3 });
   const top = (code) => '<div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID EN EQUIPO</div>' + (code ? '<button class="tm-chip" id="tmCode"><small>CÓDIGO</small><b>' + teamEsc(code) + '</b></button>' : '<div style="width:42px"></div>') + '</div>';
   if (!t) {
-    box.innerHTML = '<div class="tm-scr">' + top() + '<div class="tm-hp"><div class="nm"><b>' + teamEsc(b.name) + '</b><span>❤ 3000 · ⏱ 48 h</span></div><div class="st"><span>Un jefe gigante: solo cae si lo atacan 2 a 5 jugadores</span></div></div>' +
-      '<div class="tm-stage"><div class="fl"></div>' + teamBossImg(b, "bs") + '</div>' +
+    if (teamPick < 0 || !teamCfg.bosses.includes(teamPick)) teamPick = teamCfg.featured; const pb = teamBoss({ boss: teamPick });
+    box.innerHTML = '<div class="tm-scr">' + top() + '<div class="tm-hp"><div class="nm"><b>' + teamEsc(pb.name) + '</b><span>❤ ' + (TM_HP[teamPick] || 3000) + ' · ⏱ 48 h</span></div><div class="st"><span>Un jefe gigante: solo cae si lo atacan 2 a 5 jugadores</span></div></div>' +
+      '<div class="tm-stage"><div class="fl"></div>' + teamBossImg(pb, "bs") + '</div>' +
+      '<div class="tm-pick">' + teamCfg.bosses.map(i => { const bb = teamBoss({ boss: i }); return '<button class="' + (i === teamPick ? "on" : "") + '" data-b="' + i + '"><img alt="" src="./boss_' + String(bb.name).toLowerCase() + '_ic.webp">' + (i === teamCfg.featured ? '<em>⭐ SEMANA</em>' : "") + '<span>' + teamEsc(bb.name) + '</span></button>'; }).join("") + '</div>' +
       '<div class="tm-dock"><div class="tm-note">Cada uno juega sus partidas normales. Las líneas, tetris y combos le bajan vida al jefe de todos.</div>' +
       '<div class="tm-two"><div><small>Armá tu equipo e invitá amigos</small><button id="tmCreate">➕ Crear equipo</button></div><div><small>¿Te invitaron? Escribí el código</small><input id="tmCode" maxlength="8" placeholder="CÓDIGO" autocomplete="off" value="' + teamEsc(prefill || "") + '"><button class="g" id="tmJoin">Unirme</button></div></div><div class="tm-msg" id="tmMsg"></div></div></div>';
-    $("tmX").onclick = teamClose;
-    $("tmCreate").onclick = () => teamAct(async () => { teamMsg("Creando…"); const r = await apiFetch("/team/create", { method: "POST", body: {} }); teamState = r.team; try { store.set(TEAM_ON_KEY, "1"); } catch (e) { } teamBadgeSet(); teamRender(); });
+    $("tmX").onclick = teamClose; document.querySelectorAll(".tm-pick button").forEach(bn => { bn.onclick = () => { teamPick = +bn.dataset.b; teamRender($("tmCode") ? $("tmCode").value : prefill); }; });
+    $("tmCreate").onclick = () => teamAct(async () => { teamMsg("Creando…"); const r = await apiFetch("/team/create", { method: "POST", body: { boss: teamPick } }); teamState = r.team; try { store.set(TEAM_ON_KEY, "1"); } catch (e) { } teamBadgeSet(); teamRender(); });
     $("tmJoin").onclick = () => teamAct(async () => { const c = $("tmCode").value.trim(); if (c.length < 4) { teamMsg("Escribí el código completo."); return; } teamMsg("Uniéndome…"); const r = await apiFetch("/team/join", { method: "POST", body: { code: c } }); teamState = r.team; try { store.set(TEAM_ON_KEY, teamState.status === "active" ? "1" : ""); } catch (e) { } teamBadgeSet(); teamRender(); });
     return;
   }
@@ -12497,7 +12506,8 @@ function teamRender(prefill) {
   h += '<div class="tm-stage ' + t.status + '"><div class="fl"></div>' + (t.status === "won" ? '<img class="win" alt="" src="./team_win.webp" onerror="this.remove()">' : teamBossImg(b, "bs")) + (n < 2 && act ? '<div class="tag">⚠ NECESITÁS UN COMPAÑERO</div>' : "") + '</div>';
   h += '<div class="tm-dock">';
   h += '<div class="tm-mems">' + Array.from({ length: 5 }, (_, k) => { const m = t.members[k]; if (!m) return '<div class="tm-m empty"><div class="av">＋</div><div class="n">libre</div><div class="d">&nbsp;</div></div>'; const c = TM_COL[k % 5]; return '<div class="tm-m' + (m.me ? " me" : "") + '"><span class="md">' + (m.dmg > 0 && k < 3 ? ["🥇", "🥈", "🥉"][k] : "") + '</span><div class="av" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' + teamEsc(String(m.name).trim().charAt(0).toUpperCase() || "?") + '</div><div class="n">' + teamEsc(m.name) + (m.me ? " ★" : "") + '</div><div class="d">' + m.dmg + '</div></div>'; }).join("") + '</div>';
-  if (act) h += '<div class="tm-note">' + (n < 2 ? "Solo podés bajarle vida: para rematarlo necesitás al menos un compañero." : "Jugá partidas normales: tu daño se suma solo al terminar cada una.") + '</div>';
+  if (act) h += '<div class="tm-note">' + (n < 2 ? "Solo podés bajarle vida: para rematarlo necesitás al menos un compañero." : "Jugá partidas normales: tu daño se suma solo al terminar cada una.") + '<br><small>🎁 60 sobre · 400 +10💎 · 1000 +25💎 · 👑 MVP +25💎</small></div>';
+  if (act) h += '<div class="tm-react"><div class="rl">' + (t.reacts && t.reacts.length ? t.reacts.slice(0, 3).map(r => '<span>' + (TM_REACT[r.kind] || "") + ' <b>' + teamEsc(r.me ? "Vos" : r.name) + '</b> ' + teamAgo(r.ago) + '</span>').join("") : '<span>Animá a tu equipo 👇</span>') + '</div><div class="rb">' + Object.keys(TM_REACT).map(k => '<button data-k="' + k + '" aria-label="' + TM_RTXT[k] + '">' + TM_REACT[k] + '</button>').join("") + '</div></div>';
   if (t.status === "won") h += '<div class="tm-note">' + (t.can_claim ? "¡Lo lograron! Cobrá tu sobre del jefe." : t.mine.claimed ? "Ya cobraste tu premio." : "Hiciste menos de 60 de daño: esta vez no hay sobre. ¡Pegale más la próxima!") + '</div>';
   if (t.status === "fled") h += '<div class="tm-note">Se acabó el tiempo y el jefe escapó. ¡Armen otro equipo para la revancha!</div>';
   h += '<div class="tm-acts">' + (t.can_claim ? '<button class="g big" id="tmClaim">🎁 COBRAR SOBRE</button>' : "") + (act && n < 5 ? '<button class="g" id="tmShare">📲 Invitar</button><button id="tmCopy">🔗 Link</button>' : "") + '<button id="tmRef">🔄</button><button class="o" id="tmLeave">' + (act ? "Salir" : "Cerrar equipo") + '</button></div><div class="tm-msg" id="tmMsg"></div></div></div>';
@@ -12506,12 +12516,13 @@ function teamRender(prefill) {
   const cp = async () => { try { await navigator.clipboard.writeText(link); teamMsg("Link copiado ✅"); } catch (e) { teamMsg("Código: " + t.code); } };
   const sh = $("tmShare"); if (sh) { sh.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); $("tmCopy").onclick = cp; }
   const ch = $("tmCode"); if (ch) ch.onclick = cp;
+  document.querySelectorAll(".tm-react .rb button").forEach(bn => { bn.onclick = () => teamAct(async () => { try { const r = await apiFetch("/team/react", { method: "POST", body: { kind: bn.dataset.k } }); teamState = r.team || teamState; teamRender(); } catch (e) { teamMsg(/rápido/.test(e.message || "") ? "Esperá unos segundos para reaccionar otra vez." : (e.message || "error")); } }); });
   $("tmRef").onclick = () => teamAct(async () => { await teamLoad(); teamRender(); });
   $("tmLeave").onclick = () => teamAct(async () => { await apiFetch("/team/leave", { method: "POST", body: {} }); teamState = null; try { store.set(TEAM_ON_KEY, ""); } catch (e) { } teamBadgeSet(); teamRender(); });
   const cl = $("tmClaim"); if (cl) cl.onclick = () => teamAct(async () => {
     const r = await apiFetch("/team/claim", { method: "POST", body: {} }), bi = r.boss | 0, bd = teamBoss({ boss: bi }), isNew = !bossSeen().includes(bi);
     const sk = bossSkillOf(bi); markBoss(bi); let bonus = "";
-    try { if (r.mvp) { chestProfile.gems += 25; saveChestProfile(); bonus = "👑 MVP: +25 💎"; } } catch (e) { }
+    try { const g = teamTier(r.dmg | 0) + (r.mvp ? 25 : 0); if (g) { chestProfile.gems += g; saveChestProfile(); bonus = (r.mvp ? "👑 MVP " : "") + "+" + g + " 💎"; } } catch (e) { }
     await teamLoad(); teamClose();
     packReveal({ menu: true, kind: "boss", name: bd.name, icon: bd.icon, isNew, color: (BOSSES[bi] || {}).color || "#ffd23d", power: sk.label, sup: sk.desc }, () => { if (bonus) { try { showFx(bonus, "tetris"); } catch (e) { } } teamOpen(); });
   });
