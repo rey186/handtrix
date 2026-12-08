@@ -3619,6 +3619,19 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #menu .home-bar #hbGear span { font:800 10px/1 system-ui,sans-serif; letter-spacing:.05em; color:#e8edff; text-transform:uppercase; }
 #menu .home-bar b { font-size:clamp(13px,4.3vw,26px) !important; letter-spacing:0 !important; padding:0 2px; overflow:visible; white-space:nowrap; }
 </style>
+<style id="teamCss">
+#teamOv{position:fixed;inset:0;z-index:1500;background:rgba(3,3,17,.92);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}#teamOv[hidden]{display:none}
+#teamOv .tm-box{width:min(380px,100%);background:#15142b;border:2px solid #7a3cff;border-radius:18px;padding:16px;color:#fff;text-align:center;box-shadow:0 0 30px rgba(122,60,255,.4);margin:auto 0}
+#teamOv h2{margin:0 0 4px;font-size:20px;letter-spacing:.06em}#teamOv p{margin:6px 0;font-size:13px;opacity:.85}
+#teamOv .tm-ic{font-size:56px;line-height:1;filter:drop-shadow(0 0 12px #ff3d8b)}#teamOv .tm-ic img{width:120px;height:120px;object-fit:contain;display:block;margin:0 auto}
+#teamOv .tm-bar{height:18px;border-radius:9px;background:#000;border:1px solid #444;overflow:hidden;margin:8px 0 2px}#teamOv .tm-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d4a,#ffb82e);transition:width .6s}
+#teamOv .tm-row{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
+#teamOv .tm-code{font-size:30px;font-weight:900;letter-spacing:.2em;color:#ffd23d;margin:8px 0}
+#teamOv .tm-mem{display:flex;justify-content:space-between;padding:7px 10px;margin:4px 0;border-radius:10px;background:#211f3d;font-size:14px;text-align:left}#teamOv .tm-mem.me{outline:1px solid #ffd23d}
+#teamOv button.tb{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:12px;border:0;font-size:15px;font-weight:800;color:#fff;background:#7a3cff}#teamOv button.tb.g{background:#25a244}#teamOv button.tb.w{background:#1f9d55}#teamOv button.tb.x{background:transparent;border:1px solid #666;color:#ccc;font-weight:600}
+#teamOv input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #7a3cff;background:#0c0b1c;color:#fff;font-size:22px;text-align:center;letter-spacing:.2em;text-transform:uppercase}
+#teamOv .tm-msg{min-height:18px;font-size:13px;color:#ffb3b3;margin-top:6px}
+</style>
 </head>
 <!-- V16: misiones por partida, bonus de puntos y progresión visible; conserva controles y biomas de V15. -->
 <body>
@@ -3721,7 +3734,8 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
         <button class="btn ghost small" id="csCancel" style="margin-top:6px">Cancelar</button>
       </div>
   </div>
-  <div id="loginModal" hidden role="dialog" aria-modal="true" aria-label="Iniciar sesión">
+  <div id="teamOv" hidden role="dialog" aria-modal="true" aria-label="Jefe en equipo"><div class="tm-box" id="teamBox"></div></div>
+<div id="loginModal" hidden role="dialog" aria-modal="true" aria-label="Iniciar sesión">
     <div class="lg-box"><h2>☁️ GUARDÁ TU PROGRESO</h2><p>Entrá con Google para tener tu nombre en el ranking y recuperar tu progreso en cualquier celu.</p><div id="lgGBtn"></div><small id="lgMsg" class="cfg-msg"></small><button class="btn ghost small" id="lgSkip">Ahora no</button><button class="lg-never" id="lgNever">No volver a mostrar</button></div>
   </div>
   <div id="dailyModal" hidden role="dialog" aria-modal="true" aria-label="Recompensa diaria">
@@ -3967,6 +3981,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
       </div>
       <section class="adventure-map" aria-label="Progreso de Aventura"><h3>🗺️ MAPA DE AVENTURA</h3><div class="adventure-map-nodes" id="adventureMapNodes"></div><p id="adventureMapStatus"></p></section>
       <p id="modeInfo" style="font-size:12px;color:var(--accent);margin:6px auto 0;max-width:340px;min-height:2.8em" aria-live="polite"></p>
+      <button class="btn" id="btnTeam" type="button" style="margin:8px auto 0;display:block;width:min(340px,92%);background:linear-gradient(135deg,#7a3cff,#ff3d8b);border:0;color:#fff;font-weight:800">👥 JEFE EN EQUIPO <small id="teamBadge" style="display:block;font-weight:500;opacity:.85;font-size:11px">Derrotalo con tus amigos</small></button>
 
         <button class="btn ghost small" id="backHome1">‹ Volver</button>
       </div>
@@ -7127,19 +7142,19 @@ function bossHit(cleared, spin, perfect) {
 let packJob = null;
 const MINI_ART = new Set(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "rare"]);   // minijefes con ilustración propia (mini_<id>.webp)
 function packReveal(j, cb) {
-  if (over || !running) { cb(); return; }
+  if (!j.menu && (over || !running)) { cb(); return; }
   let ov = document.getElementById("packOv");
   if (!ov) { ov = document.createElement("div"); ov.id = "packOv"; ov.hidden = true; document.body.appendChild(ov); }
   const boss = j.kind === "boss", gid = gameId;
   ov.className = boss ? "boss" : "mini"; ov.style.setProperty("--pc", boss ? "#ffd23d" : ["#4fc3ff", "#5dff6a", "#ff5a3c", "#d45cff", "#ffd23d"][Math.max(0, Math.min(4, j.tier | 0))]);
   ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art ? " art" : "") + '">' + (j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div>' + (j.power || j.sup ? '<div class="pk-st">' + (j.power ? '<div><b>⚡ PODER</b><span>' + String(j.power).replace(/</g, "") + '</span></div>' : "") + (j.sup ? '<div><b>💥 SÚPER ATAQUE</b><span>' + String(j.sup).replace(/</g, "") + '</span></div>' : "") + '</div>' : "") + '<div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
-  const wasPaused = paused, wasReason = pauseReason; paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; ov.hidden = false;
+  const wasPaused = paused, wasReason = pauseReason; if (!j.menu) { paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; } ov.hidden = false;
   try { audio.levelUp(); } catch (e) { }
   const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
   const open = () => { if (opened) return; opened = true; hint.hidden = true; ov.classList.add("shake"); try { haptic([30, 40, 30, 40, 90]); audio.combo(4); } catch (e) { }
     setTimeout(() => { ov.classList.remove("shake"); { const st0 = ov.querySelector(".pk-stage"), lid = document.createElement("img"); lid.className = "pk-lid"; lid.alt = ""; lid.src = pack.src; st0.appendChild(lid); const bm = document.createElement("i"); bm.className = "pk-beam"; st0.appendChild(bm); } try { audio.rip(); } catch (e) { } ov.classList.add("open"); for (let k = 0; k < 26; k++) { const sp = document.createElement("i"); sp.className = "pk-sp"; const an = Math.random() * 6.28, d = 90 + Math.random() * 190; sp.style.setProperty("--dx", Math.cos(an) * d + "px"); sp.style.setProperty("--dy", Math.sin(an) * d + "px"); sp.style.animationDelay = (.9 + Math.random() * .5) + "s"; ov.querySelector(".pk-stage").appendChild(sp); } try { haptic([20, 20, 20, 20, 20]); } catch (e) { } setTimeout(() => { try { audio.clear(4, 6); flashScreen("rgba(255,255,255,.55)", 420); haptic([40, 30, 80]); } catch (e) { } }, 1000); setTimeout(() => { go.hidden = false; }, 2900); }, 650); };
   pack.onclick = open; ov.querySelector(".pk-stage").onclick = open;
-  go.onclick = () => { ov.hidden = true; ov.classList.remove("open", "shake"); if (gid !== gameId) return; paused = wasPaused; pauseReason = wasReason; if (!wasPaused) { pauseReason = null; lastT = 0; } cb(); };
+  go.onclick = () => { ov.hidden = true; ov.classList.remove("open", "shake"); if (j.menu) { cb(); return; } if (gid !== gameId) return; paused = wasPaused; pauseReason = wasReason; if (!wasPaused) { pauseReason = null; lastT = 0; } cb(); };
 }
 function bossDefeated() {
   try { skTrack("bosses", 1); petReact("cheer"); } catch (e) { }
@@ -9225,6 +9240,7 @@ function gameOver(reason = "top") {
   checkAchievements();
   if (gameMode === "chaos" && stats.chaosTime >= 180) unlockAch("chaos_surv");
   recordCareerGame();
+  try { teamAfterGame(); } catch (e) { }
   $("menuMain").hidden = true;
   $("menuHelp").hidden = true;
   $("menuAch").hidden = true;
@@ -11746,7 +11762,7 @@ $("saveFile").onchange = e => { const f = e.target.files && e.target.files[0]; i
 $("savePaste").onclick = () => { const t = prompt("Pegá el código de progreso que copiaste:"); if (t) saveApply(t); };
 
 // ---------- Diagnóstico: informe para pegar en el chat ----------
-const BUILD_STAMP = "2026-12-07 19:10";
+const BUILD_STAMP = "2026-12-08 01:10";
 const diagEv = []; let diagFps = [], diagFrames = 0, diagLast = performance.now(), diagLong = 0, diagPrevT = 0;
 function diagLog(msg) { try { diagEv.push(((performance.now() / 1000) | 0) + "s " + String(msg).replace(/\s+/g, " ").slice(0, 90)); if (diagEv.length > 40) diagEv.shift(); } catch (e) { } }
 { const _sf = showFx; showFx = function (a, b) { diagLog("fx: " + a); return _sf.apply(this, arguments); }; }
@@ -12383,6 +12399,85 @@ async function loginPanelShow(after) {
   try { await googleReady(); $("lgGBtn").replaceChildren(); google.accounts.id.renderButton($("lgGBtn"), { type: "standard", theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es" }); }
   catch (e) { $("lgGBtn").textContent = "Google no disponible sin conexión."; }
 }
+
+// ---------- Jefe en equipo (cooperativo): el servidor suma el daño de todos al mismo jefe ----------
+const TEAM_ON_KEY = "handtrix-team-on";
+let teamState = null, teamBusy = false;
+const teamBoss = t => { const i = (t && t.boss) | 0; return { i, name: (BOSSES[i] || {}).name || "Jefe", icon: BOSS_ICONS[i] || "👹" }; };
+const teamFmt = sec => { sec = Math.max(0, sec | 0); const h = sec / 3600 | 0, m = (sec % 3600) / 60 | 0; return h >= 1 ? h + " h " + m + " min" : m + " min"; };
+const teamEsc = x => String(x).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+function teamLink(code) { return location.origin + location.pathname + "?equipo=" + code; }
+async function teamLoad() {
+  if (!acctGet() || !apiBase()) { teamState = null; return null; }
+  const r = await apiFetch("/team"); teamState = r.team || null;
+  try { store.set(TEAM_ON_KEY, teamState && teamState.status === "active" ? "1" : ""); } catch (e) { }
+  return teamState;
+}
+function teamClose() { $("teamOv").hidden = true; }
+function teamMsg(t) { const m = document.getElementById("tmMsg"); if (m) m.textContent = t || ""; }
+async function teamAct(fn) { if (teamBusy) return; teamBusy = true; try { await fn(); } catch (e) { teamMsg(e.status === 0 || /Failed|abort|servidor/i.test(e.message || "") ? "Sin conexión con el servidor." : (e.message || "error")); } finally { teamBusy = false; } }
+async function teamOpen(prefill) {
+  const ov = $("teamOv"), box = $("teamBox"); ov.hidden = false;
+  if (!apiBase()) { box.innerHTML = '<h2>👥 JEFE EN EQUIPO</h2><p>El modo online no está configurado.</p><button class="tb x" id="tmX">Cerrar</button>'; $("tmX").onclick = teamClose; return; }
+  if (!acctGet()) {
+    box.innerHTML = '<div class="tm-ic">👥</div><h2>JEFE EN EQUIPO</h2><p>Para jugar en equipo necesitás entrar con tu cuenta de Google. Así tus amigos ven tu nombre y el premio queda a tu nombre.</p><button class="tb" id="tmLogin">Entrar con Google</button><button class="tb x" id="tmX">Cerrar</button>';
+    $("tmX").onclick = teamClose; $("tmLogin").onclick = () => { teamClose(); loginPanelShow(() => { if (acctGet()) teamOpen(prefill); }); }; return;
+  }
+  box.innerHTML = '<div class="tm-ic">⏳</div><p>Cargando…</p>';
+  try { await teamLoad(); } catch (e) { box.innerHTML = '<h2>👥 JEFE EN EQUIPO</h2><p>No se pudo conectar: ' + teamEsc(e.message || "error") + '</p><button class="tb" id="tmR">Reintentar</button><button class="tb x" id="tmX">Cerrar</button>'; $("tmX").onclick = teamClose; $("tmR").onclick = () => teamOpen(prefill); return; }
+  teamRender(prefill);
+}
+function teamRender(prefill) {
+  const box = $("teamBox"), t = teamState;
+  if (!t) {
+    box.innerHTML = '<div class="tm-ic">👹</div><h2>JEFE EN EQUIPO</h2><p>Un jefe gigante que solo cae si lo atacan <b>2 a 5 jugadores</b>. Cada uno juega sus partidas normales: las líneas, tetris y combos le bajan vida al jefe de todos. Tienen 48 horas.</p>' +
+      '<button class="tb" id="tmCreate">➕ Crear equipo</button><p style="margin-top:14px">¿Te invitaron? Ingresá el código:</p><input id="tmCode" maxlength="8" placeholder="CÓDIGO" autocomplete="off" value="' + teamEsc(prefill || "") + '"><button class="tb g" id="tmJoin">Unirme</button><div class="tm-msg" id="tmMsg"></div><button class="tb x" id="tmX">Cerrar</button>';
+    $("tmX").onclick = teamClose;
+    $("tmCreate").onclick = () => teamAct(async () => { teamMsg("Creando…"); const r = await apiFetch("/team/create", { method: "POST", body: {} }); teamState = r.team; try { store.set(TEAM_ON_KEY, "1"); } catch (e) { } teamRender(); });
+    $("tmJoin").onclick = () => teamAct(async () => { const c = $("tmCode").value.trim(); if (c.length < 4) { teamMsg("Escribí el código completo."); return; } teamMsg("Uniéndome…"); const r = await apiFetch("/team/join", { method: "POST", body: { code: c } }); teamState = r.team; try { store.set(TEAM_ON_KEY, teamState.status === "active" ? "1" : ""); } catch (e) { } teamRender(); });
+    return;
+  }
+  const b = teamBoss(t), pct = Math.max(0, Math.min(100, t.hp / t.max_hp * 100)), n = t.members.length;
+  let h = '<div class="tm-ic">' + b.icon + '</div><h2>' + teamEsc(b.name) + '</h2>';
+  h += '<div class="tm-bar"><i style="width:' + pct + '%"></i></div><div class="tm-row"><span>❤ ' + t.hp + ' / ' + t.max_hp + '</span><span>' + (t.status === "active" ? "⏱ " + teamFmt(t.seconds_left) : t.status === "won" ? "✅ ¡Derrotado!" : "💨 Se escapó") + '</span></div>';
+  if (t.status === "active") {
+    h += '<p>Código del equipo</p><div class="tm-code">' + teamEsc(t.code) + '</div>';
+    if (n < 5) h += '<button class="tb w" id="tmShare">📲 Invitar por WhatsApp</button><button class="tb" id="tmCopy">🔗 Copiar link</button>';
+    if (n < 2) h += '<p>⚠️ Mientras estés solo podés bajarle vida, pero <b>no podés rematarlo</b>: necesitás al menos un compañero.</p>';
+    else h += '<p>Jugá partidas normales (cualquier modo): tu daño se suma solo al terminar cada una.</p>';
+  }
+  h += '<p style="text-align:left;margin-top:10px"><b>Equipo (' + n + '/5)</b></p>' + t.members.map(m => '<div class="tm-mem' + (m.me ? " me" : "") + '"><span>' + (m === t.members[0] && m.dmg > 0 ? "👑 " : "") + teamEsc(m.name) + (m.me ? " (vos)" : "") + '</span><b>' + m.dmg + ' 💥</b></div>').join("");
+  if (t.status === "won") { h += t.can_claim ? '<button class="tb g" id="tmClaim">🎁 COBRAR SOBRE DEL JEFE</button>' : (t.mine.claimed ? '<p>Ya cobraste tu premio.</p>' : '<p>Hiciste menos de 60 de daño, así que esta vez no hay sobre. ¡Pegale más la próxima!</p>'); }
+  if (t.status === "fled") h += '<p>Se acabó el tiempo y el jefe escapó. ¡Armen otro equipo para la revancha!</p>';
+  h += '<div class="tm-msg" id="tmMsg"></div><button class="tb" id="tmRef">🔄 Actualizar</button><button class="tb x" id="tmLeave">' + (t.status === "active" ? "Salir del equipo" : "Cerrar equipo") + '</button><button class="tb x" id="tmX">Cerrar</button>';
+  box.innerHTML = h; $("tmX").onclick = teamClose;
+  const sh = $("tmShare"); if (sh) { const txt = "¡Vení a derrotar a " + b.name + " conmigo en HANDTRIX! 👹 Código: " + t.code + " " + teamLink(t.code); sh.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); $("tmCopy").onclick = async () => { try { await navigator.clipboard.writeText(teamLink(t.code)); teamMsg("Link copiado ✅"); } catch (e) { teamMsg("Código: " + t.code); } }; }
+  $("tmRef").onclick = () => teamAct(async () => { await teamLoad(); teamRender(); });
+  $("tmLeave").onclick = () => teamAct(async () => { await apiFetch("/team/leave", { method: "POST", body: {} }); teamState = null; try { store.set(TEAM_ON_KEY, ""); } catch (e) { } teamRender(); });
+  const cl = $("tmClaim"); if (cl) cl.onclick = () => teamAct(async () => {
+    const r = await apiFetch("/team/claim", { method: "POST", body: {} }), bi = r.boss | 0, bd = teamBoss({ boss: bi }), isNew = !bossSeen().includes(bi);
+    const sk = bossSkillOf(bi); markBoss(bi); let bonus = "";
+    try { if (r.mvp) { chestProfile.gems += 25; saveChestProfile(); bonus = "👑 MVP: +25 💎"; } } catch (e) { }
+    await teamLoad(); teamClose();
+    packReveal({ menu: true, kind: "boss", name: bd.name, icon: bd.icon, isNew, color: (BOSSES[bi] || {}).color || "#ffd23d", power: sk.label, sup: sk.desc }, () => { if (bonus) { try { showFx(bonus, "tetris"); } catch (e) { } } teamOpen(); });
+  });
+}
+// al terminar una partida se manda lo que hiciste; el servidor calcula el daño
+async function teamAfterGame() {
+  if (!acctGet() || !apiBase()) return; let on = ""; try { on = store.get(TEAM_ON_KEY); } catch (e) { } if (!on) return;
+  if (lines < 1) return;
+  try {
+    const r = await apiFetch("/team/hit", { method: "POST", body: { lines: lines | 0, tetris: gs.tetris | 0, combo: gs.maxCombo | 0 } });
+    teamState = r.team || null; if (!r.team || r.team.status !== "active") { try { store.set(TEAM_ON_KEY, ""); } catch (e) { } }
+    const near = $("overNear"); if (!near) return;
+    let t = ""; if (r.dealt > 0) t = "👥 Le hiciste " + r.dealt + " de daño al jefe del equipo"; else if (r.team && r.team.status === "won") t = "👥 ¡El equipo derrotó al jefe! Cobrá tu sobre en Minijuegos";
+    if (r.won) t = "👥 ¡Tu equipo derrotó al jefe! Cobrá tu sobre en Minijuegos";
+    if (r.solo && r.team && r.team.hp <= 1) t += " · necesitás un compañero para rematarlo";
+    if (t) { near.textContent = t; near.hidden = false; }
+  } catch (e) { if (/rápido/.test(e.message || "")) return; }
+}
+$("btnTeam").onclick = () => teamOpen();
+(async () => { try { const q = new URLSearchParams(location.search).get("equipo"); if (q) { setTimeout(() => teamOpen(q.toUpperCase().replace(/[^A-Z0-9]/g, "")), 1800); history.replaceState(null, "", location.pathname); } } catch (e) { } })();
 $("lgSkip").onclick = () => { store.set(LOGINSKIP_KEY, String(Date.now() + 3 * 864e5)); loginPanelClose(); };
 $("lgNever").onclick = () => { store.set(LOGINSKIP_KEY, "never"); loginPanelClose(); };
 async function googleInit() {
