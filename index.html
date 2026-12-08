@@ -3631,25 +3631,50 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .tm-card b{font-size:19px;white-space:nowrap;line-height:1.05;letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 #4a1480,0 0 14px rgba(255,61,139,.7);margin:2px 0}
 .tm-card em{font-style:normal;font-size:11px;color:#ffe27a;font-weight:700}
 .tm-card .tm-go{position:absolute;right:12px;top:50%;translate:0 -50%;font-size:30px;color:#fff;opacity:.9}
-#teamOv{position:fixed;inset:0;z-index:1500;background:#06051a url(./team_bg.webp) center/cover no-repeat;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}#teamOv::before{content:"";position:fixed;inset:0;background:rgba(5,4,20,.62);pointer-events:none}#teamOv[hidden]{display:none}
-#teamOv .tm-box{position:relative;width:min(380px,100%);background:linear-gradient(180deg,rgba(32,22,66,.94),rgba(16,12,38,.96));border:2px solid #ff3d8b;border-radius:20px;padding:18px 16px 16px;color:#fff;text-align:center;box-shadow:0 0 34px rgba(255,61,139,.45),inset 0 0 30px rgba(122,60,255,.18);margin:auto 0}
-#teamOv h2{margin:0 0 2px;font-size:22px;letter-spacing:.08em;text-shadow:0 0 14px #ff3d8b}#teamOv p{margin:6px 0;font-size:13px;opacity:.88;line-height:1.35}
-#teamOv .tm-ic{width:132px;height:132px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1;background:radial-gradient(circle,rgba(255,61,139,.45),rgba(122,60,255,.15) 60%,transparent 72%);border:2px solid rgba(255,210,61,.7);box-shadow:0 0 28px rgba(255,61,139,.6);overflow:hidden}
-#teamOv .tm-ic img{width:118px;height:118px;object-fit:contain;display:block}
-#teamOv .tm-win{width:78%;max-width:260px;display:block;margin:-6px auto 2px;filter:drop-shadow(0 0 18px rgba(255,210,61,.6))}#teamOv .tm-ic.won{border-color:#5dff6a;box-shadow:0 0 30px rgba(93,255,106,.7)}#teamOv .tm-ic.fled{filter:grayscale(.9) brightness(.7)}
-#teamOv .tm-bar{position:relative;height:22px;border-radius:11px;background:#07061a;border:2px solid #3a2d70;overflow:hidden;margin:10px 0 3px}#teamOv .tm-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d4a,#ff8a2e 60%,#ffd23d);box-shadow:0 0 14px #ff3d4a;transition:width .8s}
-#teamOv .tm-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.45) calc(10% - 2px) 10%)}
-#teamOv .tm-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
-#teamOv .tm-code{font-size:34px;font-weight:900;letter-spacing:.22em;color:#ffd23d;margin:2px 0 6px;text-shadow:0 0 16px rgba(255,210,61,.7);padding:6px;border:2px dashed rgba(255,210,61,.5);border-radius:14px;background:rgba(0,0,0,.25)}
-#teamOv .tm-mem{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:5px 0;border-radius:12px;background:rgba(40,32,80,.85);font-size:14px;text-align:left}#teamOv .tm-mem.me{outline:2px solid #ffd23d;background:rgba(80,60,20,.55)}
-#teamOv .tm-mem .rk{width:26px;text-align:center;font-size:18px}#teamOv .tm-mem .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#teamOv .tm-mem b{color:#ffd23d}
-#teamOv .tm-mem .mb{flex:0 0 100%;height:5px;border-radius:3px;background:#07061a;overflow:hidden;margin-top:-2px}
-#teamOv .tm-mem{flex-wrap:wrap}#teamOv .tm-mem .mb i{display:block;height:100%;background:linear-gradient(90deg,#7a3cff,#ff3d8b)}
-#teamOv button.tb{display:block;width:100%;margin:9px 0 0;padding:14px;border-radius:14px;border:0;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(180deg,#8d57ff,#5b2fd6);box-shadow:0 4px 0 #2b1470}#teamOv button.tb:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1470}
-#teamOv button.tb.g{background:linear-gradient(180deg,#3fd763,#1f9d45);box-shadow:0 4px 0 #0f5a27}#teamOv button.tb.w{background:linear-gradient(180deg,#34d27a,#17a05a);box-shadow:0 4px 0 #0c5c33}
-#teamOv button.tb.x{background:transparent;border:1px solid #666;color:#ccc;font-weight:600;box-shadow:none}
-#teamOv input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #7a3cff;background:#0c0b1c;color:#fff;font-size:22px;text-align:center;letter-spacing:.2em;text-transform:uppercase}
-#teamOv .tm-msg{min-height:18px;font-size:13px;color:#ffb3b3;margin-top:6px}
+#teamOv{position:fixed;inset:0;z-index:1500;background:#06051a url(./team_bg.webp) center/cover no-repeat;overflow:hidden}#teamOv[hidden]{display:none}
+#teamOv::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,20,.78) 0,rgba(5,4,20,.05) 26%,rgba(5,4,20,0) 52%,rgba(5,4,20,.88) 100%);pointer-events:none}
+#teamOv .tm-box{position:relative;height:100%;width:100%;max-width:980px;margin:0 auto;color:#fff;font-family:inherit}
+.tm-scr{height:100%;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box;gap:8px}
+.tm-top{display:flex;align-items:center;gap:8px}
+.tm-back{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(20,14,50,.8);border:2px solid #38b6ff;cursor:pointer}
+.tm-title{flex:1;text-align:center;font-weight:900;letter-spacing:.14em;font-size:15px;text-shadow:0 0 12px #ff3d8b,0 2px 0 #000}
+.tm-chip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:3px 10px;border-radius:12px;background:rgba(20,14,50,.85);border:2px dashed rgba(255,210,61,.7);line-height:1.05}
+.tm-chip small{font-size:8px;letter-spacing:.12em;opacity:.8}.tm-chip b{font-size:17px;letter-spacing:.14em;color:#ffd23d}
+.tm-hp{background:rgba(12,8,34,.78);border:2px solid #ff3d8b;border-radius:16px;padding:7px 12px 8px;box-shadow:0 0 18px rgba(255,61,139,.35)}
+.tm-hp .nm{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;letter-spacing:.1em}.tm-hp .nm b{font-size:18px;text-shadow:0 0 10px #ff3d8b}.tm-hp .nm span{font-size:12px;letter-spacing:.02em;color:#ffd23d}
+.tm-bar{position:relative;height:20px;border-radius:10px;background:#07061a;border:2px solid #3a2d70;overflow:hidden;margin-top:5px}.tm-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d4a,#ff8a2e 60%,#ffd23d);box-shadow:0 0 14px #ff3d4a;transition:width .8s}
+.tm-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.45) calc(10% - 2px) 10%)}
+.tm-hp .st{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:4px}
+.tm-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.tm-stage .fl{position:absolute;left:50%;bottom:4%;width:78%;height:22%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,61,139,.55),rgba(122,60,255,.25) 60%,transparent);border:2px solid rgba(255,140,220,.5);box-shadow:0 0 30px rgba(255,61,139,.6);animation:tmPulse 2.4s ease-in-out infinite}
+@keyframes tmPulse{50%{box-shadow:0 0 46px rgba(255,61,139,.9);opacity:.8}}
+.tm-stage .bs{position:relative;max-height:96%;max-width:80%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,150,40,.55)) drop-shadow(0 12px 10px rgba(0,0,0,.6));animation:tmFloat 3.2s ease-in-out infinite}
+@keyframes tmFloat{50%{transform:translateY(-8px)}}
+.tm-stage.fled .bs{filter:grayscale(1) brightness(.6)}.tm-stage .win{position:relative;max-height:96%;max-width:86%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,210,61,.7));animation:tmFloat 3s ease-in-out infinite}
+.tm-stage .tag{position:absolute;top:2%;left:50%;translate:-50% 0;padding:4px 14px;border-radius:12px;font-weight:900;letter-spacing:.1em;font-size:13px;background:rgba(20,14,50,.85);border:2px solid #ffd23d;color:#ffd23d}
+.tm-dock{display:flex;flex-direction:column;gap:8px}
+.tm-mems{display:flex;gap:6px}
+.tm-m{flex:1;min-width:0;position:relative;border-radius:14px;padding:6px 3px 5px;text-align:center;background:rgba(20,14,50,.86);border:2px solid #4a3a90}
+.tm-m.me{border-color:#ffd23d;background:rgba(70,50,10,.8);box-shadow:0 0 12px rgba(255,210,61,.45)}
+.tm-m .av{width:36px;height:36px;margin:0 auto 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,var(--c1),var(--c2));border:2px solid rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.tm-m .n{font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-m .d{font-size:11px;font-weight:900;color:#ffd23d}
+.tm-m .md{position:absolute;top:-8px;right:-4px;font-size:17px;filter:drop-shadow(0 1px 2px #000)}
+.tm-m.empty{border-style:dashed;border-color:#5a4aa0;opacity:.75}.tm-m.empty .av{background:transparent;border:2px dashed #7a6ac0;font-size:20px;color:#9b8ce0;text-shadow:none}.tm-m.empty .n{opacity:.7}
+.tm-acts{display:flex;gap:8px}
+.tm-acts button,.tm-two button{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:13px 6px;border-radius:14px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(180deg,#8d57ff,#5b2fd6);box-shadow:0 4px 0 #2b1470;white-space:nowrap}
+.tm-acts button:active,.tm-two button:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1470}
+.tm-acts .g{background:linear-gradient(180deg,#3fd763,#1f9d45);box-shadow:0 4px 0 #0f5a27}.tm-acts .big{font-size:17px;padding:16px 6px}.tm-acts .o{background:rgba(20,14,50,.85);box-shadow:none;border:2px solid #666;color:#ddd;flex:0 0 auto;padding:11px 14px;font-weight:600}
+.tm-note{font-size:12px;text-align:center;opacity:.92;line-height:1.3;background:rgba(12,8,34,.6);border-radius:10px;padding:5px 8px}
+.tm-two{display:flex;gap:8px;align-items:stretch}.tm-two>div{flex:1;min-width:0;background:rgba(12,8,34,.82);border:2px solid #7a3cff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.tm-two small{font-size:11px;opacity:.85;text-align:center;line-height:1.25}
+.tm-two input{width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:2px solid #7a3cff;background:#0c0b1c;color:#fff;font-size:19px;text-align:center;letter-spacing:.16em;text-transform:uppercase}
+.tm-two .g{background:linear-gradient(180deg,#3fd763,#1f9d45);box-shadow:0 4px 0 #0f5a27}
+.tm-msg{min-height:16px;text-align:center;font-size:12px;color:#ffb3b3}
+@media (orientation:landscape) and (max-height:520px){
+ .tm-scr{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px}
+ .tm-top{grid-column:1/3}.tm-stage{grid-column:1;grid-row:2/4}.tm-hp{grid-column:2;grid-row:2}.tm-dock{grid-column:2;grid-row:3;justify-content:flex-end}
+ .tm-stage .bs,.tm-stage .win{max-width:92%}
+}
 </style>
 </head>
 <!-- V16: misiones por partida, bonus de puntos y progresión visible; conserva controles y biomas de V15. -->
@@ -12437,44 +12462,50 @@ function teamBadgeSet() { const e = document.getElementById("teamBadge"); if (!e
 function teamClose() { $("teamOv").hidden = true; }
 function teamMsg(t) { const m = document.getElementById("tmMsg"); if (m) m.textContent = t || ""; }
 async function teamAct(fn) { if (teamBusy) return; teamBusy = true; try { await fn(); } catch (e) { teamMsg(e.status === 0 || /Failed|abort|servidor/i.test(e.message || "") ? "Sin conexión con el servidor." : (e.message || "error")); } finally { teamBusy = false; } }
+function teamSimple(msg, btns) {
+  $("teamBox").innerHTML = '<div class="tm-scr"><div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID EN EQUIPO</div><div style="width:42px"></div></div><div class="tm-stage"><div class="fl"></div>' + teamBossImg(teamBoss({ boss: 3 }), "bs") + '</div><div class="tm-dock"><div class="tm-note">' + msg + '</div><div class="tm-acts">' + btns.map((b, i) => '<button class="' + (b[1] || "") + '" id="tmB' + i + '">' + b[0] + '</button>').join("") + '</div></div></div>';
+  $("tmX").onclick = teamClose; btns.forEach((b, i) => { $("tmB" + i).onclick = b[2]; });
+}
 async function teamOpen(prefill) {
-  const ov = $("teamOv"), box = $("teamBox"); ov.hidden = false;
-  if (!apiBase()) { box.innerHTML = '<h2>👥 JEFE EN EQUIPO</h2><p>El modo online no está configurado.</p><button class="tb x" id="tmX">Cerrar</button>'; $("tmX").onclick = teamClose; return; }
-  if (!acctGet()) {
-    box.innerHTML = '<div class="tm-ic">👥</div><h2>JEFE EN EQUIPO</h2><p>Para jugar en equipo necesitás entrar con tu cuenta de Google. Así tus amigos ven tu nombre y el premio queda a tu nombre.</p><button class="tb" id="tmLogin">Entrar con Google</button><button class="tb x" id="tmX">Cerrar</button>';
-    $("tmX").onclick = teamClose; $("tmLogin").onclick = () => { teamClose(); loginPanelShow(() => { if (acctGet()) teamOpen(prefill); }); }; return;
-  }
-  box.innerHTML = '<div class="tm-ic">⏳</div><p>Cargando…</p>';
-  try { await teamLoad(); } catch (e) { box.innerHTML = '<h2>👥 JEFE EN EQUIPO</h2><p>No se pudo conectar: ' + teamEsc(e.message || "error") + '</p><button class="tb" id="tmR">Reintentar</button><button class="tb x" id="tmX">Cerrar</button>'; $("tmX").onclick = teamClose; $("tmR").onclick = () => teamOpen(prefill); return; }
+  const ov = $("teamOv"); ov.hidden = false;
+  if (!apiBase()) { teamSimple("El modo online no está configurado.", [["Cerrar", "o", teamClose]]); return; }
+  if (!acctGet()) { teamSimple("Para jugar en equipo necesitás entrar con tu cuenta de Google. Así tus amigos ven tu nombre y el premio queda a tu nombre.", [["Entrar con Google", "g", () => { teamClose(); loginPanelShow(() => { if (acctGet()) teamOpen(prefill); }); }]]); return; }
+  teamSimple("Cargando…", []);
+  try { await teamLoad(); } catch (e) { teamSimple("No se pudo conectar: " + teamEsc(e.message || "error"), [["Reintentar", "g", () => teamOpen(prefill)], ["Cerrar", "o", teamClose]]); return; }
   teamRender(prefill);
 }
+const TM_COL = [["#ff7a2e", "#ff3d4a"], ["#38b6ff", "#7a3cff"], ["#3fd763", "#14a0a0"], ["#ff3d8b", "#b13dff"], ["#ffd23d", "#ff8a2e"]];
+function teamBossImg(b, cls) { return '<img class="' + cls + '" alt="" src="./team_boss.webp" onerror="this.onerror=null;this.src=\'./boss_' + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + '_ic.webp\'">'; }
 function teamRender(prefill) {
-  const box = $("teamBox"), t = teamState;
+  const box = $("teamBox"), t = teamState, b = teamBoss(t || { boss: 3 });
+  const top = (code) => '<div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID EN EQUIPO</div>' + (code ? '<button class="tm-chip" id="tmCode"><small>CÓDIGO</small><b>' + teamEsc(code) + '</b></button>' : '<div style="width:42px"></div>') + '</div>';
   if (!t) {
-    box.innerHTML = '<div class="tm-ic">👹</div><h2>JEFE EN EQUIPO</h2><p>Un jefe gigante que solo cae si lo atacan <b>2 a 5 jugadores</b>. Cada uno juega sus partidas normales: las líneas, tetris y combos le bajan vida al jefe de todos. Tienen 48 horas.</p>' +
-      '<button class="tb" id="tmCreate">➕ Crear equipo</button><p style="margin-top:14px">¿Te invitaron? Ingresá el código:</p><input id="tmCode" maxlength="8" placeholder="CÓDIGO" autocomplete="off" value="' + teamEsc(prefill || "") + '"><button class="tb g" id="tmJoin">Unirme</button><div class="tm-msg" id="tmMsg"></div><button class="tb x" id="tmX">Cerrar</button>';
+    box.innerHTML = '<div class="tm-scr">' + top() + '<div class="tm-hp"><div class="nm"><b>' + teamEsc(b.name) + '</b><span>❤ 3000 · ⏱ 48 h</span></div><div class="st"><span>Un jefe gigante: solo cae si lo atacan 2 a 5 jugadores</span></div></div>' +
+      '<div class="tm-stage"><div class="fl"></div>' + teamBossImg(b, "bs") + '</div>' +
+      '<div class="tm-dock"><div class="tm-note">Cada uno juega sus partidas normales. Las líneas, tetris y combos le bajan vida al jefe de todos.</div>' +
+      '<div class="tm-two"><div><small>Armá tu equipo e invitá amigos</small><button id="tmCreate">➕ Crear equipo</button></div><div><small>¿Te invitaron? Escribí el código</small><input id="tmCode" maxlength="8" placeholder="CÓDIGO" autocomplete="off" value="' + teamEsc(prefill || "") + '"><button class="g" id="tmJoin">Unirme</button></div></div><div class="tm-msg" id="tmMsg"></div></div></div>';
     $("tmX").onclick = teamClose;
-    $("tmCreate").onclick = () => teamAct(async () => { teamMsg("Creando…"); const r = await apiFetch("/team/create", { method: "POST", body: {} }); teamState = r.team; try { store.set(TEAM_ON_KEY, "1"); } catch (e) { } teamRender(); });
-    $("tmJoin").onclick = () => teamAct(async () => { const c = $("tmCode").value.trim(); if (c.length < 4) { teamMsg("Escribí el código completo."); return; } teamMsg("Uniéndome…"); const r = await apiFetch("/team/join", { method: "POST", body: { code: c } }); teamState = r.team; try { store.set(TEAM_ON_KEY, teamState.status === "active" ? "1" : ""); } catch (e) { } teamRender(); });
+    $("tmCreate").onclick = () => teamAct(async () => { teamMsg("Creando…"); const r = await apiFetch("/team/create", { method: "POST", body: {} }); teamState = r.team; try { store.set(TEAM_ON_KEY, "1"); } catch (e) { } teamBadgeSet(); teamRender(); });
+    $("tmJoin").onclick = () => teamAct(async () => { const c = $("tmCode").value.trim(); if (c.length < 4) { teamMsg("Escribí el código completo."); return; } teamMsg("Uniéndome…"); const r = await apiFetch("/team/join", { method: "POST", body: { code: c } }); teamState = r.team; try { store.set(TEAM_ON_KEY, teamState.status === "active" ? "1" : ""); } catch (e) { } teamBadgeSet(); teamRender(); });
     return;
   }
-  const b = teamBoss(t), pct = Math.max(0, Math.min(100, t.hp / t.max_hp * 100)), n = t.members.length;
-  let h = (t.status === "won" ? '<img class="tm-win" src="./team_win.webp" alt="" onerror="this.remove()">' : "") + '<div class="tm-ic ' + (t.status === "won" ? "won" : t.status === "fled" ? "fled" : "") + '">' + b.icon + '</div><h2>' + teamEsc(b.name) + '</h2>';
-  h += '<div class="tm-bar"><i style="width:' + pct + '%"></i></div><div class="tm-row"><span>❤ ' + t.hp + ' / ' + t.max_hp + '</span><span>' + (t.status === "active" ? "⏱ " + teamFmt(t.seconds_left) : t.status === "won" ? "✅ ¡Derrotado!" : "💨 Se escapó") + '</span></div>';
-  if (t.status === "active") {
-    h += '<p>Código del equipo</p><div class="tm-code">' + teamEsc(t.code) + '</div>';
-    if (n < 5) h += '<button class="tb w" id="tmShare">📲 Invitar por WhatsApp</button><button class="tb" id="tmCopy">🔗 Copiar link</button>';
-    if (n < 2) h += '<p>⚠️ Mientras estés solo podés bajarle vida, pero <b>no podés rematarlo</b>: necesitás al menos un compañero.</p>';
-    else h += '<p>Jugá partidas normales (cualquier modo): tu daño se suma solo al terminar cada una.</p>';
-  }
-  h += '<p style="text-align:left;margin-top:10px"><b>Equipo (' + n + '/5)</b></p>' + t.members.map((m, k) => { const mx = Math.max(1, t.members[0].dmg); return '<div class="tm-mem' + (m.me ? " me" : "") + '"><span class="rk">' + (m.dmg > 0 ? ["🥇", "🥈", "🥉"][k] || "⚔️" : "⚔️") + '</span><span class="nm">' + teamEsc(m.name) + (m.me ? " (vos)" : "") + '</span><b>' + m.dmg + ' 💥</b><span class="mb"><i style="width:' + Math.round(m.dmg / mx * 100) + '%"></i></span></div>'; }).join("");
-  if (t.status === "won") { h += t.can_claim ? '<button class="tb g" id="tmClaim">🎁 COBRAR SOBRE DEL JEFE</button>' : (t.mine.claimed ? '<p>Ya cobraste tu premio.</p>' : '<p>Hiciste menos de 60 de daño, así que esta vez no hay sobre. ¡Pegale más la próxima!</p>'); }
-  if (t.status === "fled") h += '<p>Se acabó el tiempo y el jefe escapó. ¡Armen otro equipo para la revancha!</p>';
-  h += '<div class="tm-msg" id="tmMsg"></div><button class="tb" id="tmRef">🔄 Actualizar</button><button class="tb x" id="tmLeave">' + (t.status === "active" ? "Salir del equipo" : "Cerrar equipo") + '</button><button class="tb x" id="tmX">Cerrar</button>';
+  const pct = Math.max(0, Math.min(100, t.hp / t.max_hp * 100)), n = t.members.length, act = t.status === "active";
+  let h = '<div class="tm-scr">' + top(act ? t.code : "");
+  h += '<div class="tm-hp"><div class="nm"><b>' + teamEsc(b.name) + '</b><span>❤ ' + t.hp + ' / ' + t.max_hp + '</span></div><div class="tm-bar"><i style="width:' + pct + '%"></i></div><div class="st"><span>' + (act ? "⏱ " + teamFmt(t.seconds_left) : t.status === "won" ? "✅ ¡Derrotado!" : "💨 Se escapó") + '</span><span>💥 Tu daño: ' + t.mine.dmg + '</span></div></div>';
+  h += '<div class="tm-stage ' + t.status + '"><div class="fl"></div>' + (t.status === "won" ? '<img class="win" alt="" src="./team_win.webp" onerror="this.remove()">' : teamBossImg(b, "bs")) + (n < 2 && act ? '<div class="tag">⚠ NECESITÁS UN COMPAÑERO</div>' : "") + '</div>';
+  h += '<div class="tm-dock">';
+  h += '<div class="tm-mems">' + Array.from({ length: 5 }, (_, k) => { const m = t.members[k]; if (!m) return '<div class="tm-m empty"><div class="av">＋</div><div class="n">libre</div><div class="d">&nbsp;</div></div>'; const c = TM_COL[k % 5]; return '<div class="tm-m' + (m.me ? " me" : "") + '"><span class="md">' + (m.dmg > 0 && k < 3 ? ["🥇", "🥈", "🥉"][k] : "") + '</span><div class="av" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' + teamEsc(String(m.name).trim().charAt(0).toUpperCase() || "?") + '</div><div class="n">' + teamEsc(m.name) + (m.me ? " ★" : "") + '</div><div class="d">' + m.dmg + '</div></div>'; }).join("") + '</div>';
+  if (act) h += '<div class="tm-note">' + (n < 2 ? "Solo podés bajarle vida: para rematarlo necesitás al menos un compañero." : "Jugá partidas normales: tu daño se suma solo al terminar cada una.") + '</div>';
+  if (t.status === "won") h += '<div class="tm-note">' + (t.can_claim ? "¡Lo lograron! Cobrá tu sobre del jefe." : t.mine.claimed ? "Ya cobraste tu premio." : "Hiciste menos de 60 de daño: esta vez no hay sobre. ¡Pegale más la próxima!") + '</div>';
+  if (t.status === "fled") h += '<div class="tm-note">Se acabó el tiempo y el jefe escapó. ¡Armen otro equipo para la revancha!</div>';
+  h += '<div class="tm-acts">' + (t.can_claim ? '<button class="g big" id="tmClaim">🎁 COBRAR SOBRE</button>' : "") + (act && n < 5 ? '<button class="g" id="tmShare">📲 Invitar</button><button id="tmCopy">🔗 Link</button>' : "") + '<button id="tmRef">🔄</button><button class="o" id="tmLeave">' + (act ? "Salir" : "Cerrar equipo") + '</button></div><div class="tm-msg" id="tmMsg"></div></div></div>';
   box.innerHTML = h; $("tmX").onclick = teamClose;
-  const sh = $("tmShare"); if (sh) { const txt = "¡Vení a derrotar a " + b.name + " conmigo en HANDTRIX! 👹 Código: " + t.code + " " + teamLink(t.code); sh.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); $("tmCopy").onclick = async () => { try { await navigator.clipboard.writeText(teamLink(t.code)); teamMsg("Link copiado ✅"); } catch (e) { teamMsg("Código: " + t.code); } }; }
+  const link = teamLink(t.code), txt = "¡Vení a derrotar a " + b.name + " conmigo en HANDTRIX! 👹 Código: " + t.code + " " + link;
+  const cp = async () => { try { await navigator.clipboard.writeText(link); teamMsg("Link copiado ✅"); } catch (e) { teamMsg("Código: " + t.code); } };
+  const sh = $("tmShare"); if (sh) { sh.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); $("tmCopy").onclick = cp; }
+  const ch = $("tmCode"); if (ch) ch.onclick = cp;
   $("tmRef").onclick = () => teamAct(async () => { await teamLoad(); teamRender(); });
-  $("tmLeave").onclick = () => teamAct(async () => { await apiFetch("/team/leave", { method: "POST", body: {} }); teamState = null; try { store.set(TEAM_ON_KEY, ""); } catch (e) { } teamRender(); });
+  $("tmLeave").onclick = () => teamAct(async () => { await apiFetch("/team/leave", { method: "POST", body: {} }); teamState = null; try { store.set(TEAM_ON_KEY, ""); } catch (e) { } teamBadgeSet(); teamRender(); });
   const cl = $("tmClaim"); if (cl) cl.onclick = () => teamAct(async () => {
     const r = await apiFetch("/team/claim", { method: "POST", body: {} }), bi = r.boss | 0, bd = teamBoss({ boss: bi }), isNew = !bossSeen().includes(bi);
     const sk = bossSkillOf(bi); markBoss(bi); let bonus = "";
