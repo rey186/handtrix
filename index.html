@@ -5636,7 +5636,7 @@ function mapPetPlace(first) {
   nodes.appendChild(host);
   const st = $("mpStage"), size = Math.round(Math.max(64, Math.min(120, (st.clientHeight || 300) * .3)));
   host.style.setProperty("--ps", size + "px");
-  if (p3mount(host, "tetra", size)) { try { p3.root.scale.setScalar(.95); p3.root.position.y = 0; } catch (e) { } }
+  if (p3mount(host, "tetra", size)) { try { petPlace(.9, .94); } catch (e) { } }
   else host.remove();
 }
 function openMap() {
@@ -12717,7 +12717,7 @@ safeClick("pfCode", () => $("acctShow").click());
 safeClick("pfLogin", async () => { await $("acctLogin").onclick(); renderProfile(); });
 
 // ---------- Pinki: segunda mascota (conejita verde y lila, mejor amiga de Tetra) ----------
-var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC", "pinkiHost", "cfgTetra", "evoHost"];
+var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC", "pinkiHost", "cfgTetra", "evoHost", "mpPet"];
 var PINKI_UNLOCK_LEVEL = 1;   // poné 21 para que se desbloquee al llegar al Reino Violeta (donde conoció a Tetra)
 function activePet() { try { if (!PET_KEY) return "tetra"; return localStorage.getItem(PET_KEY) === "pinki" && pinkiUnlocked() ? "pinki" : "tetra"; } catch (e) { return "tetra"; } }
 function pinkiUnlocked() { try { return adventureProgress.maxLevel >= PINKI_UNLOCK_LEVEL; } catch (e) { return true; } }
