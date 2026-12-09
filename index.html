@@ -3690,6 +3690,10 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .tm-pick{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}.tm-pick::-webkit-scrollbar{display:none}.tm-pick button{all:unset;box-sizing:border-box;position:relative;flex:0 0 62px;text-align:center;border-radius:12px;padding:4px 2px 3px;background:rgba(20,14,50,.86);border:2px solid #4a3a90;cursor:pointer}.tm-pick button.on{border-color:#ffd23d;box-shadow:0 0 12px rgba(255,210,61,.55)}.tm-pick img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;display:block;background:rgba(0,0,0,.35)}.tm-pick span{display:block;font-size:9px;font-weight:800;margin-top:2px}.tm-pick em{position:absolute;top:-7px;left:50%;translate:-50% 0;font-style:normal;font-size:8px;font-weight:900;background:#ffd23d;color:#3a2000;border-radius:6px;padding:1px 4px;white-space:nowrap}
 .tm-note small{opacity:.85;font-size:11px}
 .tm-react{display:flex;align-items:center;gap:8px}.tm-react .rl{flex:1;min-width:0;font-size:11px;line-height:1.35;background:rgba(12,8,34,.6);border-radius:10px;padding:4px 8px;min-height:34px;display:flex;flex-direction:column;justify-content:center}.tm-react .rl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-react .rb{display:flex;gap:6px}.tm-react .rb button{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;background:rgba(20,14,50,.9);border:2px solid #7a3cff}.tm-react .rb button:active{transform:scale(.9)}
+.tm-rk{font-size:20px}.tm-rows{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.tm-rrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(20,14,50,.88);border:2px solid #4a3a90}.tm-rrow.me{border-color:#ffd23d;box-shadow:0 0 12px rgba(255,210,61,.45)}
+.tm-rrow .pos{width:28px;text-align:center;font-size:20px;font-weight:900}.tm-rrow .bi{width:34px;height:34px;flex:0 0 34px}.tm-rrow .bi img{width:100%;height:100%;object-fit:contain}
+.tm-rrow .nm{flex:1;min-width:0;display:flex;flex-direction:column}.tm-rrow .nm b{font-size:13px}.tm-rrow .nm small{font-size:10px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-rrow .tm{font-weight:900;color:#ffd23d;font-size:13px;white-space:nowrap}
 .tm-msg{min-height:16px;text-align:center;font-size:12px;color:#ffb3b3}
 @media (orientation:landscape) and (max-height:520px){
  .tm-scr{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px}
@@ -12517,9 +12521,20 @@ async function teamOpen(prefill) {
 }
 const TM_COL = [["#ff7a2e", "#ff3d4a"], ["#38b6ff", "#7a3cff"], ["#3fd763", "#14a0a0"], ["#ff3d8b", "#b13dff"], ["#ffd23d", "#ff8a2e"]];
 function teamBossImg(b, cls) { const gc = (BOSSES[b.i] || {}).color || "#ff9628"; const ic = "./boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + "_ic.webp"; return '<img class="' + cls + '" style="--g:' + gc + '" alt="" src="' + (b.i === 3 ? "./team_boss.webp" : "./team_boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + ".webp") + '" onerror="this.onerror=null;this.src=\'' + ic + '\'">'; }
+$("teamBox").addEventListener("click", e => { if (e.target.closest("#tmRank")) teamRankOpen(); });
+function teamRankOpen() {
+  const box = $("teamBox"), back = () => { teamRender(); };
+  box.innerHTML = '<div class="tm-scr"><div class="tm-top"><button class="tm-back" id="tmX" aria-label="Volver">‹</button><div class="tm-title">🏆 RANKING SEMANAL</div><div style="width:42px"></div></div><div class="tm-note">Equipos que derrotaron al jefe esta semana, del más rápido al más lento. Se reinicia cada lunes.</div><div class="tm-rows" id="tmRows"><div class="tm-note">Cargando…</div></div></div>';
+  $("tmX").onclick = () => { teamState === null && !acctGet() ? teamClose() : back(); };
+  apiFetch("/team/ranking").then(r => {
+    const rows = r.rows || [], el = $("tmRows"); if (!el) return;
+    if (!rows.length) { el.innerHTML = '<div class="tm-note">Todavía ningún equipo derrotó al jefe esta semana. ¡Sé el primero! 🔥</div>'; return; }
+    el.innerHTML = rows.map((x, k) => { const b = teamBoss({ boss: x.boss }); return '<div class="tm-rrow' + (x.mine ? " me" : "") + '"><span class="pos">' + (["🥇", "🥈", "🥉"][k] || (k + 1)) + '</span><span class="bi"><img alt="" src="' + goldArt(x.boss | 0) + '"></span><span class="nm"><b>' + teamEsc(b.name) + '</b><small>' + (x.names || []).map(teamEsc).join(", ") + '</small></span><span class="tm">' + teamFmt(x.secs) + '</span></div>'; }).join("");
+  }).catch(e => { const el = $("tmRows"); if (el) el.innerHTML = '<div class="tm-note">No se pudo cargar: ' + teamEsc(e.message || "error") + '</div>'; });
+}
 function teamRender(prefill) {
   const box = $("teamBox"), t = teamState, b = teamBoss(t || { boss: 3 });
-  const top = (code) => '<div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID EN EQUIPO</div>' + (code ? '<button class="tm-chip" id="tmCode"><small>CÓDIGO</small><b>' + teamEsc(code) + '</b></button>' : '<div style="width:42px"></div>') + '</div>';
+  const top = (code) => '<div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID</div>' + (code ? '<button class="tm-chip" id="tmCode"><small>CÓDIGO</small><b>' + teamEsc(code) + '</b></button>' : "") + '<button class="tm-back tm-rk" id="tmRank" aria-label="Ranking">🏆</button></div>';
   if (!t) {
     if (teamPick < 0 || !teamCfg.bosses.includes(teamPick)) teamPick = teamCfg.featured; const pb = teamBoss({ boss: teamPick });
     box.innerHTML = '<div class="tm-scr">' + top() + '<div class="tm-hp"><div class="nm"><b>' + teamEsc(pb.name) + '</b><span>❤ ' + (TM_HP[teamPick] || 3000) + ' · ⏱ 48 h</span></div><div class="st"><span>Un jefe gigante: solo cae si lo atacan 2 a 5 jugadores</span></div></div>' +
