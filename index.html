@@ -12484,7 +12484,7 @@ async function teamOpen(prefill) {
   teamRender(prefill);
 }
 const TM_COL = [["#ff7a2e", "#ff3d4a"], ["#38b6ff", "#7a3cff"], ["#3fd763", "#14a0a0"], ["#ff3d8b", "#b13dff"], ["#ffd23d", "#ff8a2e"]];
-function teamBossImg(b, cls) { const ic = "./boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + "_ic.webp"; return '<img class="' + cls + '" alt="" src="' + (b.i === 3 ? "./team_boss.webp" : ic) + '" onerror="this.onerror=null;this.src=\'' + ic + '\'">'; }
+function teamBossImg(b, cls) { const ic = "./boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + "_ic.webp"; return '<img class="' + cls + '" alt="" src="' + (b.i === 3 ? "./team_boss.webp" : "./team_boss_" + (BOSSES[b.i] ? String(BOSSES[b.i].name).toLowerCase() : "nemesis") + ".webp") + '" onerror="this.onerror=null;this.src=\'' + ic + '\'">'; }
 function teamRender(prefill) {
   const box = $("teamBox"), t = teamState, b = teamBoss(t || { boss: 3 });
   const top = (code) => '<div class="tm-top"><button class="tm-back" id="tmX" aria-label="Cerrar">‹</button><div class="tm-title">👥 RAID EN EQUIPO</div>' + (code ? '<button class="tm-chip" id="tmCode"><small>CÓDIGO</small><b>' + teamEsc(code) + '</b></button>' : '<div style="width:42px"></div>') + '</div>';
