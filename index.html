@@ -3620,6 +3620,22 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #menu .home-bar #hbGear span { font:800 10px/1 system-ui,sans-serif; letter-spacing:.05em; color:#e8edff; text-transform:uppercase; }
 #menu .home-bar b { font-size:clamp(13px,4.3vw,26px) !important; letter-spacing:0 !important; padding:0 2px; overflow:visible; white-space:nowrap; }
 </style>
+<style id="goldCss">
+#packOv.gold .pk-card{background:radial-gradient(circle at 50% 36%,#a8730a,#3a2000 70%,#140a00);border-color:#ffe27a;box-shadow:0 0 44px #ffc83a,0 0 90px rgba(255,200,58,.55),inset 0 0 34px rgba(255,240,170,.4)}
+#packOv.gold .pk-foil{opacity:.8;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,220,120,.4) 52%,transparent 66%);background-size:250% 100%;animation:gcShine 2.6s linear infinite}
+#packOv.gold .pk-in.art img{object-fit:contain}
+@keyframes gcShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
+.gc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:6px 4px}
+.gc{position:relative;overflow:hidden;border-radius:16px;padding:8px 6px 10px;text-align:center;border:3px solid #ffe27a;background:radial-gradient(circle at 50% 34%,#a8730a,#3a2000 72%,#140a00);box-shadow:0 0 18px rgba(255,200,58,.5),inset 0 0 16px rgba(255,240,170,.25);color:#fff}
+.gc.lock{border-color:#4a4466;background:#15122b;box-shadow:none;filter:grayscale(.6)}
+.gc-top{font-size:10px;font-weight:900;letter-spacing:.14em;color:#ffe27a}.gc.lock .gc-top{color:#8c86ad}
+.gc-art{height:104px;display:flex;align-items:center;justify-content:center;margin:4px 0}.gc-art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.gc.lock .gc-art img{filter:brightness(0) opacity(.55)}
+.gc-nm{font-weight:900;letter-spacing:.08em;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.6)}.gc-st{color:#ffd23d;letter-spacing:.12em;font-size:13px;text-shadow:0 0 8px #ffa600}.gc.lock .gc-st{color:#6d6890;text-shadow:none}
+.gc-pw{font-size:10px;font-weight:700;margin-top:3px;opacity:.9}.gc-hint{font-size:10px;margin-top:3px;opacity:.8;line-height:1.2}
+.gc-x{position:absolute;bottom:6px;right:8px;font-style:normal;font-size:12px;font-weight:900;background:#ffd23d;color:#3a2000;border-radius:8px;padding:1px 6px}
+.gc-foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 46%,rgba(255,220,120,.3) 52%,transparent 66%);background-size:250% 100%;animation:gcShine 3.4s linear infinite}
+</style>
 <style id="teamCss">
 .tm-card{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:stretch;overflow:hidden;cursor:pointer;margin:10px auto 0;width:min(100%,520px);min-height:116px;border-radius:18px;border:2px solid #ff3d8b;background:radial-gradient(120% 140% at 0 50%,#7a3cff 0,#2a1050 55%,#150a2e 100%);box-shadow:0 0 22px rgba(255,61,139,.55),0 4px 0 rgba(4,3,20,.9)}
 .tm-card:active{transform:translateY(3px)}
@@ -4215,7 +4231,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
     <div id="menuBosses" class="sub-menu" hidden>
       <div class="q-ban alb-ban"><h2 id="albumTitle" class="sub-title">ÁLBUM</h2></div>
       <p id="albumCount" class="sub-count"></p>
-      <div class="seg" id="albumTabs"><button class="active" id="albumBossTab">👹 Jefes</button><button id="albumMiniTab">👾 Minijefes</button></div>
+      <div class="seg" id="albumTabs"><button class="active" id="albumBossTab">👹 Jefes</button><button id="albumMiniTab">👾 Minijefes</button><button id="albumGoldTab">🏆 Raids</button></div>
       <div class="browser" id="albumBrowser"></div>
       <button class="btn ghost" id="albumBack">‹ Volver</button>
     </div>
@@ -7196,8 +7212,8 @@ function packReveal(j, cb) {
   let ov = document.getElementById("packOv");
   if (!ov) { ov = document.createElement("div"); ov.id = "packOv"; ov.hidden = true; document.body.appendChild(ov); }
   const boss = j.kind === "boss", gid = gameId;
-  ov.className = boss ? "boss" : "mini"; ov.style.setProperty("--pc", boss ? "#ffd23d" : ["#4fc3ff", "#5dff6a", "#ff5a3c", "#d45cff", "#ffd23d"][Math.max(0, Math.min(4, j.tier | 0))]);
-  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? "★ JEFE ★" : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art ? " art" : "") + '">' + (j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? "LEGENDARIO" : "")) + '</div>' + (j.power || j.sup ? '<div class="pk-st">' + (j.power ? '<div><b>⚡ PODER</b><span>' + String(j.power).replace(/</g, "") + '</span></div>' : "") + (j.sup ? '<div><b>💥 SÚPER ATAQUE</b><span>' + String(j.sup).replace(/</g, "") + '</span></div>' : "") + '</div>' : "") + '<div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
+  ov.className = boss ? (j.gold ? "boss gold" : "boss") : "mini"; ov.style.setProperty("--pc", boss ? "#ffd23d" : ["#4fc3ff", "#5dff6a", "#ff5a3c", "#d45cff", "#ffd23d"][Math.max(0, Math.min(4, j.tier | 0))]);
+  ov.innerHTML = '<div class="pk-glow"></div><div class="pk-stage"><img class="pk-pack" alt="" src="./' + (boss ? "pack_boss" : "pack_t" + Math.max(0, Math.min(4, j.tier | 0))) + '.webp"><div class="pk-card"><i class="pk-c a"></i><i class="pk-c b"></i><i class="pk-c c"></i><i class="pk-c d"></i><div class="pk-top">' + (boss ? (j.gold ? "✦ RAID DORADA ✦" : "★ JEFE ★") : "MINIJEFE") + '</div><div class="pk-art"><div class="pk-rays"></div><div class="pk-ring"></div><div class="pk-in' + (j.art || j.artSrc ? " art" : "") + '">' + (j.artSrc ? '<img src="' + j.artSrc + '" alt="">' : j.art ? '<img src="./mini_' + j.art + '.webp" alt="">' : (j.icon || "👹")) + '</div></div><div class="pk-nm">' + String(j.name).replace(/</g, "") + '</div><div class="pk-stars">' + "★".repeat(boss ? 5 : Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '<span>' + "★".repeat(boss ? 0 : 5 - Math.max(1, Math.min(5, (j.tier | 0) + 1))) + '</span></div><div class="pk-tag">' + (j.rarity || (boss ? (j.gold ? "DORADA · EDICIÓN RAID" : "LEGENDARIO") : "")) + '</div>' + (j.power || j.sup ? '<div class="pk-st">' + (j.power ? '<div><b>⚡ PODER</b><span>' + String(j.power).replace(/</g, "") + '</span></div>' : "") + (j.sup ? '<div><b>💥 SÚPER ATAQUE</b><span>' + String(j.sup).replace(/</g, "") + '</span></div>' : "") + '</div>' : "") + '<div class="pk-foil"></div>' + (j.isNew ? '<div class="pk-new">¡NUEVA!</div>' : '<div class="pk-dup">Ya en tu colección</div>') + '</div></div><div class="pk-hint">Toca el sobre para abrirlo</div><button type="button" class="pk-go" hidden>CONTINUAR</button>';
   const wasPaused = paused, wasReason = pauseReason; if (!j.menu) { paused = true; pauseReason = "pack"; softDrop = false; keys.down = false; } ov.hidden = false;
   try { audio.levelUp(); } catch (e) { }
   const pack = ov.querySelector(".pk-pack"), go = ov.querySelector(".pk-go"), hint = ov.querySelector(".pk-hint"); let opened = false;
@@ -8585,6 +8601,19 @@ const BOSSKEY = "tetris-manos-bosses", BOSS_ICONS = ["<img class=\"br-ic3\" src=
 try { if (!localStorage.getItem("handtrix-boss-v2")) { const a = JSON.parse(localStorage.getItem("tetris-manos-bosses") || "[]"); if (Array.isArray(a) && a.includes(5)) { a[a.indexOf(5)] = 9; localStorage.setItem("tetris-manos-bosses", JSON.stringify(a)); } localStorage.setItem("handtrix-boss-v2", "1"); } } catch (e) { }
 let albumAll = false;
 function bossSeen() { try { const a = JSON.parse(store.get(BOSSKEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+const GOLD_KEY = "handtrix-gold-cards";
+function goldGet() { try { const o = JSON.parse(store.get(GOLD_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } }
+function goldAdd(bi) { const o = goldGet(); o[bi] = (o[bi] | 0) + 1; store.set(GOLD_KEY, JSON.stringify(o)); return o[bi]; }
+function goldArt(bi) { return bi === 3 ? "./team_boss.webp" : "./team_boss_" + String((BOSSES[bi] || {}).name || "nemesis").toLowerCase() + ".webp"; }
+function goldCardHtml(bi, n) {
+  const b = BOSSES[bi] || { name: "?" }, sk = bossSkillOf(bi), lock = !n;
+  return '<div class="gc' + (lock ? " lock" : "") + '" data-bi="' + bi + '"><div class="gc-top">' + (lock ? "RAID" : "✦ RAID DORADA ✦") + '</div><div class="gc-art"><img alt="" src="' + goldArt(bi) + '" onerror="this.style.visibility=\'hidden\'"></div><div class="gc-nm">' + (lock ? "???" : String(b.name).replace(/</g, "")) + '</div><div class="gc-st">' + (lock ? "☆☆☆☆☆" : "★★★★★") + '</div>' + (lock ? '<div class="gc-hint">Derrotalo en un raid de equipo</div>' : '<div class="gc-pw">⚡ ' + String(sk.label).replace(/</g, "") + '</div>') + (n > 1 ? '<em class="gc-x">×' + n + '</em>' : "") + (lock ? "" : '<div class="gc-foil"></div>') + '</div>';
+}
+function renderGoldAlbum() {
+  const host = $("albGoldHost"); if (!host) return; const g = goldGet(), ids = (typeof teamCfg !== "undefined" ? teamCfg.bosses : [3, 0, 1, 4, 5, 2, 6, 7, 8, 9]);
+  host.innerHTML = '<div class="gc-grid">' + ids.map(i => goldCardHtml(i, g[i] | 0)).join("") + '</div>';
+  const got = ids.filter(i => g[i]).length; $("albumCount").textContent = "Cartas doradas: " + got + "/" + ids.length;
+}
 function markBoss(kind) { const a = bossSeen(); if (!a.includes(kind)) { a.push(kind); store.set(BOSSKEY, JSON.stringify(a)); } }
 function bossUnlocked(i) { return albumAll || bossSeen().includes(i); }
 // ---------- Premios de cofre en 3D ----------
@@ -9141,15 +9170,16 @@ function bossItems(all) {
 function setAlbumTab(tab) {
   albumTab = tab;
   $("albumBossTab").classList.toggle("active", tab === "boss");
-  $("albumMiniTab").classList.toggle("active", tab === "mini");
-  $("albumTitle").textContent = tab === "boss" ? "ÁLBUM DE JEFES" : "ÁLBUM DE MINIJEFES";
+  $("albumMiniTab").classList.toggle("active", tab === "mini"); $("albumGoldTab").classList.toggle("active", tab === "gold");
+  $("albumTitle").textContent = tab === "boss" ? "ÁLBUM DE JEFES" : tab === "gold" ? "CARTAS DORADAS" : "ÁLBUM DE MINIJEFES";
+  { const gh = $("albGoldHost"); if (gh) { gh.hidden = tab !== "gold"; if (tab === "gold") { try { renderGoldAlbum(); } catch (e) { } } } }
   if (albumBossBr) albumBossBr.root.hidden = tab !== "boss";
   if (albumMiniBr) albumMiniBr.root.hidden = tab !== "mini";
 }
 function renderAlbum() {
   const box = $("albumBrowser");
   if (!albumBossBr) {
-    box.innerHTML = '<div id="albBossHost"></div><div id="albMiniHost" hidden></div>';
+    box.innerHTML = '<div id="albBossHost"></div><div id="albMiniHost" hidden></div><div id="albGoldHost" hidden></div>';
     const bh = $("albBossHost"), mh = $("albMiniHost");
     albumBossBr = makeBrowser(bh, {
       few: true, items: () => bossItems(false),
@@ -9170,6 +9200,7 @@ function renderAlbum() {
     albumMiniBr.root = mh;
   }
   const n = bossItems(false).filter(x => !x.locked).length, ms = adventureProgress.miniKinds.length;
+  if (albumTab === "gold") { albumBossBr.render(); albumMiniBr.render(); setAlbumTab("gold"); return; }
   $("albumCount").textContent = albumTab === "boss" ? `Jefes descubiertos: ${n}/${BOSSES.length}` : `Minijefes descubiertos: ${ms}/${MINI_BOSSES.length}`;
   albumBossBr.render(); albumMiniBr.render(); setAlbumTab(albumTab);
 }
@@ -9215,6 +9246,7 @@ $("btnAdmin").onclick = () => { $("menuMain").hidden = true; $("menuAdmin").hidd
 $("adminBack").onclick = () => { $("menuAdmin").hidden = true; $("menuMain").hidden = false; };
 $("btnBossGallery").onclick = () => { $("menuMain").hidden = true; $("menuBosses").hidden = false; albumTab = "boss"; renderAlbum(); $("menu").scrollTop = 0; };
 $("albumBossTab").onclick = () => { setAlbumTab("boss"); renderAlbum(); };
+$("albumGoldTab").onclick = () => { setAlbumTab("gold"); renderAlbum(); };
 $("albumMiniTab").onclick = () => { setAlbumTab("mini"); renderAlbum(); };
 $("albumBack").onclick = () => { $("menuBosses").hidden = true; $("menuMain").hidden = false; };
 { let taps = 0, tt = 0; $("albumTitle").onclick = () => { const n = performance.now(); taps = n - tt < 900 ? taps + 1 : 1; tt = n; if (taps >= 7) { albumAll = true; taps = 0; renderAlbum(); } }; }
@@ -12522,10 +12554,10 @@ function teamRender(prefill) {
   $("tmLeave").onclick = () => teamAct(async () => { await apiFetch("/team/leave", { method: "POST", body: {} }); teamState = null; try { store.set(TEAM_ON_KEY, ""); } catch (e) { } teamBadgeSet(); teamRender(); });
   const cl = $("tmClaim"); if (cl) cl.onclick = () => teamAct(async () => {
     const r = await apiFetch("/team/claim", { method: "POST", body: {} }), bi = r.boss | 0, bd = teamBoss({ boss: bi }), isNew = !bossSeen().includes(bi);
-    const sk = bossSkillOf(bi); markBoss(bi); let bonus = "";
+    const sk = bossSkillOf(bi); markBoss(bi); const wasGold = (goldGet()[bi] | 0) > 0; goldAdd(bi); let bonus = "";
     try { const g = teamTier(r.dmg | 0) + (r.mvp ? 25 : 0); if (g) { chestProfile.gems += g; saveChestProfile(); bonus = (r.mvp ? "👑 MVP " : "") + "+" + g + " 💎"; } } catch (e) { }
     await teamLoad(); teamClose();
-    packReveal({ menu: true, kind: "boss", name: bd.name, icon: bd.icon, isNew, color: (BOSSES[bi] || {}).color || "#ffd23d", power: sk.label, sup: sk.desc }, () => { if (bonus) { try { showFx(bonus, "tetris"); } catch (e) { } } teamOpen(); });
+    packReveal({ menu: true, gold: true, artSrc: goldArt(bi), kind: "boss", name: bd.name, icon: bd.icon, isNew: !wasGold, color: (BOSSES[bi] || {}).color || "#ffd23d", power: sk.label, sup: sk.desc }, () => { if (bonus) { try { showFx(bonus, "tetris"); } catch (e) { } } teamOpen(); });
   });
 }
 // al terminar una partida se manda lo que hiciste; el servidor calcula el daño
