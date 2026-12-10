@@ -5631,7 +5631,7 @@ function renderMapPage() {
 }
 // La mascota se para sobre el nodo del nivel actual
 let MAP_PET = {}; try { MAP_PET = JSON.parse(localStorage.getItem("handtrix-mappet-v1") || "{}") || {}; } catch (e) { }
-const MAP_PET_FIXED = {};
+const MAP_PET_FIXED = {"3":{"x":458,"y":442,"s":0.757}};
 const mapPetUser = pg => MAP_PET[pg] || MAP_PET_FIXED[pg] || null;
 const mapPetSave = () => { try { localStorage.setItem("handtrix-mappet-v1", JSON.stringify(MAP_PET)); } catch (e) { } };
 function mapPetPlace(first) {
