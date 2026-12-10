@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0110";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0110";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0130";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0130";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -5875,7 +5875,7 @@ function tetraRigBuild(g, s, T) {
     const dt = lastT == null ? 0 : Math.min(0.1, t - lastT); lastT = t;
     const ud = g.userData || {}, hop = ud.hop != null && t - ud.hop < 1.4;
     if (ud.calm) {   // HOGAR: camina de verdad, come, duerme, se sienta
-      walkK += ((ud.walk ? 1 : 0) - walkK) * Math.min(1, dt * 8); ph += dt * 8 * walkK; yawK += (((ud.mode === "sleep") ? 0.2 : (ud.yaw || 0)) - yawK) * Math.min(1, dt * 5); spinA = ud.mode === "spin" ? spinA + dt * 10 : 0;
+      walkK += ((ud.walk ? 1 : 0) - walkK) * Math.min(1, dt * 8); ph += dt * 8 * walkK; yawK += (((ud.mode === "sleep") ? 0.2 + (ud.sv || 0) : (ud.yaw || 0)) - yawK) * Math.min(1, dt * 5); spinA = ud.mode === "spin" ? spinA + dt * 10 : 0;
       const sw = Math.sin(ph), idle = 1 - walkK, md = ud.mode || "", eat = md === "eat" || md === "sniff", slp = md === "sleep", wag = walkK > 0.5 || hop || md === "play";
       slpK += ((slp ? 1 : 0) - slpK) * Math.min(1, dt * 2.2); sitK += ((md === "sit" ? 1 : 0) - sitK) * Math.min(1, dt * 4);
       if (act) { act.stop(); act = null; bones.forEach((b, i) => { b.quaternion.copy(rest[i]); b.position.copy(restP[i]); }); }
@@ -5899,7 +5899,7 @@ function tetraRigBuild(g, s, T) {
       rotW(neck, slpK * 0.2 + (eat ? 0.45 + Math.sin(t * 6) * 0.1 : 0) + Math.sin(t * 1.3) * 0.03 * idle, idle * (eat || slp ? 0 : Math.sin(t * 0.45) * 0.25), 0);
       rotW(head, hdX + (slp ? 0.12 : Math.sin(ph * 2) * 0.05 * walkK), 0, hdZ + (md === "play" ? Math.sin(t * 5) * 0.12 : 0) + Math.sin(t * 1.6) * 0.04 * idle);
       limbs(t, wag ? 1 : 0, 0, 0, slpK); setLids(t, slpK);
-      body.rotation.set(slpK * 0.08, yawK + spinA, sw * 0.05 * walkK + rollZ * 0.6 + slpK * (window.__lz == null ? 1.4 : window.__lz)); body.position.set(slideX + slpK * (window.__lx == null ? [0.1, 0.4, 0.9, 0.9][tetraStage().id] : window.__lx), -1.4 + (window.__ly == null ? 0.45 : window.__ly) * slpK + bobY + Math.abs(sw) * 0.12 * walkK - slpK * 0.3 - sitK * 0.12 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.3 : 0), 0); body.scale.set(1, 1 + Math.sin(t * 1.9) * 0.01, 1);
+      body.rotation.set(slpK * (0.08 + (ud.st || 0)), yawK + spinA, sw * 0.05 * walkK + rollZ * 0.6 + slpK * ((window.__lz == null ? 1.4 : window.__lz) + (ud.sr || 0))); body.position.set(slideX + slpK * ((window.__lx == null ? [0.1, 0.4, 0.9, 0.9][tetraStage().id] : window.__lx) + (ud.sx || 0)), -1.4 + ((window.__ly == null ? 0.45 : window.__ly) + (ud.sy || 0)) * slpK + bobY + Math.abs(sw) * 0.12 * walkK - slpK * 0.3 - sitK * 0.12 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.3 : 0), 0); body.scale.set(1, 1 + Math.sin(t * 1.9) * 0.01, 1);
       return;
     }
     let y = Math.max(0, Math.sin(t * 2.2)) * 0.1 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.5 : 0), ry = Math.sin(t * 0.8) * 0.4, rx = 0, rz = 0, sy = 1, mode = "idle";
@@ -7802,8 +7802,9 @@ const HM_EX = { plant: { n: "Planta", ic: "🪴", c: 6, cur: "g", t: "m" }, lamp
 let HM = { wall: "aurora", rug: "r0", own: ["aurora", "r0"], ex: {}, pos: {} };
 try { const o = JSON.parse(localStorage.getItem(HM_KEY) || "null"); if (o && typeof o === "object") HM = Object.assign(HM, o); } catch (e) { }
 function hmSave() { try { localStorage.setItem(HM_KEY, JSON.stringify(HM)); } catch (e) { } }
-const HM_FIXED = {"pos":{"water":[19,7.2],"bowl":[4,11.1],"ball":[31.5,-11.3],"bed":[-10,18.2],"toy":[-50.2,-14.2],"arcade":[51.9,14.9],"aq":[18.9,0.1],"bed2":[2.6,3.5],"fd:teddy":[19,-17.2],"fd:shelf":[-6.4,-26.1],"wd:clock":[-40.2,-27.5],"fd:pouf":[-30.4,26.5],"fd:xylo":[17.8,-16.2],"wd:wshelf":[53.3,-12.1],"fd:rocket":[-22.4,-35],"neon":[-0.2,10.1],"fd:spillow":[26.2,-56.4],"fd:skate":[12.3,-1.1],"fd:car":[36.7,-19.5]},"sc":{"bed2":1.21,"fd:rocket":0.826,"toy":0.751,"aq":0.751,"fd:shelf":1.21,"arcade":0.826,"ball":0.751,"fd:teddy":1.464,"fd:pouf":1.331,"water":0.683,"bowl":0.683,"fd:xylo":0.826,"fd:spillow":0.826,"wd:wshelf":0.909},"petS":0.683,"petY":26};
+const HM_FIXED = {"sr":0,"sy":0,"sx":0,"sv":0,"st":0,"pos":{"water":[19,7.2],"bowl":[4,11.1],"ball":[31.5,-11.3],"bed":[-10,18.2],"toy":[-50.2,-14.2],"arcade":[51.9,14.9],"aq":[18.9,0.1],"bed2":[2.6,3.5],"fd:teddy":[19,-17.2],"fd:shelf":[-6.4,-26.1],"wd:clock":[-40.2,-27.5],"fd:pouf":[-30.4,26.5],"fd:xylo":[17.8,-16.2],"wd:wshelf":[53.3,-12.1],"fd:rocket":[-22.4,-35],"neon":[-0.2,10.1],"fd:spillow":[26.2,-56.4],"fd:skate":[12.3,-1.1],"fd:car":[36.7,-19.5]},"sc":{"bed2":1.21,"fd:rocket":0.826,"toy":0.751,"aq":0.751,"fd:shelf":1.21,"arcade":0.826,"ball":0.751,"fd:teddy":1.464,"fd:pouf":1.331,"water":0.683,"bowl":0.683,"fd:xylo":0.826,"fd:spillow":0.826,"wd:wshelf":0.909},"petS":0.683,"petY":26};
 const hmOff = t => (HM.pos && HM.pos[t]) || HM_FIXED.pos[t] || [0, 0], hmO = (t, x) => x + hmOff(t)[0];
+const hmSl = k => HM[k] != null ? HM[k] : (HM_FIXED[k] || 0);
 const hmScl = t => (HM.sc && HM.sc[t]) || HM_FIXED.sc[t] || 1, hmPetS = () => HM.petS || HM_FIXED.petS || 1, hmPetY = () => HM.petY != null ? HM.petY : (HM_FIXED.petY || 0);
 const hmComfort = () => (HM.wall !== "aurora" ? 1 : 0) + (HM.rug !== "r0" ? 1 : 0) + Object.values(HM.ex).filter(Boolean).length;
 
@@ -7903,6 +7904,7 @@ function hmApply() {
   sc.querySelectorAll("[data-ex]").forEach(e => e.hidden = !HM.ex[e.dataset.ex]);
   sc.querySelectorAll(".hm-it[data-tap]").forEach(e => { const t = e.dataset.tap, q = (HM.pos && HM.pos[t]) || HM_FIXED.pos[t], k = hmScl(t); if (q) e.style.setProperty("translate", q[0] + "cqw " + q[1] + "cqw", "important"); else e.style.removeProperty("translate"); if (k !== 1) { e.style.setProperty("scale", k, "important"); e.style.setProperty("transform-origin", "50% 100%", "important"); } else { e.style.removeProperty("scale"); } });
   sc.style.setProperty("--py", hmPetY() + "cqw");
+  try { const u = hmUD(); u.sr = hmSl("sr"); u.sv = hmSl("sv"); u.sx = hmSl("sx"); u.sy = hmSl("sy"); u.st = hmSl("st"); } catch (e) { }
   { const f = $("hmFloor"); if (f && !f.dataset.b) { f.dataset.b = 1; f.style.backgroundImage = hmFloorBg() + ",linear-gradient(180deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.18))"; } const d = new Date(), hh = $("hmHh"), mm = $("hmMm"); if (hh) { hh.style.transform = "rotate(" + ((d.getHours() % 12) * 30 + d.getMinutes() / 2) + "deg)"; mm.style.transform = "rotate(" + d.getMinutes() * 6 + "deg)"; } const tr = $("hmTrophy"); if (tr) tr.style.display = (PL.m.best > 0 || (skData.s.bestScore | 0) > 0) ? "" : "none"; }
   try { hmAmb.sync(); } catch (e) { } $("hmTitle").textContent = "🏠 Hogar de " + plName(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
 }
@@ -7996,7 +7998,7 @@ const hmAmb = (() => {   // música + sonidos del hogar según la hora: día ale
   };
 })();
 function hmUD() { return (p3 && p3.root && p3.root.userData) || {}; }
-function hmMode(m, ms) { const u = hmUD(); if (m && m !== u.mode) { try { const V = { dance: "dance", jump: "hop", eat: "nom", sniff: "mew", hug: "mew", sleep: "zz", spin: "cheer", play: "hop" }[m]; if (V && hmOpen()) audio.petVoice(V); } catch (e) { } } u.mode = m; clearTimeout(hmMode._t); if (m && ms) hmMode._t = setTimeout(() => { if (hmUD().mode === m) hmUD().mode = ""; }, ms); }
+function hmMode(m, ms) { const u = hmUD(); if (m && m !== u.mode) { try { const V = { dance: "dance", jump: "hop", eat: "nom", sniff: "mew", hug: "mew", sleep: "zz", spin: "cheer", play: "hop" }[m]; if (V && hmOpen()) audio.petVoice(V); } catch (e) { } } u.mode = m; try { u.sr = hmSl("sr"); u.sv = hmSl("sv"); u.sx = hmSl("sx"); u.sy = hmSl("sy"); u.st = hmSl("st"); } catch (e) { } clearTimeout(hmMode._t); if (m && ms) hmMode._t = setTimeout(() => { if (hmUD().mode === m) hmUD().mode = ""; }, ms); }
 let hmD = 0.3;
 function hmGo0(x, act, d, thru) {   // camina hasta (x, profundidad d 0=frente..1=fondo): patas alternadas, mira hacia donde va; al llegar se gira de frente
   const pet = $("hmPet"); if (!pet) return; if (pet._up) { const H = pet._up; pet._up = 0; try { pet.animate([{ translate: "0 -" + H + "cqw" }, { translate: "0 -" + (H + 4) + "cqw", offset: 0.3 }, { translate: "0 0" }], { duration: 560, easing: "ease-in" }); } catch (e) { } pet.style.translate = ""; pet.style.zIndex = ""; { const uu = hmUD(); uu.jmp = 1; try { uu.hop = p3.t; } catch (e) { } setTimeout(() => { uu.jmp = 0; }, 560); } } x = Math.max(18, Math.min(80, x)); d = d == null ? hmD : Math.max(0, Math.min(1, d)); const dx = Math.abs(x - hmX), dd = Math.abs(d - hmD), dur = (dx < 1.5 && dd < 0.06) ? 0 : Math.max(1 / [1, 1, 1.8, 2.5][tetraStage().id], (dx * 0.1) / [1, 1, 1.8, 2.5][tetraStage().id], (dd * 3) / [1, 1, 1.8, 2.5][tetraStage().id]), u = hmUD();
@@ -8190,14 +8192,16 @@ function hmPetResize() { const pet = $("hmPet"); if (!pet) return; const s = hmS
 function hmEdit(on) {   // modo mover: arrastrá cada objeto; se guarda su lugar
   const sc = $("hmScene"); if (!sc) return; hmEd = on; sc.classList.toggle("hm-edit", on); let bar = $("hmEditBar");
   if (!on) { if (bar) bar.remove(); return; }
-  if (!bar) { bar = document.createElement("div"); bar.id = "hmEditBar"; bar.innerHTML = '<span>✋ Arrastrá los objetos</span><button type="button" data-r>↺</button><button type="button" data-ok>✓ Listo</button><div class="hmE2"><em data-sel>Toca un objeto</em><button type="button" data-os="-">−</button><button type="button" data-os="+">＋</button><em>🐾</em><button type="button" data-ps="-">−</button><button type="button" data-ps="+">＋</button><em>Piso</em><button type="button" data-py="-">▲</button><button type="button" data-py="+">▼</button><button type="button" data-cp>Copiar</button></div>'; sc.appendChild(bar);
+  if (!bar) { bar = document.createElement("div"); bar.id = "hmEditBar"; bar.innerHTML = '<span>✋ Arrastrá los objetos</span><button type="button" data-r>↺</button><button type="button" data-ok>✓ Listo</button><div class="hmE2"><em data-sel>Toca un objeto</em><button type="button" data-os="-">−</button><button type="button" data-os="+">＋</button><em>🐾</em><button type="button" data-ps="-">−</button><button type="button" data-ps="+">＋</button><em>Piso</em><button type="button" data-py="-">▲</button><button type="button" data-py="+">▼</button><button type="button" data-cp>Copiar</button><em>😴</em><button type="button" data-nap>Probar</button><button type="button" data-sk="sr:-">⟲</button><button type="button" data-sk="sr:+">⟳</button><button type="button" data-sk="sv:-">◀</button><button type="button" data-sk="sv:+">▶</button><button type="button" data-sk="st:-">⤒</button><button type="button" data-sk="st:+">⤓</button><button type="button" data-sk="sx:-">←</button><button type="button" data-sk="sx:+">→</button><button type="button" data-sk="sy:+">↑</button><button type="button" data-sk="sy:-">↓</button></div>'; sc.appendChild(bar);
     bar.querySelector("[data-ok]").onclick = () => { hmEdit(false); hmSave(); };
     if (!mapIsOwner()) bar.querySelector(".hmE2").remove();
-    bar.querySelector("[data-r]").onclick = () => { HM.pos = {}; if (mapIsOwner()) { HM.sc = {}; delete HM.petS; delete HM.petY; } hmSave(); hmApply(); if (mapIsOwner()) hmPetResize(); };
+    bar.querySelector("[data-r]").onclick = () => { HM.pos = {}; if (mapIsOwner()) { HM.sc = {}; delete HM.petS; delete HM.petY; ["sr", "sv", "sx", "sy", "st"].forEach(k => delete HM[k]); } hmSave(); hmApply(); if (mapIsOwner()) hmPetResize(); };
     bar.querySelectorAll("[data-os]").forEach(b => b.onclick = () => { if (!hmSel) return; HM.sc = HM.sc || {}; HM.sc[hmSel] = Math.max(.3, Math.min(3, +(hmScl(hmSel) * (b.dataset.os === "+" ? 1.1 : 1 / 1.1)).toFixed(3))); hmSave(); hmApply(); });
     bar.querySelectorAll("[data-ps]").forEach(b => b.onclick = () => { HM.petS = Math.max(.4, Math.min(2.5, +(hmPetS() * (b.dataset.ps === "+" ? 1.1 : 1 / 1.1)).toFixed(3))); hmSave(); hmPetResize(); });
+    bar.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { const [k, d] = b.dataset.sk.split(":"), st = { sr: .1, sv: .15, st: .1, sx: .1, sy: .1 }[k]; HM[k] = +(hmSl(k) + (d === "+" ? st : -st)).toFixed(3); hmSave(); hmApply(); });
+    const nb = bar.querySelector("[data-nap]"); if (nb) nb.onclick = () => { try { hmNap(90000, false); } catch (e) { } };
     bar.querySelectorAll("[data-py]").forEach(b => b.onclick = () => { HM.petY = Math.max(-30, Math.min(30, +(hmPetY() + (b.dataset.py === "+" ? -1 : 1)).toFixed(1))); hmSave(); hmApply(); });
-    if (bar.querySelector("[data-cp]")) bar.querySelector("[data-cp]").onclick = () => { const o = { pos: HM.pos || {}, sc: HM.sc || {}, petS: hmPetS(), petY: hmPetY() }, txt = JSON.stringify(o), bt = bar.querySelector("[data-cp]"), ok = () => { bt.textContent = "¡Copiado!"; setTimeout(() => bt.textContent = "Copiar", 1500); }; try { navigator.clipboard.writeText(txt).then(ok, () => { prompt("Copiá esto:", txt); }); } catch (e) { prompt("Copiá esto:", txt); } }; }
+    if (bar.querySelector("[data-cp]")) bar.querySelector("[data-cp]").onclick = () => { const o = { pos: HM.pos || {}, sc: HM.sc || {}, petS: hmPetS(), petY: hmPetY(), sr: hmSl("sr"), sv: hmSl("sv"), sx: hmSl("sx"), sy: hmSl("sy"), st: hmSl("st") }, txt = JSON.stringify(o), bt = bar.querySelector("[data-cp]"), ok = () => { bt.textContent = "¡Copiado!"; setTimeout(() => bt.textContent = "Copiar", 1500); }; try { navigator.clipboard.writeText(txt).then(ok, () => { prompt("Copiá esto:", txt); }); } catch (e) { prompt("Copiá esto:", txt); } }; }
   if (!sc.__ed) { sc.__ed = 1; let d = null;
     sc.addEventListener("click", e => { if (hmEd && e.target.closest(".hm-it[data-tap]")) { e.stopPropagation(); e.preventDefault(); } }, true);
     sc.addEventListener("pointerdown", e => { if (!hmEd) return; const el = e.target.closest(".hm-it[data-tap]"); if (!el || el.hidden || el.classList.contains("hm-lights")) return; hmSel = el.dataset.tap; { const l = $("hmEditBar") && $("hmEditBar").querySelector("[data-sel]"); if (l) l.textContent = "Objeto: " + hmSel; } sc.querySelectorAll(".hm-sel").forEach(x => x.classList.remove("hm-sel")); el.classList.add("hm-sel"); const q = sc.getBoundingClientRect(), r = el.getBoundingClientRect(), u = q.width / 100, base = hmOff(el.dataset.tap).slice();
