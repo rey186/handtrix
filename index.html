@@ -2869,6 +2869,8 @@ background:radial-gradient(circle,#fff 0,#fff 18%,var(--c) 48%,transparent 72%);
 .mp-panel.editing .mp-ebar{display:flex;flex-direction:column;gap:8px;padding:6px 4px;color:#fff;text-align:center}
 .mp-ebar b{font-size:14px}.mp-ebar small{font-size:11px;opacity:.85}
 .mp-ebar div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#mpStage.editing #mpPet{pointer-events:auto;touch-action:none;cursor:grab;outline:2px dashed #ffe27a;outline-offset:-2px;border-radius:14px;background:rgba(255,226,122,.12)}#mpStage.editing #mpPet.drag{cursor:grabbing;outline-color:#fff}
+.mp-pe{align-items:center}.mp-pe span{font:800 12px system-ui;color:#ffe27a}
 .mp-ebar button{font:700 11px system-ui,sans-serif;color:#fff;background:#4b22b5;border:2px solid #f5b800;border-radius:999px;padding:8px 12px;cursor:pointer}
 #mpEdone{background:#1c9a2c!important}
 .mp-stage.editing .mi{touch-action:none!important;cursor:grab;outline:2px dashed rgba(255,255,255,.85);outline-offset:-2px;border-radius:12px!important}
@@ -4030,7 +4032,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
           <div class="mp-all" id="mpAll" hidden></div>
           <div class="mp-panel" id="mpPanel">
             <button class="mp-edit" id="mpEdit" aria-label="Editar posiciones de los botones">✎</button>
-            <div class="mp-ebar" id="mpEbar"><b>Modo edición · Mundo <span id="mpEw">1</span></b><small>Arrastra cada botón a donde quieras. Se guarda solo.</small><div><button id="mpEcopy">Copiar posiciones</button><button id="mpEreset">Restablecer mundo</button><button id="mpEdone">Listo</button></div></div>
+            <div class="mp-ebar" id="mpEbar"><b>Modo edición · Mundo <span id="mpEw">1</span></b><small>Arrastra cada botón y también a tu mascota. Se guarda solo.</small><div class="mp-pe"><span>🐾 Mascota</span><button id="mpPm" aria-label="Achicar">−</button><button id="mpPp" aria-label="Agrandar">＋</button><button id="mpPr">Restablecer</button></div><div><button id="mpEcopy">Copiar posiciones</button><button id="mpEreset">Restablecer mundo</button><button id="mpEdone">Listo</button></div></div>
             <div class="mp-sel"><div class="mp-thumb" id="mpThumb"></div><div class="mp-info"><b id="mpTitle">N1 - Inicio</b><span id="mpWorld"></span><em id="mpStars">⭐⭐⭐</em><u id="mpState">COMPLETADO</u></div></div>
             <div class="mp-stats"><div><i>⚔️</i><small>Enemigos</small><b id="mpEn">0</b></div><div><i>🎁</i><small>Cofre</small><b id="mpCh">0</b></div><div><i>💀</i><small>Jefe</small><b id="mpBo">—</b></div><div><i>⭐</i><small>Recompensa</small><b id="mpRw">—</b></div></div>
             <div class="mp-btns"><button class="mp-play" id="mpPlay">▶ JUGAR AVENTURA</button><button class="mp-view" id="mpView">🗺️ <span>VER TODO EL MAPA</span></button></div>
@@ -5628,13 +5630,18 @@ function renderMapPage() {
   $("mpRw").textContent = boss ? "Cofre + 💎" : mini ? "+2 🟣" : "Puntos";
 }
 // La mascota se para sobre el nodo del nivel actual
+let MAP_PET = {}; try { MAP_PET = JSON.parse(localStorage.getItem("handtrix-mappet-v1") || "{}") || {}; } catch (e) { }
+const mapPetUser = pg => MAP_PET[pg] || null;
+const mapPetSave = () => { try { localStorage.setItem("handtrix-mappet-v1", JSON.stringify(MAP_PET)); } catch (e) { } };
 function mapPetPlace(first) {
   const m = adventureProgress.maxLevel, nodes = $("mpNodes"), th = $("tetraHost"); if (th) th.hidden = true;
   if (m < first || m > first + 9) { try { mountTetra(); } catch (e) { } return; }
   const [x, y] = mapPosFor(mapPage)[m - first], host = document.createElement("div"); host.id = "mpPet";
-  host.style.left = `calc(${(x / 1536 * 100).toFixed(2)}% + 5cqw)`; host.style.top = `${((y + 112) / 640 * 100).toFixed(2)}%`;
+  const pu = mapPetUser(mapPage);
+  if (pu && typeof pu.x === "number") { host.style.left = (pu.x / 1536 * 100).toFixed(2) + "%"; host.style.top = (pu.y / 640 * 100).toFixed(2) + "%"; }
+  else { host.style.left = `calc(${(x / 1536 * 100).toFixed(2)}% + 5cqw)`; host.style.top = `${((y + 112) / 640 * 100).toFixed(2)}%`; }
   nodes.appendChild(host);
-  const st = $("mpStage"), size = Math.round(Math.max(64, Math.min(120, (st.clientHeight || 300) * .3)));
+  const st = $("mpStage"), size = Math.round(Math.max(40, Math.min(300, Math.max(64, Math.min(120, (st.clientHeight || 300) * .3)) * ((pu && pu.s) || 1))));
   host.style.setProperty("--ps", size + "px");
   if (p3mount(host, "tetra", size)) { try { petPlace(.9, .94); } catch (e) { } }
   else host.remove();
@@ -5671,6 +5678,21 @@ $("mpStage").addEventListener("pointerdown", e => {
   const up = () => { n.classList.remove("drag"); n.removeEventListener("pointermove", mv); n.removeEventListener("pointerup", up); n.removeEventListener("pointercancel", up); MAP_USER[mapPage] = cur; mapSaveUser(); };
   n.addEventListener("pointermove", mv); n.addEventListener("pointerup", up); n.addEventListener("pointercancel", up);
 });
+(() => {
+  const cur = () => { const h = $("mpPet"), st = $("mpStage"); if (!h) return null; const r = st.getBoundingClientRect(), b = h.getBoundingClientRect(); const o = MAP_PET[mapPage] || {}; return { x: o.x != null ? o.x : (b.left + b.width / 2 - r.left) / r.width * 1536, y: o.y != null ? o.y : (b.top + b.height * .86 - r.top) / r.height * 640, s: o.s || 1 }; };
+  const bump = f => { const c = cur(); if (!c) return; c.s = Math.max(.4, Math.min(2.6, +(c.s * f).toFixed(3))); MAP_PET[mapPage] = c; mapPetSave(); renderMapPage(); };
+  $("mpPm").onclick = () => bump(1 / 1.15); $("mpPp").onclick = () => bump(1.15);
+  $("mpPr").onclick = () => { delete MAP_PET[mapPage]; mapPetSave(); renderMapPage(); };
+  $("mpStage").addEventListener("pointerdown", e => {
+    if (!mapEdit) return; const h = e.target.closest("#mpPet"); if (!h) return; e.preventDefault();
+    const st = $("mpStage"), r = st.getBoundingClientRect(), c = cur(); if (!c) return;
+    const ox = e.clientX - (r.left + c.x / 1536 * r.width), oy = e.clientY - (r.top + c.y / 640 * r.height);
+    h.classList.add("drag"); try { h.setPointerCapture(e.pointerId); } catch (x) { }
+    const mv = ev => { c.x = Math.max(0, Math.min(1536, (ev.clientX - ox - r.left) / r.width * 1536)); c.y = Math.max(0, Math.min(640, (ev.clientY - oy - r.top) / r.height * 640)); h.style.left = (c.x / 1536 * 100).toFixed(2) + "%"; h.style.top = (c.y / 640 * 100).toFixed(2) + "%"; };
+    const up = () => { h.classList.remove("drag"); h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); c.x = Math.round(c.x); c.y = Math.round(c.y); MAP_PET[mapPage] = c; mapPetSave(); };
+    h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+  });
+})();
 $("mpAll").onclick = e => { const b = e.target.closest("button[data-lv]"); if (b) { mapAll = false; mapPick(+b.dataset.lv); } };
 $("mpPrev").onclick = () => { if (mapPage > 0) { $("mpEw").textContent = mapPage; mapPage--; mapSel = mapPage * 10 + 1; renderMapPage(); $("mpScroll").scrollLeft = 0; } };
 $("mpNext").onclick = () => { if (mapPage < MAP_TOTAL / 10 - 1) { $("mpEw").textContent = mapPage + 2; mapPage++; mapSel = mapPage * 10 + 1; renderMapPage(); $("mpScroll").scrollLeft = 0; } };
