@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261210-2355";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261210-2355";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0015";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0015";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -4152,7 +4152,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
         <button class="btn ghost small" id="cfgAdmin">Administración (catálogo y probabilidades)</button>
         <button class="btn ghost small" id="diagCopy">Copiar informe de diagnóstico</button></div>
         <small id="diagMsg" class="cfg-msg"></small>
-        <small id="verLine" class="cfg-msg" style="opacity:.7"></small>
+        <small id="verLine" class="cfg-msg" style="opacity:.7"></small><div style="margin-top:6px"><button type="button" id="ownBtn" class="btn ghost" style="font-size:12px;padding:6px 12px">🔑 Verificar dueño</button><div id="ownG" style="min-height:44px;margin-top:6px" hidden></div><small id="ownMsg" class="cfg-msg"></small></div>
       </section>
       </div>
         <button class="btn ghost small" id="backHome2">‹ Volver</button>
@@ -12492,6 +12492,7 @@ function gisLoad() {
 }
 async function googleCredential(resp) {
   if (!resp || !resp.credential) return;
+  if (window.__ownerCheck) { window.__ownerCheck = false; let ok = false; try { const pl = JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); ok = !!(pl && pl.email_verified && String(pl.email).toLowerCase() === "rey186@gmail.com"); if (ok) localStorage.setItem("handtrix-owner", "1"); else localStorage.removeItem("handtrix-owner"); } catch (e) { } const m = $("ownMsg"); if (m) m.textContent = ok ? "✔ Dueño verificado. Ya puedes editar." : "Esa cuenta no es la del dueño."; try { $("ownG").replaceChildren(); $("ownG").hidden = true; } catch (e) { } return; }
   try { const pl = JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); if (pl && pl.email_verified && String(pl.email).toLowerCase() === "rey186@gmail.com") localStorage.setItem("handtrix-owner", "1"); else localStorage.removeItem("handtrix-owner"); } catch (e) { }
   try {
     const a = acctGet();
@@ -12640,6 +12641,7 @@ async function googleInit() {
     $("acctGBtn").replaceChildren(); google.accounts.id.renderButton($("acctGBtn"), { type: "standard", theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es" });
   } catch (e) { $("acctGBtn").textContent = "Google no disponible sin conexión."; }
 }
+$("ownBtn").onclick = async () => { const m = $("ownMsg"); try { await googleReady(); window.__ownerCheck = true; $("ownG").hidden = false; $("ownG").replaceChildren(); google.accounts.id.renderButton($("ownG"), { type: "standard", theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es" }); m.textContent = mapIsOwner() ? "Ya eres dueño en este dispositivo. Elige tu cuenta de Google para confirmar." : "Elige tu cuenta de Google."; } catch (e) { m.textContent = "Google no disponible ahora."; } };
 $("acctDelete").onclick = async () => {
   const a = acctGet(); if (!a) { acctMsg("No tenés cuenta online.", false); return; }
   if (!confirm("Esto borra tu cuenta online: nombre, puntajes del ranking y progreso guardado en la nube. El progreso de este dispositivo NO se borra. ¿Eliminar?")) return;
