@@ -5662,7 +5662,6 @@ function mapSetEdit(on) { if (on && !mapIsOwner()) return;
   $("mpPanel").classList.toggle("editing", on); $("mpStage").classList.toggle("editing", on); $("mpEw").textContent = mapPage + 1;
 }
 const mapIsOwner = () => { try { return localStorage.getItem("handtrix-owner") === "1"; } catch (e) { return false; } };
-try { const q = new URLSearchParams(location.search).get("owner"); if (q === "rey186-edit-9x4k") localStorage.setItem("handtrix-owner", "1"); else if (q === "off") localStorage.removeItem("handtrix-owner"); } catch (e) { }
 (() => { const h = document.querySelector(".mp-title h2"); let t; if (!h) return; const on = () => { if (!mapIsOwner()) return; $("mpPanel").classList.toggle("show-edit"); }; h.addEventListener("pointerdown", () => { t = setTimeout(on, 900); }); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => h.addEventListener(ev, () => clearTimeout(t))); })();
 $("mpEdit").onclick = () => mapSetEdit(true);
 $("mpEdone").onclick = () => mapSetEdit(false);
@@ -11589,7 +11588,7 @@ const API_URL_KEY = "handtrix-api-url", ACCT_KEY = "handtrix-account-v1", LOGINS
 function apiBase() { let u = ""; try { u = localStorage.getItem(API_URL_KEY) || ""; } catch (e) { } u = (u || ONLINE_CONFIG.apiUrl || "").trim().replace(/\/+$/, ""); return /^https?:\/\/[^\s]+$/.test(u) ? u : ""; }
 function onlineConfigured() { return !!apiBase(); }
 function acctGet() { try { const o = JSON.parse(localStorage.getItem(ACCT_KEY) || "null"); return o && o.token ? o : null; } catch (e) { return null; } }
-function acctSet(o) { try { if (o) localStorage.setItem(ACCT_KEY, JSON.stringify(o)); else localStorage.removeItem(ACCT_KEY); } catch (e) { } }
+function acctSet(o) { try { if (o) localStorage.setItem(ACCT_KEY, JSON.stringify(o)); else { localStorage.removeItem(ACCT_KEY); localStorage.removeItem("handtrix-owner"); } } catch (e) { } }
 async function apiFetch(path, opt = {}) {
   const base = apiBase(); if (!base) throw new Error("sin servidor");
   const a = acctGet(), ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
@@ -12429,7 +12428,7 @@ function startCountdown() {
 }
 
 // ---------- Cuenta online: ranking global, progreso en la nube y temporada remota ----------
-const ACCT_NOSYNC = [API_URL_KEY, ACCT_KEY, LOGINSKIP_KEY];
+const ACCT_NOSYNC = [API_URL_KEY, ACCT_KEY, LOGINSKIP_KEY, "handtrix-owner"];
 function acctMsg(t, ok = true) { const el = $("acctMsg"); if (el) { el.textContent = t; el.style.color = ok ? "#7dffb0" : "#ff8a8a"; } }
 function acctRender() {
   const a = acctGet(), u = $("apiUrl"), n = $("acctName"); if (!u || !n) return;
@@ -12480,6 +12479,7 @@ function gisLoad() {
 }
 async function googleCredential(resp) {
   if (!resp || !resp.credential) return;
+  try { const pl = JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); if (pl && pl.email_verified && String(pl.email).toLowerCase() === "rey186@gmail.com") localStorage.setItem("handtrix-owner", "1"); else localStorage.removeItem("handtrix-owner"); } catch (e) { }
   try {
     const a = acctGet();
     if (a) { await apiFetch("/link/google", { method: "POST", body: { credential: resp.credential } }); acctMsg("Google vinculado a " + a.name + ". Ya podés entrar con Google desde otro celu."); $("acctGBtn").replaceChildren(); if (!$("loginModal").hidden) loginPanelClose(); return; }
