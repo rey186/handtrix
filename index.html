@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0230";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0230";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0250";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0250";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -5880,7 +5880,7 @@ function tetraRigBuild(g, s, T) {
       slpK += ((slp ? 1 : 0) - slpK) * Math.min(1, dt * 2.2); sitK += ((md === "sit" ? 1 : 0) - sitK) * Math.min(1, dt * 4);
       if (act) { act.stop(); act = null; bones.forEach((b, i) => { b.quaternion.copy(rest[i]); b.position.copy(restP[i]); }); }
       const BL = k => nm("mixamorig:" + k), cL = Math.cos(ph), cR = -cL, s2 = Math.max(sitK, slpK), jm = ud.jmp ? 1 : 0;
-      let axL = sw * 0.5 * walkK + Math.sin(t * 1.4) * 0.05 * idle - slpK * 0.45, axR = -sw * 0.5 * walkK - Math.sin(t * 1.4) * 0.05 * idle - slpK * 0.45, azL = 0.1, azR = -0.1, bobY = 0, rollZ = 0, slideX = 0, hdX = 0, hdZ = 0, spB = 0, kneeB = 0;
+      let axL = sw * 0.5 * walkK + Math.sin(t * 1.4) * 0.05 * idle - slpK * 0.85, axR = -sw * 0.5 * walkK - Math.sin(t * 1.4) * 0.05 * idle - slpK * 0.15, azL = 0.1 + slpK * 0.12, azR = -0.1 - slpK * 0.3, bobY = 0, rollZ = 0, slideX = 0, hdX = 0, hdZ = 0, spB = 0, kneeB = 0;
       const A = Math.sin(t * 13), A2 = Math.sin(t * 5), JP = Math.abs(Math.sin(t * 5));
       if (md === "drum") { axL = -0.9 + A * 0.45; axR = -0.9 - A * 0.45; hdX = Math.sin(t * 6.5) * 0.1; bobY = Math.abs(A) * 0.03; }
       else if (md === "scratch") { axL = -1.8 + Math.sin(t * 11) * 0.45; axR = -1.8 - Math.sin(t * 11) * 0.45; spB = 0.12; hdX = 0.1; }
@@ -5891,15 +5891,15 @@ function tetraRigBuild(g, s, T) {
       else if (md === "look") { hdX = -0.4; spB = -0.12; axL = 0.1; axR = 0.1; }
       else if (md === "build") { axL = -1.0 + Math.sin(t * 3) * 0.4; axR = -1.0 - Math.sin(t * 3) * 0.4; hdX = 0.25; spB = 0.15; }
       else if (md === "ride") { axL = -0.4; axR = -0.4; azL = 0.9; azR = -0.9; rollZ = Math.sin(t * 2.6) * 0.1; slideX = Math.sin(t * 1.6) * 0.35; bobY = Math.abs(Math.sin(t * 3.2)) * 0.05; kneeB = 0.5; }
-      const swA = [0.55, 0.55, 0.7, 0.75][tetraStage().id], thL = -sw * swA * walkK - sitK * 1.35 - slpK * 0.4 - jm * 0.9, thR = sw * swA * walkK - sitK * 1.35 - slpK * 0.55 - jm * 0.9, knL = Math.max(0, cL) * 0.8 * walkK + sitK * 1.3 + slpK * 0.45 + jm * 0.9, knR = Math.max(0, cR) * 0.8 * walkK + sitK * 1.3 + slpK * 0.6 + jm * 0.9;
+      const swA = [0.55, 0.55, 0.7, 0.75][tetraStage().id], thL = -sw * swA * walkK - sitK * 1.35 - slpK * (0.22 + Math.sin(t * 0.9) * 0.015) - jm * 0.9, thR = sw * swA * walkK - sitK * 1.35 - slpK * (0.8 + Math.sin(t * 1.4) * 0.02) - jm * 0.9, knL = Math.max(0, cL) * 0.8 * walkK + sitK * 1.3 + slpK * 0.3 + jm * 0.9, knR = Math.max(0, cR) * 0.8 * walkK + sitK * 1.3 + slpK * 0.95 + jm * 0.9;
       rotW(BL("LeftUpLeg"), thL - kneeB * 0.5, 0, 0); rotW(BL("RightUpLeg"), thR - kneeB * 0.5, 0, 0); rotW(BL("LeftLeg"), knL + kneeB, 0, 0); rotW(BL("RightLeg"), knR + kneeB, 0, 0);
       rotW(BL("LeftFoot"), -(thL + knL) * 0.9, 0, 0); rotW(BL("RightFoot"), -(thR + knR) * 0.9, 0, 0);
             rotW(BL("LeftArm"), axL, 0, azL + ARM_AZ); rotW(BL("RightArm"), axR, 0, azR - ARM_AZ);
-      rotW(hips, 0, 0, sw * 0.04 * walkK + rollZ); rotW(sp1, spB + Math.sin(t * 1.9) * 0.02 * idle + slpK * (0.18 + Math.sin(t * 1.4) * 0.02), 0, 0);
-      rotW(neck, slpK * 0.2 + (eat ? 0.45 + Math.sin(t * 6) * 0.1 : 0) + Math.sin(t * 1.3) * 0.03 * idle, idle * (eat || slp ? 0 : Math.sin(t * 0.45) * 0.25), 0);
-      rotW(head, hdX + (slp ? 0.12 : Math.sin(ph * 2) * 0.05 * walkK), 0, hdZ + (md === "play" ? Math.sin(t * 5) * 0.12 : 0) + Math.sin(t * 1.6) * 0.04 * idle);
+      rotW(hips, 0, 0, sw * 0.04 * walkK + rollZ); rotW(sp1, spB + Math.sin(t * 1.9) * 0.02 * idle + slpK * (0.22 + Math.sin(t * 1.5) * 0.045), 0, slpK * Math.sin(t * 0.5) * 0.02);
+      rotW(neck, slpK * (0.3 + Math.sin(t * 1.5) * 0.015) + (eat ? 0.45 + Math.sin(t * 6) * 0.1 : 0) + Math.sin(t * 1.3) * 0.03 * idle, idle * (eat || slp ? 0 : Math.sin(t * 0.45) * 0.25), 0);
+      rotW(head, hdX + (slp ? 0.12 : Math.sin(ph * 2) * 0.05 * walkK), 0, hdZ + slpK * 0.18 + (md === "play" ? Math.sin(t * 5) * 0.12 : 0) + Math.sin(t * 1.6) * 0.04 * idle);
       limbs(t, wag ? 1 : 0, 0, 0, slpK); setLids(t, slpK);
-      body.rotation.set(slpK * (0.08 + (ud.st || 0)), yawK + spinA, sw * 0.05 * walkK + rollZ * 0.6 + slpK * ((window.__lz == null ? 1.4 : window.__lz) + (ud.sr || 0))); body.position.set(slideX + slpK * ((window.__lx == null ? [0.1, 0.4, 0.9, 0.9][tetraStage().id] : window.__lx) + (ud.sx || 0)), -1.4 + ((window.__ly == null ? 0.45 : window.__ly) + (ud.sy || 0)) * slpK + bobY + Math.abs(sw) * 0.12 * walkK - slpK * 0.3 - sitK * 0.12 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.3 : 0), 0); body.scale.set(1, 1 + Math.sin(t * 1.9) * 0.01, 1);
+      body.rotation.set(slpK * (0.08 + (ud.st || 0)), yawK + spinA, sw * 0.05 * walkK + rollZ * 0.6 + slpK * ((window.__lz == null ? 1.4 : window.__lz) + (ud.sr || 0))); body.position.set(slideX + slpK * ((window.__lx == null ? [0.1, 0.4, 0.9, 0.9][tetraStage().id] : window.__lx) + (ud.sx || 0)), -1.4 + ((window.__ly == null ? 0.45 : window.__ly) + (ud.sy || 0)) * slpK + bobY + Math.abs(sw) * 0.12 * walkK - slpK * 0.3 + slpK * Math.sin(t * 1.5) * 0.022 - sitK * 0.12 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.3 : 0), 0); body.scale.set(1, 1 + Math.sin(t * 1.9) * 0.01, 1);
       return;
     }
     let y = Math.max(0, Math.sin(t * 2.2)) * 0.1 + (hop ? Math.abs(Math.sin((t - ud.hop) * 7)) * 0.5 : 0), ry = Math.sin(t * 0.8) * 0.4, rx = 0, rz = 0, sy = 1, mode = "idle";
@@ -7802,7 +7802,7 @@ const HM_EX = { plant: { n: "Planta", ic: "🪴", c: 6, cur: "g", t: "m" }, lamp
 let HM = { wall: "aurora", rug: "r0", own: ["aurora", "r0"], ex: {}, pos: {} };
 try { const o = JSON.parse(localStorage.getItem(HM_KEY) || "null"); if (o && typeof o === "object") HM = Object.assign(HM, o); } catch (e) { }
 function hmSave() { try { localStorage.setItem(HM_KEY, JSON.stringify(HM)); } catch (e) { } }
-const HM_FIXED = {"pos":{"water":[19,7.2],"bowl":[4,11.1],"ball":[31.5,-11.3],"bed":[-10,18.2],"toy":[-50.2,-14.2],"arcade":[51.9,14.9],"aq":[18.9,0.1],"bed2":[1.8,6.6],"fd:teddy":[19,-17.2],"fd:shelf":[-6.4,-26.1],"wd:clock":[-40.2,-27.5],"fd:pouf":[-30.4,26.5],"fd:xylo":[17.8,-16.2],"wd:wshelf":[53.3,-12.1],"fd:rocket":[-22.4,-35],"neon":[-0.2,10.1],"fd:spillow":[26.2,-56.4],"fd:skate":[12.3,-1.1],"fd:car":[36.7,-19.5]},"sc":{"bed2":1.21,"fd:rocket":0.826,"toy":0.751,"aq":0.751,"fd:shelf":1.21,"arcade":0.826,"ball":0.751,"fd:teddy":1.464,"fd:pouf":1.331,"water":0.683,"bowl":0.683,"fd:xylo":0.826,"fd:spillow":0.826,"wd:wshelf":0.909},"petS":0.683,"petY":27,"sr":-2.3,"sv":0,"sx":-1.5,"sy":-0.8,"st":-1,"srB":-0.8,"svB":0.3,"sxB":-0.9,"syB":-0.5,"stB":-1.2,"sr@pinki":0,"srB@pinki":-0.8,"sv@pinki":-0.15,"svB@pinki":0.6,"sx@pinki":-0.6,"sxB@pinki":-0.5,"sy@pinki":-0.5,"syB@pinki":-0.5,"st@pinki":-0.5,"stB@pinki":-1.1};
+const HM_FIXED = {"pos":{"water":[19,7.2],"bowl":[4,11.1],"ball":[31.5,-11.3],"bed":[-10,18.2],"toy":[-50.2,-14.2],"arcade":[51.9,14.9],"aq":[18.9,0.1],"bed2":[1.8,6.6],"fd:teddy":[19,-17.2],"fd:shelf":[-6.4,-26.1],"wd:clock":[-40.2,-27.5],"fd:pouf":[-30.4,26.5],"fd:xylo":[17.8,-16.2],"wd:wshelf":[53.3,-12.1],"fd:rocket":[-22.4,-35],"neon":[-0.2,10.1],"fd:spillow":[26.2,-56.4],"fd:skate":[12.3,-1.1],"fd:car":[36.7,-19.5]},"sc":{"bed2":1.21,"fd:rocket":0.826,"toy":0.751,"aq":0.751,"fd:shelf":1.21,"arcade":0.826,"ball":0.751,"fd:teddy":1.464,"fd:pouf":1.331,"water":0.683,"bowl":0.683,"fd:xylo":0.826,"fd:spillow":0.826,"wd:wshelf":0.909},"petS":0.683,"petY":27,"sr":-2.3,"sv":0,"sx":-1.5,"sy":-0.8,"st":-1,"srB":-0.8,"svB":0.3,"sxB":-0.9,"syB":-0.5,"stB":-1.2,"sr@pinki":0,"srB@pinki":-0.7,"sv@pinki":0,"svB@pinki":0.75,"sx@pinki":-0.8,"sxB@pinki":-1.3,"sy@pinki":-1,"syB@pinki":0.7,"st@pinki":-1.1,"stB@pinki":-1.3};
 let hmSB = "";   // "" = cama violeta · "B" = cama azul (madera con estrellas)
 const hmOff = t => (HM.pos && HM.pos[t]) || HM_FIXED.pos[t] || [0, 0], hmO = (t, x) => x + hmOff(t)[0];
 const hmPS = () => { try { const p = activePet(); return p === "tetra" ? "" : "@" + p; } catch (e) { return ""; } };
