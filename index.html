@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0015";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0015";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0030";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0030";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -7803,7 +7803,7 @@ const HM_EX = { plant: { n: "Planta", ic: "🪴", c: 6, cur: "g", t: "m" }, lamp
 let HM = { wall: "aurora", rug: "r0", own: ["aurora", "r0"], ex: {}, pos: {} };
 try { const o = JSON.parse(localStorage.getItem(HM_KEY) || "null"); if (o && typeof o === "object") HM = Object.assign(HM, o); } catch (e) { }
 function hmSave() { try { localStorage.setItem(HM_KEY, JSON.stringify(HM)); } catch (e) { } }
-const HM_FIXED = { pos: {}, sc: {}, petS: 1, petY: 0 };
+const HM_FIXED = {"pos":{"water":[19,7.2],"bowl":[4,11.1],"ball":[31.5,-11.3],"bed":[-10,18.2],"toy":[-50.2,-14.2],"arcade":[51.9,14.9],"aq":[18.9,0.1],"bed2":[2.6,3.5],"fd:teddy":[19,-17.2],"fd:shelf":[-6.4,-26.1],"wd:clock":[-40.2,-27.5],"fd:pouf":[-30.4,26.5],"fd:xylo":[17.8,-16.2],"wd:wshelf":[53.3,-12.1],"fd:rocket":[-22.4,-35],"neon":[-0.2,10.1],"fd:spillow":[26.2,-56.4],"fd:skate":[12.3,-1.1],"fd:car":[36.7,-19.5]},"sc":{"bed2":1.21,"fd:rocket":0.826,"toy":0.751,"aq":0.751,"fd:shelf":1.21,"arcade":0.826,"ball":0.751,"fd:teddy":1.464,"fd:pouf":1.331,"water":0.683,"bowl":0.683,"fd:xylo":0.826,"fd:spillow":0.826,"wd:wshelf":0.909},"petS":0.683,"petY":26};
 const hmOff = t => (HM.pos && HM.pos[t]) || HM_FIXED.pos[t] || [0, 0], hmO = (t, x) => x + hmOff(t)[0];
 const hmScl = t => (HM.sc && HM.sc[t]) || HM_FIXED.sc[t] || 1, hmPetS = () => HM.petS || HM_FIXED.petS || 1, hmPetY = () => HM.petY != null ? HM.petY : (HM_FIXED.petY || 0);
 const hmComfort = () => (HM.wall !== "aurora" ? 1 : 0) + (HM.rug !== "r0" ? 1 : 0) + Object.values(HM.ex).filter(Boolean).length;
