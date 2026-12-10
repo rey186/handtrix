@@ -8172,7 +8172,7 @@ function hmDeco(keep) {
     '<div class="hs-act"><button type="button" data-mv>✋ Mover objetos</button><button type="button" data-rs>↺ Reordenar</button></div><p class="hs-tip">Tip: no hace falta “limpiar”: quitá un objeto tocándolo de nuevo (no pierde lo comprado) o movelo adonde quieras.</p>',
     (b, m) => {
       b.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { hmTab = x.dataset.tab; hmDeco(); });
-      if (!mapIsOwner()) { b.querySelector("[data-mv]").remove(); b.querySelector("[data-rs]").remove(); } else {
+      {
       b.querySelector("[data-mv]").onclick = () => { m.hidden = true; hmEdit(true); };
       b.querySelector("[data-rs]").onclick = () => { HM.pos = {}; hmSave(); hmApply(); chToast("Objetos en su lugar original"); }; }
       b.querySelectorAll("[data-id]").forEach(x => x.onclick = () => {
@@ -8185,16 +8185,17 @@ function hmDeco(keep) {
 }
 let hmEd = false, hmSel = null;
 function hmPetResize() { const pet = $("hmPet"); if (!pet) return; const s = hmSize(); pet.style.width = s + "px"; pet.style.height = s + "px"; hmFeet(); hmStageMount(); hmApply(); }
-function hmEdit(on) { if (on && !mapIsOwner()) return;   // modo mover: arrastrá cada objeto; se guarda su lugar
+function hmEdit(on) {   // modo mover: arrastrá cada objeto; se guarda su lugar
   const sc = $("hmScene"); if (!sc) return; hmEd = on; sc.classList.toggle("hm-edit", on); let bar = $("hmEditBar");
   if (!on) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement("div"); bar.id = "hmEditBar"; bar.innerHTML = '<span>✋ Arrastrá los objetos</span><button type="button" data-r>↺</button><button type="button" data-ok>✓ Listo</button><div class="hmE2"><em data-sel>Toca un objeto</em><button type="button" data-os="-">−</button><button type="button" data-os="+">＋</button><em>🐾</em><button type="button" data-ps="-">−</button><button type="button" data-ps="+">＋</button><em>Piso</em><button type="button" data-py="-">▲</button><button type="button" data-py="+">▼</button><button type="button" data-cp>Copiar</button></div>'; sc.appendChild(bar);
     bar.querySelector("[data-ok]").onclick = () => { hmEdit(false); hmSave(); };
-    bar.querySelector("[data-r]").onclick = () => { HM.pos = {}; HM.sc = {}; delete HM.petS; delete HM.petY; hmSave(); hmApply(); hmPetResize(); };
+    if (!mapIsOwner()) bar.querySelector(".hmE2").remove();
+    bar.querySelector("[data-r]").onclick = () => { HM.pos = {}; if (mapIsOwner()) { HM.sc = {}; delete HM.petS; delete HM.petY; } hmSave(); hmApply(); if (mapIsOwner()) hmPetResize(); };
     bar.querySelectorAll("[data-os]").forEach(b => b.onclick = () => { if (!hmSel) return; HM.sc = HM.sc || {}; HM.sc[hmSel] = Math.max(.3, Math.min(3, +(hmScl(hmSel) * (b.dataset.os === "+" ? 1.1 : 1 / 1.1)).toFixed(3))); hmSave(); hmApply(); });
     bar.querySelectorAll("[data-ps]").forEach(b => b.onclick = () => { HM.petS = Math.max(.4, Math.min(2.5, +(hmPetS() * (b.dataset.ps === "+" ? 1.1 : 1 / 1.1)).toFixed(3))); hmSave(); hmPetResize(); });
     bar.querySelectorAll("[data-py]").forEach(b => b.onclick = () => { HM.petY = Math.max(-30, Math.min(30, +(hmPetY() + (b.dataset.py === "+" ? -1 : 1)).toFixed(1))); hmSave(); hmApply(); });
-    bar.querySelector("[data-cp]").onclick = () => { const o = { pos: HM.pos || {}, sc: HM.sc || {}, petS: hmPetS(), petY: hmPetY() }, txt = JSON.stringify(o), bt = bar.querySelector("[data-cp]"), ok = () => { bt.textContent = "¡Copiado!"; setTimeout(() => bt.textContent = "Copiar", 1500); }; try { navigator.clipboard.writeText(txt).then(ok, () => { prompt("Copiá esto:", txt); }); } catch (e) { prompt("Copiá esto:", txt); } }; }
+    if (bar.querySelector("[data-cp]")) bar.querySelector("[data-cp]").onclick = () => { const o = { pos: HM.pos || {}, sc: HM.sc || {}, petS: hmPetS(), petY: hmPetY() }, txt = JSON.stringify(o), bt = bar.querySelector("[data-cp]"), ok = () => { bt.textContent = "¡Copiado!"; setTimeout(() => bt.textContent = "Copiar", 1500); }; try { navigator.clipboard.writeText(txt).then(ok, () => { prompt("Copiá esto:", txt); }); } catch (e) { prompt("Copiá esto:", txt); } }; }
   if (!sc.__ed) { sc.__ed = 1; let d = null;
     sc.addEventListener("click", e => { if (hmEd && e.target.closest(".hm-it[data-tap]")) { e.stopPropagation(); e.preventDefault(); } }, true);
     sc.addEventListener("pointerdown", e => { if (!hmEd) return; const el = e.target.closest(".hm-it[data-tap]"); if (!el || el.hidden || el.classList.contains("hm-lights")) return; hmSel = el.dataset.tap; { const l = $("hmEditBar") && $("hmEditBar").querySelector("[data-sel]"); if (l) l.textContent = "Objeto: " + hmSel; } sc.querySelectorAll(".hm-sel").forEach(x => x.classList.remove("hm-sel")); el.classList.add("hm-sel"); const q = sc.getBoundingClientRect(), r = el.getBoundingClientRect(), u = q.width / 100, base = hmOff(el.dataset.tap).slice();
