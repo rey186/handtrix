@@ -5631,7 +5631,8 @@ function renderMapPage() {
 }
 // La mascota se para sobre el nodo del nivel actual
 let MAP_PET = {}; try { MAP_PET = JSON.parse(localStorage.getItem("handtrix-mappet-v1") || "{}") || {}; } catch (e) { }
-const mapPetUser = pg => MAP_PET[pg] || null;
+const MAP_PET_FIXED = {};
+const mapPetUser = pg => MAP_PET[pg] || MAP_PET_FIXED[pg] || null;
 const mapPetSave = () => { try { localStorage.setItem("handtrix-mappet-v1", JSON.stringify(MAP_PET)); } catch (e) { } };
 function mapPetPlace(first) {
   const m = adventureProgress.maxLevel, nodes = $("mpNodes"), th = $("tetraHost"); if (th) th.hidden = true;
@@ -5665,7 +5666,7 @@ $("mpEdit").onclick = () => mapSetEdit(true);
 $("mpEdone").onclick = () => mapSetEdit(false);
 $("mpEreset").onclick = () => { delete MAP_USER[mapPage]; mapSaveUser(); renderMapPage(); };
 $("mpEcopy").onclick = () => {
-  const txt = JSON.stringify(MAP_USER), done = () => { $("mpEcopy").textContent = "¡Copiado!"; setTimeout(() => $("mpEcopy").textContent = "Copiar posiciones", 1500); };
+  const txt = JSON.stringify({ botones: MAP_USER, mascota: MAP_PET }), done = () => { $("mpEcopy").textContent = "¡Copiado!"; setTimeout(() => $("mpEcopy").textContent = "Copiar posiciones", 1500); };
   const fb = () => { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;left:8px;right:8px;top:30%;height:120px;z-index:99999"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} setTimeout(() => t.remove(), 6000); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
 };
