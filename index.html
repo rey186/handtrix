@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1730";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-1730";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1815";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-1815";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8275,11 +8275,12 @@ const GD_QN = { harvest: "Cosechá", water: "Regá", plant: "Plantá" }, GD_QU =
 function gdRipeN() { try { if (!GD) gdLoad(); return GD.p.filter((x, i) => x && gdProg(x) >= 1).length; } catch (e) { return 0; } }
 function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(); b.textContent = n ? "🌱 " + n : "🌱"; b.classList.toggle("gdrdy", n > 0); }
 setInterval(gdBadge, 6000);
-function gdBg() { const k = hmSky(); return k.rain ? "rain" : k.k === "day" ? "day" : k.k === "dusk" ? "sunset" : "night"; }
+function gdBg() { if (hmRainOn()) return "rain"; const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 16 ? "day" : h >= 16 && h < 18 ? "late" : h >= 18 && h < 20 ? "sunset" : h >= 20 && h < 22 ? "dusk" : h >= 2 && h < 5 ? "predawn" : "night"; }
+let gdBgCur = "";
 function gdFl(i, txt) { const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (!c) return; const e = document.createElement("div"); e.className = "gd-fl"; e.textContent = txt; c.appendChild(e); setTimeout(() => e.remove(), 1500); }
 function gdRender() {
   const g = $("gardenOv"); if (!g || g.hidden) return; const bg = gdBg();
-  g.style.backgroundImage = 'url(./garden_bg_' + bg + '.webp)';
+  if (bg !== gdBgCur) { const url = 'url(./garden_bg_' + bg + '.webp)'; if (gdBgCur && !g.hidden) { const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s;background:" + url + " center/cover no-repeat;pointer-events:none"; g.insertBefore(f, g.firstChild); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1)); setTimeout(() => { g.style.backgroundImage = url; f.remove(); }, 1700); } else g.style.backgroundImage = url; gdBgCur = bg; }
   const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
   $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
   const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
