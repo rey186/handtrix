@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1115";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-1115";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1600";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-1600";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8229,9 +8229,10 @@ const GD_FIXED = {"pos":[{"x":-0.9,"y":71.8,"s":0.5},{"x":78.7,"y":72.7,"s":0.5}
 const GD_EK = "handtrix-gardenedit-v1";
 function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
 let GDE = null, gdEdit = false, gdSelI = -1;
-function gdEdLoad() { let u = {}; try { if (mapIsOwner()) u = JSON.parse(localStorage.getItem(GD_EK) || "{}"); } catch (e) { } GDE = { pos: Array.from({ length: GD_N }, (_, i) => Object.assign(gdDef(i), (GD_FIXED.pos && GD_FIXED.pos[i]) || {}, (u.pos && u.pos[i]) || {})), pet: u.pet || GD_FIXED.pet || 1 }; }
-function gdEdSave() { try { if (mapIsOwner()) localStorage.setItem(GD_EK, JSON.stringify(GDE)); } catch (e) { } }
-function gdLay() { if (!GDE) gdEdLoad(); const g = $("gdGrid"); if (!g) return; GDE.pos.forEach((q, i) => { const c = g.children[i]; if (!c) return; c.style.left = q.x + "%"; c.style.top = q.y + "%"; c.style.width = 45 * q.s + "%"; c.style.height = 13.67 * q.s + "%"; c.classList.toggle("sel", gdEdit && i === gdSelI); }); const P = $("gdPet"); if (P) { const z = 120 * GDE.pet; P.style.width = P.style.height = z + "px"; P.style.marginLeft = -z / 2 + "px"; P.style.marginTop = -z + "px"; } }
+function gdEdLoad() { let u = {}; try { u = JSON.parse(localStorage.getItem(GD_EK) || "{}") || {}; } catch (e) { } GDE = { pos: Array.from({ length: GD_N }, (_, i) => Object.assign(gdDef(i), (GD_FIXED.pos && GD_FIXED.pos[i]) || {}, (u.pos && u.pos[i]) || {})), pet: (gdOwner() && u.pet) || GD_FIXED.pet || 1 }; }
+function gdOwner() { try { return mapIsOwner(); } catch (e) { return false; } }
+function gdEdSave() { try { localStorage.setItem(GD_EK, JSON.stringify(GDE)); } catch (e) { } }
+function gdLay() { if (!GDE) gdEdLoad(); const g = $("gdGrid"); if (!g) return; GDE.pos.forEach((q, i) => { const c = g.children[i]; if (!c) return; c.style.left = q.x + "%"; c.style.top = q.y + "%"; c.style.width = 45 * q.s + "%"; c.style.height = 13.67 * q.s + "%"; const so = c.querySelector(".gd-soil"); if (so) so.style.transform = q.r ? "rotate(" + q.r + "deg)" : ""; c.classList.toggle("sel", gdEdit && i === gdSelI); }); const P = $("gdPet"); if (P) { const z = 120 * GDE.pet; P.style.width = P.style.height = z + "px"; P.style.marginLeft = -z / 2 + "px"; P.style.marginTop = -z + "px"; } }
 let gdWt = 0, gdPetW = 0;
 function gdPetWater(i) {
   const pl = GD && GD.p[i]; if (!pl || gdProg(pl) >= 1 || Date.now() - pl.wa < GD_WCD) return; const d = GD_PLANTS[pl.t]; gdPetW = Date.now(); pl.w += GD_WP[GD.up.w] * d.min * 60e3 * (1 - 0.15 * GD.up.f); pl.wa = Date.now(); gdSave();
@@ -8300,8 +8301,9 @@ function gdDrag(c, i) {
 function gdEdBar() {
   const b = $("gdEd"); if (!b) return; b.hidden = !gdEdit; if (!gdEdit) return;
   b.onclick = e => { const t = e.target.closest("button"); if (!t) return; const a = t.dataset.a, q = GDE.pos[gdSelI];
-    if (a === "s+" || a === "s-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.s = Math.max(0.5, Math.min(1.8, Math.round((q.s + (a === "s+" ? 0.05 : -0.05)) * 100) / 100)); }
-    else if (a === "all+" || a === "all-") { GDE.pos.forEach(z => z.s = Math.max(0.5, Math.min(1.8, Math.round((z.s + (a === "all+" ? 0.05 : -0.05)) * 100) / 100))); }
+    if (a === "s+" || a === "s-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.s = Math.max(0.3, Math.min(1.8, Math.round((q.s + (a === "s+" ? 0.05 : -0.05)) * 100) / 100)); }
+    else if (a === "r+" || a === "r-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.r = ((((q.r || 0) + (a === "r+" ? 5 : -5)) % 360) + 360) % 360; if (q.r > 180) q.r -= 360; }
+    else if (a === "all+" || a === "all-") { GDE.pos.forEach(z => z.s = Math.max(0.3, Math.min(1.8, Math.round((z.s + (a === "all+" ? 0.05 : -0.05)) * 100) / 100))); }
     else if (a === "p+" || a === "p-") GDE.pet = Math.max(0.4, Math.min(2.5, Math.round((GDE.pet + (a === "p+" ? 0.1 : -0.1)) * 100) / 100));
     else if (a === "rst") { try { localStorage.removeItem(GD_EK); } catch (x) { } GDE = null; gdEdLoad(); }
     else if (a === "cp") { const txt = JSON.stringify({ pos: GDE.pos, pet: GDE.pet }); try { navigator.clipboard.writeText(txt); chToast("Copiado ✔ pegámelo"); } catch (x) { prompt("Copiá:", txt); } return; }
@@ -8332,16 +8334,16 @@ function gdUpRender() {
 }
 function gardenBuild() {
   if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
-  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB" hidden>✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button data-a="s-">▢ −</button><button data-a="s+">▢ ＋</button><button data-a="all-">Todas −</button><button data-a="all+">Todas ＋</button><button data-a="p-">🐾 −</button><button data-a="p+">🐾 ＋</button><button data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
+  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button data-a="s-">▢ −</button><button data-a="s+">▢ ＋</button><button data-a="all-">Todas −</button><button data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
     '<div id="gdUpP" hidden></div><div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
     '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
     '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
   $("gdUpB").onclick = () => { const P = $("gdUpP"); P.hidden = !P.hidden; if (!P.hidden) gdUpRender(); };
-  $("gdBack").onclick = gardenClose; $("gdEditB").onclick = () => { gdEdit = !gdEdit; gdSelI = -1; gdEdBar(); gdLay(); if (gdEdit) chToast("Arrastrá las parcelas · tocá una para cambiar su tamaño"); };
+  $("gdBack").onclick = gardenClose; $("gdEditB").onclick = () => { gdEdit = !gdEdit; gdSelI = -1; gdEdBar(); gdLay(); if (gdEdit) chToast("Arrastrá las parcelas · tocá una para girarla o cambiar su tamaño"); };
   g.querySelectorAll(".gd-seed").forEach(b => b.onclick = () => { gdSel = b.dataset.s; const d = GD_PLANTS[gdSel]; $("gdHint").textContent = d.ic + " " + d.n + ": " + d.rw; gdRender(); });
 }
 function gardenOpen() {
-  gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdBadge(); gdEdLoad(); gdRender(); gdLay(); try { $("gdUpP").hidden = true; } catch (e) { } try { $("gdEditB").hidden = !mapIsOwner(); } catch (e) { } gdEdit = false; gdEdBar();
+  gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdBadge(); gdEdLoad(); gdRender(); gdLay(); try { $("gdUpP").hidden = true; } catch (e) { } try { $("gdEditB").hidden = false; document.querySelectorAll("#gdEd .own").forEach(b => b.hidden = !gdOwner()); } catch (e) { } gdEdit = false; gdEdBar();
   $("gdHint").textContent = "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
   clearInterval(gdT); gdT = setInterval(gdRender, 1000);
   setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } gdWt = setTimeout(gdWalk, 1200); } catch (e) { console.warn(e); } }, 80);
