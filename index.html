@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0640";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0640";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0700";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0700";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3711,8 +3711,8 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #gardenOv .gd-top b{flex:1;text-align:center;font:900 16px system-ui,sans-serif;letter-spacing:.04em}
 #gardenOv .gd-top button{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 13px system-ui,sans-serif}
 #gardenOv .gd-top span{font:800 12px system-ui,sans-serif;color:#fff;white-space:nowrap}
-#gdGrid{position:absolute;left:3%;right:3%;top:34%;bottom:25%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:0 4%;z-index:2}
-.gd-cell{position:relative;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gdGrid{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gd-cell{position:absolute;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto;touch-action:none}.gd-cell.sel{outline:3px dashed #7dffb0;outline-offset:-2px;border-radius:10px}
 .gd-cell .gd-soil{position:absolute;left:3%;right:3%;bottom:0;width:94%;filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
 .gd-cell .gd-pl{position:absolute;left:50%;bottom:30%;transform:translateX(-50%);pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:width .5s}
 .gd-cell.ripe .gd-pl{animation:gdRipe 1.6s ease-in-out infinite}
@@ -3728,7 +3728,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 @keyframes gdDrop{0%{opacity:1;transform:translate(-50%,-20px)}100%{opacity:0;transform:translate(-50%,60px)}}
 .gd-fl{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #7dffb0;white-space:nowrap;pointer-events:none;animation:gdFl 1.4s ease-out forwards;z-index:9}
 @keyframes gdFl{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
-#gdPet{position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:120px;height:120px;transform:translateX(-50%);z-index:3;pointer-events:none}
+#gdPet{position:absolute;left:50%;top:80%;width:120px;height:120px;margin:-120px 0 0 -60px;z-index:3;pointer-events:none;transition-property:left,top;transition-timing-function:linear}
 #gdPet canvas{pointer-events:none}
 .gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6}
 .gd-seed{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif;line-height:1.15}
@@ -3741,6 +3741,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .gd-hint span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(10,6,40,.7);color:#fff;font:700 12px system-ui,sans-serif}
 .gd-rain{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(105deg,rgba(200,220,255,.0) 0 14px,rgba(200,220,255,.18) 14px 15px);animation:gdRn .5s linear infinite;opacity:.55}
 @keyframes gdRn{to{background-position:-30px 60px}}
+.gd-ed{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px;z-index:7}.gd-ed button{min-height:38px;padding:0 10px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui,sans-serif}.gd-ed[hidden]{display:none}
 .hm-top #hmGarden{padding:0 10px;font-size:18px}
 </style>
 <style id="hubTeamCss">
@@ -8218,6 +8219,22 @@ const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho rel
   rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, w: 54, img: "g_rose_", rw: "💎 +2 · 🟣 +8", rew: () => { chestProfile.gems += 2; chestProfile.violet += 8; return "+2 💎 · +8 🟣"; } }
 };
 const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
+const GD_FIXED = {};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
+const GD_EK = "handtrix-gardenedit-v1";
+function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
+let GDE = null, gdEdit = false, gdSelI = -1;
+function gdEdLoad() { let u = {}; try { if (mapIsOwner()) u = JSON.parse(localStorage.getItem(GD_EK) || "{}"); } catch (e) { } GDE = { pos: Array.from({ length: GD_N }, (_, i) => Object.assign(gdDef(i), (GD_FIXED.pos && GD_FIXED.pos[i]) || {}, (u.pos && u.pos[i]) || {})), pet: u.pet || GD_FIXED.pet || 1 }; }
+function gdEdSave() { try { if (mapIsOwner()) localStorage.setItem(GD_EK, JSON.stringify(GDE)); } catch (e) { } }
+function gdLay() { if (!GDE) gdEdLoad(); const g = $("gdGrid"); if (!g) return; GDE.pos.forEach((q, i) => { const c = g.children[i]; if (!c) return; c.style.left = q.x + "%"; c.style.top = q.y + "%"; c.style.width = 45 * q.s + "%"; c.style.height = 13.67 * q.s + "%"; c.classList.toggle("sel", gdEdit && i === gdSelI); }); const P = $("gdPet"); if (P) { const z = 120 * GDE.pet; P.style.width = P.style.height = z + "px"; P.style.marginLeft = -z / 2 + "px"; P.style.marginTop = -z + "px"; } }
+let gdWt = 0;
+function gdWalk() {
+  clearTimeout(gdWt); const g = $("gardenOv"), P = $("gdPet"); if (!g || g.hidden || !P) return; const W = g.clientWidth, H = g.clientHeight, u = hmUD();
+  const x0 = parseFloat(P.style.left) || 50, y0 = parseFloat(P.style.top) || 80, x1 = 12 + Math.random() * 76, ymin = 52, ymax = Math.max(60, (H - 100) / H * 100), y1 = ymin + Math.random() * (ymax - ymin);
+  const dx = (x1 - x0) / 100 * W, dy = (y1 - y0) / 100 * H, dist = Math.hypot(dx, dy), sp = 55 * [1, 1, 1.5, 2][Math.max(0, Math.min(3, tetraStage().id))], dur = Math.max(0.8, dist / sp);
+  P.style.transitionDuration = dur + "s"; P.style.left = x1 + "%"; P.style.top = y1 + "%"; P.style.zIndex = y1 > 60 ? 3 : 1;
+  try { u.walk = 1; u.mode = ""; const an = Math.atan2(dx, -dy), aa = Math.abs(an), sg = an < 0 ? -1 : 1; u.yaw = sg * (aa <= Math.PI / 2 ? aa * 0.73 : 1.15 + (aa - Math.PI / 2) / (Math.PI / 2) * (Math.PI - 1.15)); } catch (e) { }
+  gdWt = setTimeout(() => { try { const v = hmUD(); v.walk = 0; v.yaw = 0; } catch (e) { } gdWt = setTimeout(gdWalk, 1500 + Math.random() * 3500); }, dur * 1000 + 30);
+}
 let GD = null, gdSel = "zanahoria", gdT = 0, gdBuilt = false;
 function gdLoad() { try { const o = JSON.parse(localStorage.getItem(GD_KEY) || "{}"); GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0 } : null; }) }; } catch (e) { GD = { p: Array(GD_N).fill(null) }; } }
 function gdSave() { try { localStorage.setItem(GD_KEY, JSON.stringify(GD)); } catch (e) { } }
@@ -8229,7 +8246,7 @@ function gdRender() {
   g.style.backgroundImage = 'url(./garden_bg_' + bg + '.webp)';
   const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
   $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
-  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div>'; c.onclick = () => gdTap(i); grid.appendChild(c); } }
+  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
   const now = Date.now();
   GD.p.forEach((pl, i) => {
     const c = grid.children[i], im = c.querySelector(".gd-pl"), br = c.querySelector(".gd-bar"), bd = c.querySelector(".gd-badge");
@@ -8241,6 +8258,23 @@ function gdRender() {
     const canW = st < 3 && now - pl.wa > GD_WCD; bd.hidden = !(st === 3 || canW); bd.textContent = st === 3 ? "🧺" : "💧";
   });
   g.querySelectorAll(".gd-seed").forEach(b => b.classList.toggle("on", b.dataset.s === gdSel));
+}
+function gdDrag(c, i) {
+  let sx, sy, ox, oy, mv = 0;
+  c.addEventListener("pointerdown", e => { if (!gdEdit) return; e.preventDefault(); gdSelI = i; const q = GDE.pos[i]; sx = e.clientX; sy = e.clientY; ox = q.x; oy = q.y; mv = 1; try { c.setPointerCapture(e.pointerId); } catch (x) { } gdLay(); });
+  c.addEventListener("pointermove", e => { if (!gdEdit || !mv) return; const g = $("gardenOv"), q = GDE.pos[i]; q.x = Math.round((ox + (e.clientX - sx) / g.clientWidth * 100) * 10) / 10; q.y = Math.round((oy + (e.clientY - sy) / g.clientHeight * 100) * 10) / 10; gdLay(); });
+  c.addEventListener("pointerup", () => { if (mv) { mv = 0; gdEdSave(); } });
+}
+function gdEdBar() {
+  const b = $("gdEd"); if (!b) return; b.hidden = !gdEdit; if (!gdEdit) return;
+  b.onclick = e => { const t = e.target.closest("button"); if (!t) return; const a = t.dataset.a, q = GDE.pos[gdSelI];
+    if (a === "s+" || a === "s-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.s = Math.max(0.5, Math.min(1.8, Math.round((q.s + (a === "s+" ? 0.05 : -0.05)) * 100) / 100)); }
+    else if (a === "all+" || a === "all-") { GDE.pos.forEach(z => z.s = Math.max(0.5, Math.min(1.8, Math.round((z.s + (a === "all+" ? 0.05 : -0.05)) * 100) / 100))); }
+    else if (a === "p+" || a === "p-") GDE.pet = Math.max(0.4, Math.min(2.5, Math.round((GDE.pet + (a === "p+" ? 0.1 : -0.1)) * 100) / 100));
+    else if (a === "rst") { try { localStorage.removeItem(GD_EK); } catch (x) { } GDE = null; gdEdLoad(); }
+    else if (a === "cp") { const txt = JSON.stringify({ pos: GDE.pos, pet: GDE.pet }); try { navigator.clipboard.writeText(txt); chToast("Copiado ✔ pegámelo"); } catch (x) { prompt("Copiá:", txt); } return; }
+    else if (a === "out") { gdEdit = false; gdSelI = -1; gdEdBar(); gdLay(); return; }
+    gdEdSave(); gdLay(); };
 }
 function gdTap(i) {
   const pl = GD.p[i], now = Date.now();
@@ -8259,20 +8293,20 @@ function gdTap(i) {
 }
 function gardenBuild() {
   if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
-  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><span id="gdGems"></span></div>' +
+  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdEditB" hidden>✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button data-a="s-">▢ −</button><button data-a="s+">▢ ＋</button><button data-a="all-">Todas −</button><button data-a="all+">Todas ＋</button><button data-a="p-">🐾 −</button><button data-a="p+">🐾 ＋</button><button data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
     '<div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
     '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
     '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
-  $("gdBack").onclick = gardenClose;
+  $("gdBack").onclick = gardenClose; $("gdEditB").onclick = () => { gdEdit = !gdEdit; gdSelI = -1; gdEdBar(); gdLay(); if (gdEdit) chToast("Arrastrá las parcelas · tocá una para cambiar su tamaño"); };
   g.querySelectorAll(".gd-seed").forEach(b => b.onclick = () => { gdSel = b.dataset.s; const d = GD_PLANTS[gdSel]; $("gdHint").textContent = d.ic + " " + d.n + ": " + d.rw; gdRender(); });
 }
 function gardenOpen() {
-  gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdRender();
+  gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdEdLoad(); gdRender(); gdLay(); try { $("gdEditB").hidden = !mapIsOwner(); } catch (e) { } gdEdit = false; gdEdBar();
   $("gdHint").textContent = "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
   clearInterval(gdT); gdT = setInterval(gdRender, 1000);
-  setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } } catch (e) { console.warn(e); } }, 80);
+  setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } gdWt = setTimeout(gdWalk, 1200); } catch (e) { console.warn(e); } }, 80);
 }
-function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
+function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); clearTimeout(gdWt); try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
 let hmTab = "m";
 const HM_STN = ["Cachorro", "Joven", "Guardián", "Legendario"];   // perks de Hogar: algunos objetos se desbloquean al evolucionar
 [["sofa", 1], ["tent", 1], ["mirror", 1], ["mbox", 2], ["wshelf", 2], ["skate", 2], ["rocket", 3], ["lights", 3]].forEach(([k, n]) => { HM_EX[k].st = n; });
