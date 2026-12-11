@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0620";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0620";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0640";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0640";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3731,11 +3731,11 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #gdPet{position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:120px;height:120px;transform:translateX(-50%);z-index:3;pointer-events:none}
 #gdPet canvas{pointer-events:none}
 .gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6}
-.gd-seed{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 11px system-ui,sans-serif;line-height:1.15}
+.gd-seed{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif;line-height:1.15}
 .gd-seed img{height:34px;width:auto;max-width:90%;object-fit:contain}
 .gd-seed small{font:700 10px system-ui,sans-serif;color:#ffe7a0}
 .gd-seed.on{border-color:#7dffb0;background:#2a1a8a;box-shadow:0 0 12px #7dffb088}
-.gd-can{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif}
+.gd-can{flex:0 0 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif}
 .gd-can img{width:40px}
 .gd-hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 58px);text-align:center;z-index:4;pointer-events:none}
 .gd-hint span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(10,6,40,.7);color:#fff;font:700 12px system-ui,sans-serif}
@@ -8211,13 +8211,14 @@ function hogarClose() { if (tetraStageOverride >= 0 && !evoBusy) { tetraStageOve
 /* ===== JARDÍN ===== */
 const GD_KEY = "handtrix-garden-v1", GD_N = 6;
 const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho relativo de la planta (% de la celda)
+  zanahoria: { n: "Zanahor.", ic: "🥕", cost: 2, min: 20, w: 50, img: "g_car_", rw: "🍖 +1 comida · saciedad +15", rew: () => { PL.food = Math.min(30, (PL.food | 0) + 1); PL.sat = plClamp(PL.sat + 15); return "+1 🍖 comida"; } },
   tomate: { n: "Tomate", ic: "🍅", cost: 3, min: 30, w: 52, img: "g_tom_", rw: "🍖 +2 comida · 💛 +6", rew: () => { PL.food = Math.min(30, (PL.food | 0) + 2); PL.mood = plClamp(PL.mood + 6); return "+2 🍖 comida"; } },
   girasol: { n: "Girasol", ic: "🌻", cost: 6, min: 60, w: 38, img: "g_sun_", rw: "🟣 +10 · 💛 +6", rew: () => { chestProfile.violet += 10; PL.mood = plClamp(PL.mood + 6); return "+10 🟣"; } },
   hongo: { n: "Hongo", ic: "🍄", cost: 10, min: 120, w: 50, img: "g_mush_", rw: "💎 +1 · ⚡ +25", rew: () => { chestProfile.gems += 1; PL.en = plClamp(PL.en + 25); return "+1 💎 · ⚡"; } },
   rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, w: 54, img: "g_rose_", rw: "💎 +2 · 🟣 +8", rew: () => { chestProfile.gems += 2; chestProfile.violet += 8; return "+2 💎 · +8 🟣"; } }
 };
 const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
-let GD = null, gdSel = "tomate", gdT = 0, gdBuilt = false;
+let GD = null, gdSel = "zanahoria", gdT = 0, gdBuilt = false;
 function gdLoad() { try { const o = JSON.parse(localStorage.getItem(GD_KEY) || "{}"); GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0 } : null; }) }; } catch (e) { GD = { p: Array(GD_N).fill(null) }; } }
 function gdSave() { try { localStorage.setItem(GD_KEY, JSON.stringify(GD)); } catch (e) { } }
 function gdProg(c) { if (!c) return 0; return Math.min(1, (Date.now() - c.at + c.w) / (GD_PLANTS[c.t].min * 60e3)); }
