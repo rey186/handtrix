@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0510";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-0510";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-0620";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-0620";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3705,6 +3705,44 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
  .tm-stage .bs,.tm-stage .win{max-width:92%}
 }
 </style>
+<style id="gdCss">
+#gardenOv{position:fixed;inset:0;z-index:2100;background:#0a0a20 center/cover no-repeat;overflow:hidden;font-family:system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}#gardenOv[hidden]{display:none}
+#gardenOv .gd-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:linear-gradient(180deg,rgba(18,10,74,.92),rgba(18,10,74,.55));color:#ffe7a0;z-index:5}
+#gardenOv .gd-top b{flex:1;text-align:center;font:900 16px system-ui,sans-serif;letter-spacing:.04em}
+#gardenOv .gd-top button{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 13px system-ui,sans-serif}
+#gardenOv .gd-top span{font:800 12px system-ui,sans-serif;color:#fff;white-space:nowrap}
+#gdGrid{position:absolute;left:3%;right:3%;top:34%;bottom:25%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:0 4%;z-index:2}
+.gd-cell{position:relative;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd-cell .gd-soil{position:absolute;left:3%;right:3%;bottom:0;width:94%;filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
+.gd-cell .gd-pl{position:absolute;left:50%;bottom:30%;transform:translateX(-50%);pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:width .5s}
+.gd-cell.ripe .gd-pl{animation:gdRipe 1.6s ease-in-out infinite}
+@keyframes gdRipe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+.gd-cell.pop .gd-pl{animation:gdPop .5s ease-out}
+@keyframes gdPop{0%{transform:translateX(-50%) scale(.3)}70%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+.gd-bar{position:absolute;left:18%;right:18%;bottom:6%;height:7px;border-radius:5px;background:rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.gd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dffb0,#38e8ff);transition:width .8s linear}
+.gd-badge{position:absolute;right:6%;top:6%;font-size:22px;filter:drop-shadow(0 2px 3px #000);pointer-events:none}
+.gd-cell.ripe .gd-badge{animation:gdBob .9s ease-in-out infinite}
+@keyframes gdBob{50%{transform:translateY(-5px)}}
+.gd-drop{position:absolute;left:50%;top:-10%;font-size:26px;pointer-events:none;animation:gdDrop .8s ease-in forwards}
+@keyframes gdDrop{0%{opacity:1;transform:translate(-50%,-20px)}100%{opacity:0;transform:translate(-50%,60px)}}
+.gd-fl{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #7dffb0;white-space:nowrap;pointer-events:none;animation:gdFl 1.4s ease-out forwards;z-index:9}
+@keyframes gdFl{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+#gdPet{position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:120px;height:120px;transform:translateX(-50%);z-index:3;pointer-events:none}
+#gdPet canvas{pointer-events:none}
+.gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6}
+.gd-seed{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 11px system-ui,sans-serif;line-height:1.15}
+.gd-seed img{height:34px;width:auto;max-width:90%;object-fit:contain}
+.gd-seed small{font:700 10px system-ui,sans-serif;color:#ffe7a0}
+.gd-seed.on{border-color:#7dffb0;background:#2a1a8a;box-shadow:0 0 12px #7dffb088}
+.gd-can{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif}
+.gd-can img{width:40px}
+.gd-hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 58px);text-align:center;z-index:4;pointer-events:none}
+.gd-hint span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(10,6,40,.7);color:#fff;font:700 12px system-ui,sans-serif}
+.gd-rain{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(105deg,rgba(200,220,255,.0) 0 14px,rgba(200,220,255,.18) 14px 15px);animation:gdRn .5s linear infinite;opacity:.55}
+@keyframes gdRn{to{background-position:-30px 60px}}
+.hm-top #hmGarden{padding:0 10px;font-size:18px}
+</style>
 <style id="hubTeamCss">
 #menu .c-play{height:124px!important}
 #menu .c-play .hc-txt b{font-size:32px!important}
@@ -3815,6 +3853,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
         <button class="btn ghost small" id="csCancel" style="margin-top:6px">Cancelar</button>
       </div>
   </div>
+  <div id="gardenOv" hidden></div>
   <div id="teamOv" hidden role="dialog" aria-modal="true" aria-label="Jefe en equipo"><div class="tm-box" id="teamBox"></div></div>
 <div id="loginModal" hidden role="dialog" aria-modal="true" aria-label="Iniciar sesión">
     <div class="lg-box"><h2>☁️ GUARDÁ TU PROGRESO</h2><p>Entrá con Google para tener tu nombre en el ranking y recuperar tu progreso en cualquier celu.</p><div id="lgGBtn"></div><small id="lgMsg" class="cfg-msg"></small><button class="btn ghost small" id="lgSkip">Ahora no</button><button class="lg-never" id="lgNever">No volver a mostrar</button></div>
@@ -7889,7 +7928,7 @@ function hmSky0() {
 let hmBuilt = false, hmX = 50, hmT = 0, hmTmo = 0;
 function hmBuild() {
   if (hmBuilt) return; hmBuilt = true; const d = document.createElement("div"); d.id = "hogar"; d.hidden = true;
-  d.innerHTML = '<div class="hm-top"><button type="button" id="hmBack">« VOLVER</button><b id="hmTitle">🏠 Hogar</b><span id="hmGems"></span></div>' +
+  d.innerHTML = '<div class="hm-top"><button type="button" id="hmBack">« VOLVER</button><b id="hmTitle">🏠 Hogar</b><button type="button" id="hmGarden" aria-label="Jardín">🌱</button><span id="hmGems"></span></div>' +
     '<div class="hm-scene" id="hmScene"><button type="button" id="hmStg">👁 Etapa: real</button><div class="hm-bg"></div><i class="hm-gl gp"></i><i class="hm-gl gh"></i><i class="hm-gl gs"></i><div class="hm-rainfx"><i style="left:25%;animation-duration:0.86s;animation-delay:-0.26s"></i><i style="left:21%;animation-duration:0.64s;animation-delay:-0.25s"></i><i style="left:80%;animation-duration:0.80s;animation-delay:-0.87s"></i><i style="left:72%;animation-duration:0.70s;animation-delay:-0.35s"></i><i style="left:78%;animation-duration:0.75s;animation-delay:-0.41s"></i><i style="left:64%;animation-duration:0.92s;animation-delay:-0.10s"></i><i style="left:96%;animation-duration:0.68s;animation-delay:-0.72s"></i><i style="left:53%;animation-duration:0.72s;animation-delay:-0.95s"></i><i style="left:60%;animation-duration:0.87s;animation-delay:-0.41s"></i><i style="left:44%;animation-duration:0.73s;animation-delay:-0.72s"></i><i style="left:53%;animation-duration:0.76s;animation-delay:-0.27s"></i><i style="left:95%;animation-duration:0.66s;animation-delay:-0.10s"></i><i style="left:51%;animation-duration:0.64s;animation-delay:-0.21s"></i><i style="left:80%;animation-duration:0.71s;animation-delay:-0.72s"></i><i style="left:31%;animation-duration:0.57s;animation-delay:-0.90s"></i><i style="left:82%;animation-duration:0.87s;animation-delay:-0.01s"></i><i style="left:12%;animation-duration:0.68s;animation-delay:-0.41s"></i><i style="left:12%;animation-duration:0.90s;animation-delay:-0.19s"></i><i style="left:71%;animation-duration:0.66s;animation-delay:-0.43s"></i><i style="left:3%;animation-duration:0.86s;animation-delay:-0.89s"></i><i style="left:6%;animation-duration:0.78s;animation-delay:-0.76s"></i><i style="left:18%;animation-duration:0.69s;animation-delay:-0.58s"></i><i style="left:25%;animation-duration:0.81s;animation-delay:-0.98s"></i><i style="left:3%;animation-duration:0.90s;animation-delay:-0.74s"></i><i style="left:32%;animation-duration:0.57s;animation-delay:-0.75s"></i><i style="left:67%;animation-duration:0.89s;animation-delay:-0.39s"></i></div><div class="hm-wall"></div><div class="hm-wain"></div><div class="hm-trim"></div><div class="hm-it hm-garland">' + HM_ART.garland + '</div><div class="hm-win" id="hmWin" data-tap="win"><span></span><i class="st1"></i><i class="st2"></i><i class="st3"></i></div><div class="hm-it hm-curL">' + HM_ART.curtain + '</div><div class="hm-it hm-curR">' + HM_ART.curtain + '</div><div class="hm-it hm-sill">' + HM_ART.sill + '</div><div class="hm-floor" id="hmFloor"></div><div class="hm-base"></div><div class="hm-beam"><i></i><i></i><i></i><i></i><i></i></div>' +
     '<div class="hm-it hm-frames"><svg viewBox="0 0 120 44"><rect x="2" y="4" width="32" height="38" rx="3" fill="#e8c27a"/><rect x="6" y="8" width="24" height="30" fill="#2a1a6a"/><circle cx="18" cy="19" r="6" fill="#ffb347"/><path d="M6 38l9-10 6 6 5-7 4 11z" fill="#7a3fd8"/><rect x="44" y="8" width="32" height="30" rx="3" fill="#c9b5ff"/><rect x="48" y="12" width="24" height="22" fill="#14104a"/><path d="M60 16l2.2 5 5.4.5-4.1 3.6 1.3 5.3-4.8-2.9-4.8 2.9 1.3-5.3-4.1-3.6 5.4-.5z" fill="#ffd23d"/><rect x="86" y="2" width="32" height="40" rx="3" fill="#ff8ad8"/><rect x="90" y="6" width="24" height="32" fill="#0e3a5a"/><rect x="95" y="14" width="14" height="14" fill="#38e8ff"/><rect x="95" y="28" width="14" height="6" fill="#7dffb0"/></svg></div><div class="hm-fire"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="hm-snd" id="hmSnd" aria-label="Sonido">🔊</button><button type="button" class="hm-snd hm-rainb" id="hmRainB" aria-label="Lluvia">🌧️</button><div class="hm-it hm-clock" data-tap="clock">' + HM_ART.clock + '</div><div class="hm-it hm-shelf" data-tap="shelf">' + HM_ART.shelf + '</div><div class="hm-it hm-arcade" data-tap="arcade">' + '<img draggable="false" alt="" src="' + HM_IMG.arcade + '">' + '<i class="hm-scr"></i></div><div class="hm-it hm-cush" data-tap="cush">' + HM_ART.cushion + '</div><div class="hm-it hm-toy" data-tap="toy">' + '<img draggable="false" alt="" src="' + HM_IMG.toy + '">' + '</div><div class="hm-it hm-aq" id="hmAq" data-tap="aq">' + '<img draggable="false" alt="" src="' + HM_IMG.aq + '">' + '<div class="fw"><div class="fsh f1"><b><svg viewBox="0 0 60 36"><path d="M44 18L58 6V30z" fill="#ffd23d"/><ellipse cx="26" cy="18" rx="20" ry="13" fill="#ff8a3d"/><path d="M27 6q-6 12 0 24" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/><circle cx="14" cy="14" r="3.4" fill="#fff"/><circle cx="13" cy="14" r="1.7" fill="#1b1030"/></svg></b></div><div class="fsh f2"><b><svg viewBox="0 0 60 36"><path d="M44 18L58 6V30z" fill="#7fe6ff"/><ellipse cx="26" cy="18" rx="20" ry="13" fill="#35c8ff"/><path d="M27 6q-6 12 0 24" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/><circle cx="14" cy="14" r="3.4" fill="#fff"/><circle cx="13" cy="14" r="1.7" fill="#1b1030"/></svg></b></div><div class="fsh f3"><b><svg viewBox="0 0 60 36"><path d="M44 18L58 6V30z" fill="#ffb3d9"/><ellipse cx="26" cy="18" rx="20" ry="13" fill="#ff6fb5"/><path d="M27 6q-6 12 0 24" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/><circle cx="14" cy="14" r="3.4" fill="#fff"/><circle cx="13" cy="14" r="1.7" fill="#1b1030"/></svg></b></div><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><i class="bb b4"></i></div></div><div class="hm-it hm-water" id="hmWater" data-tap="water">' + '<img draggable="false" alt="" src="' + HM_IMG.water + '">' + '</div><div class="hm-it hm-neon" id="hmNeon" data-tap="neon">'+HM_ART.neon+'</div><div class="hm-it hm-mat"><b>🐾</b><b>🐾</b><b>🐾</b></div><div class="hm-it hm-plant2">' + HM_ART.plant + '</div>' +
     '<div class="hm-rug" id="hmRug"></div>' + HM_FDHTML + '<div class="hm-it hm-poster" data-ex="poster" data-tap="poster">' + '<img draggable="false" alt="" src="' + HM_IMG.frame + '">' + '</div><div class="hm-it hm-lamp" data-ex="lamp" data-tap="lamp">' + '<img draggable="false" alt="" src="' + HM_IMG.lamp + '">' + '<i class="hm-glow"></i></div><div class="hm-it hm-plant" data-ex="plant" data-tap="plant">' + '<img draggable="false" alt="" src="' + HM_IMG.plant + '">' + '</div>' +
@@ -7897,7 +7936,7 @@ function hmBuild() {
     '<div id="hmPet"><div class="hmflip"><div id="hmPetC"></div></div></div><div class="hm-night"></div><div class="hm-gift" id="hmGift" data-tap="gift" hidden>' + '<img draggable="false" alt="" src="' + HM_IMG.gift + '">' + '</div></div>' +
     '<div class="hm-panel" id="hmPanel"></div>';
   document.body.appendChild(d);
-  $("hmBack").onclick = hogarClose;
+  $("hmBack").onclick = hogarClose; $("hmGarden").onclick = () => { try { gardenOpen(); } catch (e) { console.warn(e); } };
   $("hmRainB").onclick = () => { const on = !hmRainOn(); try { localStorage.setItem("handtrix-rain-v1", on ? "1" : "0"); } catch (e) { } hmApply(); try { hmAmb.sync(); hmAmb.sfx("pop"); } catch (e) { } plBubble(on ? "¡Está lloviendo! 🌧️ Me gusta el ruidito" : "Ya paró de llover ☀️", 2, 2600); };
   $("hmPanel").addEventListener("click", e => { const b = e.target.closest("[data-pl],[data-hm]"); if (!b) return; if (b.dataset.pl) plAct(b.dataset.pl); else if (b.dataset.hm === "deco") hmDeco(); });
   $("hmPet").addEventListener("click", () => { try { hmAmb.sfx("mew"); } catch (e) { } plAct("cuddle", false); try { if (hmUD().mode !== "sleep") { hmFlyPet(["💛", "✨", "💕", "🎵", "😸"][(Math.random() * 5) | 0]); hmMode("play", 1400); } } catch (e) { } });
@@ -8168,6 +8207,71 @@ function hogarOpen() {
 function hmStageMount() { try { const s = hmSize(); hmFeet(); if (p3mount($("hmPetC"), "tetra", s)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } plApply(); } catch (e) { console.warn(e); } }
 function hmStageCycle() { tetraStageOverride = tetraStageOverride >= TETRA_STAGES.length - 1 ? -1 : tetraStageOverride + 1; const b = $("hmStg"); if (b) b.textContent = "👁 Etapa: " + (tetraStageOverride < 0 ? "real" : TETRA_STAGES[tetraStageOverride].name); hmStageMount(); setTimeout(() => { try { hmApply(); } catch (e) { } }, 350); }
 function hogarClose() { if (tetraStageOverride >= 0 && !evoBusy) { tetraStageOverride = -1; const b = $("hmStg"); if (b) b.textContent = "👁 Etapa: real"; } const h = $("hogar"); if (h) h.hidden = true; document.body.classList.remove("inhome"); clearInterval(hmT); clearInterval(hmZt); clearTimeout(hmTmo); try { hmAmb.stop(); } catch (e) { } try { menuMusicSync(); } catch (e) { } try { plUI(); } catch (e) { } }
+
+/* ===== JARDÍN ===== */
+const GD_KEY = "handtrix-garden-v1", GD_N = 6;
+const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho relativo de la planta (% de la celda)
+  tomate: { n: "Tomate", ic: "🍅", cost: 3, min: 30, w: 52, img: "g_tom_", rw: "🍖 +2 comida · 💛 +6", rew: () => { PL.food = Math.min(30, (PL.food | 0) + 2); PL.mood = plClamp(PL.mood + 6); return "+2 🍖 comida"; } },
+  girasol: { n: "Girasol", ic: "🌻", cost: 6, min: 60, w: 38, img: "g_sun_", rw: "🟣 +10 · 💛 +6", rew: () => { chestProfile.violet += 10; PL.mood = plClamp(PL.mood + 6); return "+10 🟣"; } },
+  hongo: { n: "Hongo", ic: "🍄", cost: 10, min: 120, w: 50, img: "g_mush_", rw: "💎 +1 · ⚡ +25", rew: () => { chestProfile.gems += 1; PL.en = plClamp(PL.en + 25); return "+1 💎 · ⚡"; } },
+  rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, w: 54, img: "g_rose_", rw: "💎 +2 · 🟣 +8", rew: () => { chestProfile.gems += 2; chestProfile.violet += 8; return "+2 💎 · +8 🟣"; } }
+};
+const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
+let GD = null, gdSel = "tomate", gdT = 0, gdBuilt = false;
+function gdLoad() { try { const o = JSON.parse(localStorage.getItem(GD_KEY) || "{}"); GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0 } : null; }) }; } catch (e) { GD = { p: Array(GD_N).fill(null) }; } }
+function gdSave() { try { localStorage.setItem(GD_KEY, JSON.stringify(GD)); } catch (e) { } }
+function gdProg(c) { if (!c) return 0; return Math.min(1, (Date.now() - c.at + c.w) / (GD_PLANTS[c.t].min * 60e3)); }
+function gdBg() { const k = hmSky(); return k.rain ? "rain" : k.k === "day" ? "day" : k.k === "dusk" ? "sunset" : "night"; }
+function gdFl(i, txt) { const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (!c) return; const e = document.createElement("div"); e.className = "gd-fl"; e.textContent = txt; c.appendChild(e); setTimeout(() => e.remove(), 1500); }
+function gdRender() {
+  const g = $("gardenOv"); if (!g || g.hidden) return; const bg = gdBg();
+  g.style.backgroundImage = 'url(./garden_bg_' + bg + '.webp)';
+  const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
+  $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
+  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div>'; c.onclick = () => gdTap(i); grid.appendChild(c); } }
+  const now = Date.now();
+  GD.p.forEach((pl, i) => {
+    const c = grid.children[i], im = c.querySelector(".gd-pl"), br = c.querySelector(".gd-bar"), bd = c.querySelector(".gd-badge");
+    if (!pl) { im.hidden = true; br.hidden = true; bd.hidden = true; c.classList.remove("ripe"); c._st = 0; return; }
+    const d = GD_PLANTS[pl.t], p = gdProg(pl), st = p >= 1 ? 3 : p >= 0.4 ? 2 : 1;
+    if (c._st !== st || c._t !== pl.t) { const was = c._st; c._st = st; c._t = pl.t; im.src = "./" + d.img + st + ".webp"; im.hidden = false; im.style.width = Math.round(d.w * (st === 1 ? 0.72 : st === 2 ? 0.88 : 1)) + "%"; if (was != null && was !== 0) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); } }
+    c.classList.toggle("ripe", st === 3);
+    br.hidden = st === 3; br.firstChild.style.width = Math.round(p * 100) + "%";
+    const canW = st < 3 && now - pl.wa > GD_WCD; bd.hidden = !(st === 3 || canW); bd.textContent = st === 3 ? "🧺" : "💧";
+  });
+  g.querySelectorAll(".gd-seed").forEach(b => b.classList.toggle("on", b.dataset.s === gdSel));
+}
+function gdTap(i) {
+  const pl = GD.p[i], now = Date.now();
+  if (!pl) {
+    const d = GD_PLANTS[gdSel]; if ((chestProfile.violet | 0) < d.cost) { chToast("Te faltan 🟣: " + (chestProfile.violet | 0) + "/" + d.cost); return; }
+    chestProfile.violet -= d.cost; saveChestProfile(); GD.p[i] = { t: gdSel, at: now, w: 0, wa: 0 }; gdSave(); try { audio.pop && audio.pop(); } catch (e) { } gdFl(i, d.ic + " ¡Plantado!"); gdRender(); return;
+  }
+  const d = GD_PLANTS[pl.t], p = gdProg(pl);
+  if (p >= 1) {
+    const msg = d.rew(); saveChestProfile(); plSave(); GD.p[i] = null; gdSave(); try { audio.chest && audio.chest(); } catch (e) { } gdFl(i, msg); try { PL.bond += 1; plBubble("¡Qué rico! " + d.ic, 2, 2200); } catch (e) { } gdRender(); return;
+  }
+  if (now - pl.wa < GD_WCD) { const m = Math.ceil((GD_WCD - (now - pl.wa)) / 60e3); chToast("Ya está regada 💧 · volvé a regar en " + m + " min"); return; }
+  pl.w += GD_WATER * d.min * 60e3; pl.wa = now; gdSave();
+  const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (c) { const e = document.createElement("div"); e.className = "gd-drop"; e.textContent = "💦"; c.appendChild(e); setTimeout(() => e.remove(), 900); }
+  gdFl(i, "💧 +12%"); gdRender();
+}
+function gardenBuild() {
+  if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
+  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><span id="gdGems"></span></div>' +
+    '<div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
+    '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
+    '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
+  $("gdBack").onclick = gardenClose;
+  g.querySelectorAll(".gd-seed").forEach(b => b.onclick = () => { gdSel = b.dataset.s; const d = GD_PLANTS[gdSel]; $("gdHint").textContent = d.ic + " " + d.n + ": " + d.rw; gdRender(); });
+}
+function gardenOpen() {
+  gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdRender();
+  $("gdHint").textContent = "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
+  clearInterval(gdT); gdT = setInterval(gdRender, 1000);
+  setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } } catch (e) { console.warn(e); } }, 80);
+}
+function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
 let hmTab = "m";
 const HM_STN = ["Cachorro", "Joven", "Guardián", "Legendario"];   // perks de Hogar: algunos objetos se desbloquean al evolucionar
 [["sofa", 1], ["tent", 1], ["mirror", 1], ["mbox", 2], ["wshelf", 2], ["skate", 2], ["rocket", 3], ["lights", 3]].forEach(([k, n]) => { HM_EX[k].st = n; });
@@ -12774,7 +12878,7 @@ safeClick("pfCode", () => $("acctShow").click());
 safeClick("pfLogin", async () => { await $("acctLogin").onclick(); renderProfile(); });
 
 // ---------- Pinki: segunda mascota (conejita verde y lila, mejor amiga de Tetra) ----------
-var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC", "pinkiHost", "cfgTetra", "evoHost", "mpPet"];
+var PET_KEY = "handtrix-pet-v1", PET_HOSTS = ["tetraHost", "tetraGame", "petHost", "pfPet", "hmPetC", "pinkiHost", "cfgTetra", "evoHost", "mpPet", "gdPet"];
 var PINKI_UNLOCK_LEVEL = 1;   // poné 21 para que se desbloquee al llegar al Reino Violeta (donde conoció a Tetra)
 function activePet() { try { if (!PET_KEY) return "tetra"; return localStorage.getItem(PET_KEY) === "pinki" && pinkiUnlocked() ? "pinki" : "tetra"; } catch (e) { return "tetra"; } }
 function pinkiUnlocked() { try { return adventureProgress.maxLevel >= PINKI_UNLOCK_LEVEL; } catch (e) { return true; } }
