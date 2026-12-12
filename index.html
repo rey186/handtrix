@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261212-2100";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261212-2100";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261212-2200";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261212-2200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8301,7 +8301,7 @@ const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho rel
   rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, h: 74, img: "g_rose_", rw: "🟣 +10 · 💎 +1", rew: m => { const gm = m > 1 ? 2 : 1; chestProfile.gems += gm; chestProfile.violet += 10 * m; return "+" + gm + " 💎 · +" + 10 * m + " 🟣"; } }
 };
 const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
-const GD_FIXED = {"pos":[{"x":75.4,"y":79.2,"s":0.55},{"x":36.7,"y":52,"s":0.75},{"x":0.3,"y":62.5,"s":0.55},{"x":-0.7,"y":54.8,"s":0.6},{"x":75.1,"y":66.6,"s":0.55},{"x":76.6,"y":53.8,"s":0.55,"r":5}],"pet":1.5,"plant":{"hongo":{"s":1.05,"x":0,"y":22},"rosa":{"s":1.85,"x":0,"y":22},"tomate":{"s":1.75,"x":6,"y":22},"zanahoria":{"s":1.55,"x":8,"y":20},"girasol":{"s":1.6,"x":2,"y":22}},"fl":[[77.4,60.9],[77.4,89.3],[1.9,88],[3.9,71.3],[23.2,70.5],[26.5,59.8]],"dp":0.25};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
+const GD_FIXED = {"pos":[{"x":77,"y":80.4815,"s":0.55},{"x":44.4,"y":52,"s":0.75,"r":0},{"x":-2,"y":68.4,"s":0.55},{"x":-0.7,"y":54.8,"s":0.6},{"x":3.9,"y":79.7,"s":0.55},{"x":76.6,"y":53.8,"s":0.55,"r":5}],"pet":1.5,"plant":{"hongo":{"s":1.05,"x":0,"y":22},"rosa":{"s":1.85,"x":0,"y":22},"tomate":{"s":1.75,"x":6,"y":22},"zanahoria":{"s":1.55,"x":8,"y":20},"girasol":{"s":1.1,"x":2,"y":22}},"fl":[[97.3,61.3],[95.8,88.7],[1.9,88],[3.9,71.3],[4.2,62.1],[30.3,57]],"dp":0.25};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
 const GD_EK = "handtrix-gardenedit-v1", GD_FL0 = [[4,62],[96,62],[99,87],[1,87]];
 function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
 let GDE = null, gdEdit = false, gdSelI = -1;
@@ -8418,7 +8418,7 @@ function gdBookDragInit(b) {
   b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
 }
 
-const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 66, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 92, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 76, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 126, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" } };
+const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 66, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 92, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 76, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 126, ar: 0.74, fh: 0.85, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" } };
 let gdDcSig = "", gdDcDrag = 0;
 function gdDecoRender(force) {
   const g = $("gardenOv"); if (!g || !GD) return; let L = $("gdDeco"); if (!L) { L = document.createElement("div"); L.id = "gdDeco"; g.insertBefore(L, $("gdGrid")); }
@@ -8434,7 +8434,7 @@ function gdDecoDrag(e, id) {
   e.addEventListener("pointermove", ev => { if (!mv) return; const g = $("gardenOv"), q = GD.dc[id]; q.x = Math.max(2, Math.min(98, Math.round((ox + (ev.clientX - sx) / g.clientWidth * 100) * 10) / 10)); q.y = Math.max(40, Math.min(92, Math.round((oy + (ev.clientY - sy) / g.clientHeight * 100) * 10) / 10)); e.style.left = q.x + "%"; e.style.top = q.y + "%"; e.style.width = Math.round(GD_DECO[id].w * gdDepth(q.y)) + "px"; });
   e.addEventListener("pointerup", () => { if (!mv) return; mv = 0; gdDcDrag = 0; const q = GD.dc[id]; if (!gdIn(q.x, q.y)) { q.x = ox; q.y = oy; chToast("Ponelo sobre el pasto 🌿"); } e.classList.remove("sel"); gdSave(); gdDecoRender(true); });
 }
-function gdDecoBlk(x, y) { if (!GD || !GD.dc) return false; const W = ($("gardenOv") || {}).clientWidth || 360; return Object.keys(GD.dc).some(id => { const d = GD_DECO[id], q = GD.dc[id]; if (!d) return false; const hw = (d.w * gdDepth(q.y) / 2 + 12) / W * 100; return Math.abs(x - q.x) < hw && y > q.y - 3 && y < q.y + 2; }); }
+function gdDecoBlk(x, y) { if (!GD || !GD.dc) return false; const W = ($("gardenOv") || {}).clientWidth || 360; return Object.keys(GD.dc).some(id => { const d = GD_DECO[id], q = GD.dc[id]; if (!d) return false; const hw = (d.w * gdDepth(q.y) / 2 + 12) / W * 100; const H = ($("gardenOv") || {}).clientHeight || 720, top = d.fh ? d.w * gdDepth(q.y) * d.ar * d.fh / H * 100 : 3; return Math.abs(x - q.x) < hw && y > q.y - top && y < q.y + 2; }); }
 function gdShopOpen() {
   const g = $("gardenOv"); if (!g) return; let b = $("gdShop"); if (!b) { b = document.createElement("div"); b.id = "gdShop"; g.appendChild(b);
     b.onclick = e => { const t = e.target.closest("button"); if (!t) return; const id = t.dataset.d; if (t.dataset.x) { b.hidden = true; return; } if (!id) return; const d = GD_DECO[id]; if (GD.dc[id] || (chestProfile.violet | 0) < d.cost) return;
