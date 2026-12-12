@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261212-0930";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261212-0930";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261212-1100";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261212-1100";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3729,7 +3729,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .gd-fl{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #7dffb0;white-space:nowrap;pointer-events:none;animation:gdFl 1.4s ease-out forwards;z-index:9}
 @keyframes gdFl{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
 #gdPet{position:absolute;left:50%;top:80%;width:120px;height:120px;margin:-120px 0 0 -60px;z-index:3;pointer-events:none;transition-property:left,top;transition-timing-function:linear}
-#gdPet canvas{pointer-events:none}
+#gdPet canvas{pointer-events:none;transform:translateY(20px)}#gdPet{transform-origin:50% 100%;transition-property:left,top,transform!important}
 .gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6}
 .gd-seed{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif;line-height:1.15}
 .gd-seed img{height:34px;width:auto;max-width:90%;object-fit:contain}
@@ -3746,7 +3746,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #gdUpP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,360px);z-index:9;background:#150c5c;border:2px solid #d4b062;border-radius:16px;padding:14px;color:#fff;font:700 13px system-ui,sans-serif}#gdUpP[hidden]{display:none}#gdUpP h3{margin:0 0 8px;font:900 16px system-ui;color:#ffe7a0}#gdUpP .up{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px;border-radius:12px;background:#1f1478}#gdUpP .up span{flex:1}#gdUpP button{min-height:38px;padding:0 12px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui}#gdUpP button:disabled{opacity:.45;border-color:#777}
 #gdAmb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.gd-bf{position:absolute;font-size:20px;line-height:1;transition:left 4.5s ease-in-out,top 4.5s ease-in-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.gd-bf span{display:block;animation:gdFlap .28s ease-in-out infinite alternate}@keyframes gdFlap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}.gd-ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 3px #ffe15a,0 0 16px 6px rgba(255,225,90,.35);transition:left 7s ease-in-out,top 7s ease-in-out;animation:gdBlink 1.8s ease-in-out infinite alternate}@keyframes gdBlink{from{opacity:.25}to{opacity:1}}
 #gdVis{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.gd-vis,.gd-tr,.gd-star{position:absolute;pointer-events:auto;padding:8px;font-size:30px;line-height:1;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent}.gd-vis{}.gd-vis span,.gd-tr span,.gd-star span{display:block}.gd-vis span{animation:gdHopV .45s ease-in-out infinite alternate}@keyframes gdHopV{to{transform:translateY(-9px)}}.gd-tr span{animation:gdBob .9s ease-in-out infinite}.gd-star{transition:left 6s linear,top 6s linear;font-size:32px}.gd-vis img,.gd-tr img,.gd-star img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none}.gd-star span{animation:gdWob 1s ease-in-out infinite alternate}@keyframes gdWob{to{transform:translateY(-6px) rotate(8deg)}}@keyframes gdSpin{to{transform:rotate(360deg)}}
-.gd-vis{transition-property:left,top;transition-timing-function:linear}.gd-vis .gv-b{display:block;transform-origin:50% 100%}.gd-vis .gv-sh{position:absolute;left:50%;bottom:6px;width:60%;height:8px;margin-left:-30%;border-radius:50%;background:rgba(0,0,0,.32);filter:blur(2px)}.gd-vis span{animation:none}
+.gd-vis{transition-property:left,top;transition-timing-function:linear;transform-origin:50% 100%}.gd-vis .gv-b{display:block;transform-origin:50% 100%}.gd-vis .gv-sh{position:absolute;left:50%;bottom:6px;width:60%;height:8px;margin-left:-30%;border-radius:50%;background:rgba(0,0,0,.32);filter:blur(2px)}.gd-vis span{animation:none}
 .gd-vis.idle .gv-b{animation:gvBreath 1.6s ease-in-out infinite}.gd-vis.idle .gv-bird{animation:gvPeck .9s ease-in-out infinite}.gd-vis.idle .gv-bee{animation:gvHover .5s ease-in-out infinite alternate}
 .gd-vis.mv .gv-rabbit{animation:gvRab .7s ease-in-out infinite}.gd-vis.mv .gv-bird{animation:gvBird .28s ease-in-out infinite}.gd-vis.mv .gv-squirrel{animation:gvSq .5s ease-in-out infinite}.gd-vis.mv .gv-hedge,.gd-vis.mv .gv-gnome{animation:gvWad .55s ease-in-out infinite alternate}.gd-vis.mv .gv-lady{animation:gvCr .6s ease-in-out infinite alternate}.gd-vis.mv .gv-bee{animation:gvBee .9s ease-in-out infinite}
 @keyframes gvBreath{50%{transform:scale(1.03,.97)}}@keyframes gvPeck{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(14deg) translateY(2px)}85%{transform:rotate(-2deg)}}@keyframes gvHover{to{transform:translateY(-6px) rotate(-4deg)}}
@@ -6005,7 +6005,7 @@ function tetraRigBuild(g, s, T) {
       else if (md === "look") { hdX = -0.4; spB = -0.12; axL = 0.1; axR = 0.1; }
       else if (md === "build") { axL = -1.0 + Math.sin(t * 3) * 0.4; axR = -1.0 - Math.sin(t * 3) * 0.4; hdX = 0.25; spB = 0.15; }
       else if (md === "ride") { axL = -0.4; axR = -0.4; azL = 0.9; azR = -0.9; rollZ = Math.sin(t * 2.6) * 0.1; slideX = Math.sin(t * 1.6) * 0.35; bobY = Math.abs(Math.sin(t * 3.2)) * 0.05; kneeB = 0.5; }
-      const swA = [0.55, 0.55, 0.7, 0.75][tetraStage().id], thL = -sw * swA * walkK - sitK * 1.35 - slpK * (0.6 + Math.sin(t * 0.9) * 0.02) - jm * 0.9, thR = sw * swA * walkK - sitK * 1.35 - slpK * (1.05 + Math.sin(t * 1.4) * 0.025) - jm * 0.9, knL = Math.max(0, cL) * 0.8 * walkK + sitK * 1.3 + slpK * 0.75 + jm * 0.9, knR = Math.max(0, cR) * 0.8 * walkK + sitK * 1.3 + slpK * 1.3 + jm * 0.9;
+      const wkk = ud.wk || 1, swA = [0.55, 0.55, 0.7, 0.75][tetraStage().id] * wkk, thL = -sw * swA * walkK - sitK * 1.35 - slpK * (0.6 + Math.sin(t * 0.9) * 0.02) - jm * 0.9, thR = sw * swA * walkK - sitK * 1.35 - slpK * (1.05 + Math.sin(t * 1.4) * 0.025) - jm * 0.9, knL = Math.max(0, cL) * 0.8 * wkk * walkK + sitK * 1.3 + slpK * 0.75 + jm * 0.9, knR = Math.max(0, cR) * 0.8 * wkk * walkK + sitK * 1.3 + slpK * 1.3 + jm * 0.9;
       rotW(BL("LeftUpLeg"), thL - kneeB * 0.5, 0, 0); rotW(BL("RightUpLeg"), thR - kneeB * 0.5, 0, 0); rotW(BL("LeftLeg"), knL + kneeB, 0, 0); rotW(BL("RightLeg"), knR + kneeB, 0, 0);
       rotW(BL("LeftFoot"), -(thL + knL) * 0.9, 0, 0); rotW(BL("RightFoot"), -(thR + knR) * 0.9, 0, 0);
             rotW(BL("LeftArm"), axL, 0, azL + ARM_AZ); rotW(BL("RightArm"), axR, 0, azR - ARM_AZ);
@@ -8266,7 +8266,7 @@ function hmTap(kind) {   // tocar muebles: la habitación responde
 function hogarOpen() { try { gdBadge(); } catch (e) { }
   hmBuild(); const h = $("hogar"); h.hidden = false; try { const b = $("hmStg"); if (b) { b.onclick = hmStageCycle; b.textContent = "👁 Etapa: real"; } } catch (e) { } document.body.classList.add("inhome"); try { audio.menuStop(); } catch (e) { } try { hmAmb.start(); } catch (e) { } hmApply(); plCatchUp(); hmPanel(); hmZloop();
   const pet = $("hmPet"), s = hmSize(); pet.style.width = s + "px"; pet.style.height = s + "px"; hmFeet(); pet.style.transitionDuration = "0s"; const _sl = plMoodKey() === "sleep" || PL.sick; hmX = _sl ? hmBedX() : 50; hmD = _sl ? hmBedD() : 0.3; if (_sl) { pet.style.translate = "0 -" + HM_SLH() + "cqw"; pet._up = HM_SLH(); pet.style.zIndex = "6"; } else { pet.style.translate = ""; pet._up = 0; } hmBusy = 0; pet.style.left = hmX + "%"; pet.style.setProperty("--d", String(hmD)); pet.style.setProperty("--s", (1 - hmD * 0.2).toFixed(2));
-  setTimeout(() => { try { if (p3mount($("hmPetC"), "tetra", s)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } plApply(); hmThink(); } catch (e) { console.warn(e); } }, 60);
+  setTimeout(() => { try { if (p3mount($("hmPetC"), "tetra", s)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "", wk: 0.42 }); P0 = $("gdPet"); P0.style.transform = "scale(" + gdDepth(parseFloat(P0.style.top) || 80) + ")"; } plApply(); hmThink(); } catch (e) { console.warn(e); } }, 60);
   clearInterval(hmT); hmT = setInterval(() => { try { const go = $("gardenOv"); if (go && !go.hidden) return; hmThink(); hmPanel(); hmApply(); } catch (e) { } }, 5500);
   setTimeout(() => { try { if (plGiftAvail() && plMoodKey() !== "sleep") { hmGo(46, () => { plBubble("¡Encontré algo para vos! 🎁", 3, 3800); hmMode("play", 3500); }, 0.15); } else { const k = plMoodKey(); plSay(k === "sleep" ? "sleepy" : PL.sat < 25 ? "hungry" : "greet0", 2, 3000); } } catch (e) { } }, 900);
 }
@@ -8304,6 +8304,8 @@ function gdPetWater(i) {
   const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (c) { const e = document.createElement("div"); e.className = "gd-drop"; e.textContent = "💦"; c.appendChild(e); setTimeout(() => e.remove(), 900); }
   try { audio.gdWater(); } catch (e) { } gdFl(i, "🐾 ¡regó!"); try { plBubble("¡Yo te ayudo a regar! 💧", 1, 2200); } catch (e) { } gdRender();
 }
+const gdDepth = y => +(0.8 + 0.4 * Math.max(0, Math.min(1, (y - 62) / 26))).toFixed(3);
+let P0;
 function gdWalk() {
   clearTimeout(gdWt); const g = $("gardenOv"), P = $("gdPet"); if (!g || g.hidden || !P) return; const W = g.clientWidth, H = g.clientHeight, u = hmUD();
   const x0 = parseFloat(P.style.left) || 50, y0 = parseFloat(P.style.top) || 80, ymin = GD_YMIN, ymax = Math.max(70, (H - 100) / H * 100); let x1 = x0, y1 = y0, wi = -1; for (let k = 0; k < 30; k++) { const tx = 8 + Math.random() * 84, ty = ymin + Math.random() * (ymax - ymin); if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; break; } }
@@ -8312,7 +8314,7 @@ function gdWalk() {
     if (tg) { const r = tg.getBoundingClientRect(), gr = g.getBoundingClientRect(), tx = Math.max(8, Math.min(92, (r.left + r.width / 2 - gr.left) / W * 100)), ty = Math.max(ymin, Math.min(ymax, (r.bottom - gr.top) / H * 100 + 2)); if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; hop = true; } } }
   if (GD && !gdEdit && Date.now() - gdPetW > 40e3) { const c = GD.p.map((x, i) => x && i < GD.u && gdProg(x) < 1 && Date.now() - x.wa > GD_WCD ? i : -1).filter(i => i >= 0); if (c.length) { wi = c[(Math.random() * c.length) | 0]; const q = GDE.pos[wi]; const ty = Math.min(ymax, q.y + 13.67 * q.s + 4), tx = q.x + 45 * q.s / 2; if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; } else wi = -1; } }
   const dx = (x1 - x0) / 100 * W, dy = (y1 - y0) / 100 * H, dist = Math.hypot(dx, dy), sp = 55 * [1, 1, 1.5, 2][Math.max(0, Math.min(3, tetraStage().id))], dur = Math.max(0.8, dist / sp);
-  P.style.transitionDuration = dur + "s"; P.style.left = x1 + "%"; P.style.top = y1 + "%"; P.style.zIndex = y1 > 60 ? 3 : 1;
+  P.style.transitionDuration = dur + "s"; P.style.left = x1 + "%"; P.style.top = y1 + "%"; P.style.transform = "scale(" + gdDepth(y1) + ")"; P.style.zIndex = y1 > 60 ? 3 : 1;
   try { u.walk = 1; u.mode = ""; const an = Math.atan2(dx, -dy), aa = Math.abs(an), sg = an < 0 ? -1 : 1; u.yaw = sg * (aa <= Math.PI / 2 ? aa * 0.73 : 1.15 + (aa - Math.PI / 2) / (Math.PI / 2) * (Math.PI - 1.15)); } catch (e) { }
   gdWt = setTimeout(() => { try { const v = hmUD(); v.walk = 0; v.yaw = 0; } catch (e) { } if (wi >= 0) gdPetWater(wi); else if (pw >= 0) gdPetClean(pw); else if (hop) gdHop(); gdWt = setTimeout(gdWalk, 1500 + Math.random() * 3500); }, dur * 1000 + 30);
 }
@@ -8374,7 +8376,7 @@ function gdSpawn() {
   const n = V.children.length; if (n >= 2) return; const bg = gdBg(), night = ["dusk", "night", "predawn"].includes(bg), roll = Math.random();
   if (roll < 0.6) { const d = Math.random() < 0.1 ? GD_GNOME : GD_VIS[(Math.random() * GD_VIS.length) | 0], e = document.createElement("div"), fromL = Math.random() < 0.5, rk = d.i === "bird" && Math.random() < 0.5 ? "bluebird" : d.i, fly = d.i === "bee", y0 = fly ? 40 + Math.random() * 25 : 64 + Math.random() * 22, SP = { bee: .08, bird: .1, rabbit: .075, squirrel: .065, lady: .2, hedge: .15, gnome: .13 }[d.i] || .12;
     e.className = "gd-vis"; e.innerHTML = "<i class=\"gv-sh\"></i><span class=\"gv-b gv-" + d.i + "\">" + gdRigHTML(rk) + "</span>"; e.style.top = y0 + "%"; e.style.left = (fromL ? -8 : 108) + "%";
-    let x = fromL ? -8 : 108, done = 0, gone = 0; const face = nx => { e.style.transform = "translate(-50%,-100%)" + (nx > x ? " scaleX(-1)" : ""); };
+    let x = fromL ? -8 : 108, done = 0, gone = 0; const face = nx => { e.style.transform = "translate(-50%,-100%) scale(" + gdDepth(fly ? 64 : y0) + ")" + (nx > x ? " scaleX(-1)" : ""); };
     const go = (nx, ny, cb) => { if (!e.parentNode) return; const dist = Math.abs(nx - x) + Math.abs(ny - y0) * .3, dur = Math.max(1.2, dist * SP); face(nx); e.style.transitionDuration = dur + "s"; e.classList.add("mv"); x = nx; requestAnimationFrame(() => requestAnimationFrame(() => { e.style.left = nx + "%"; if (ny != null) e.style.top = ny + "%"; })); setTimeout(() => { e.classList.remove("mv"); cb && cb(); }, dur * 1000 + 50); };
     V.appendChild(e);
     const leave = () => { if (done || !e.parentNode) return; go(x > 50 ? 108 : -8, null, () => e.remove()); };
