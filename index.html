@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2300";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-2300";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2340";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-2340";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8226,7 +8226,7 @@ const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho rel
   rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, h: 74, img: "g_rose_", rw: "🟣 +10 · 💎 +1", rew: m => { const gm = m > 1 ? 2 : 1; chestProfile.gems += gm; chestProfile.violet += 10 * m; return "+" + gm + " 💎 · +" + 10 * m + " 🟣"; } }
 };
 const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
-const GD_FIXED = {"pos":[{"x":-0.9,"y":71.8,"s":0.5},{"x":78.7,"y":72.7,"s":0.5},{"x":-0.9,"y":65.7,"s":0.5},{"x":78.8,"y":67,"s":0.5},{"x":-0.8,"y":59.9,"s":0.5},{"x":78.5,"y":60.8,"s":0.5}],"pet":1.3};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
+const GD_FIXED = {"pos":[{"x":75.5,"y":77.8,"s":0.55},{"x":39.2,"y":52,"s":0.75},{"x":1.2,"y":64.1,"s":0.55},{"x":8.1,"y":55.1,"s":0.6},{"x":74,"y":67.3,"s":0.55},{"x":74.7,"y":56,"s":0.55,"r":5}],"pet":1.2,"plant":{"hongo":{"s":1.05,"x":0,"y":22},"rosa":{"s":1.6,"x":0,"y":22},"tomate":{"s":1.2,"x":4,"y":22},"zanahoria":{"s":1.05,"x":2,"y":20},"girasol":{"s":1.05,"x":0,"y":22}}};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
 const GD_EK = "handtrix-gardenedit-v1";
 function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
 let GDE = null, gdEdit = false, gdSelI = -1;
