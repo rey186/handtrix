@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1815";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-1815";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-1840";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-1840";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3744,6 +3744,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .gd-ed{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px;z-index:7}.gd-ed button{min-height:38px;padding:0 10px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui,sans-serif}.gd-ed[hidden]{display:none}
 .gd-cell.gold .gd-pl{filter:drop-shadow(0 0 6px #ffd23d) drop-shadow(0 0 16px #ffb300) saturate(1.35) brightness(1.1)}.gd-cell.locked .gd-soil{filter:grayscale(.85) brightness(.55)}.gd-lock{position:absolute;left:0;right:0;top:30%;text-align:center;font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none}
 #gdUpP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,360px);z-index:9;background:#150c5c;border:2px solid #d4b062;border-radius:16px;padding:14px;color:#fff;font:700 13px system-ui,sans-serif}#gdUpP[hidden]{display:none}#gdUpP h3{margin:0 0 8px;font:900 16px system-ui;color:#ffe7a0}#gdUpP .up{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px;border-radius:12px;background:#1f1478}#gdUpP .up span{flex:1}#gdUpP button{min-height:38px;padding:0 12px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui}#gdUpP button:disabled{opacity:.45;border-color:#777}
+#gdAmb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.gd-bf{position:absolute;font-size:20px;line-height:1;transition:left 4.5s ease-in-out,top 4.5s ease-in-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.gd-bf span{display:block;animation:gdFlap .28s ease-in-out infinite alternate}@keyframes gdFlap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}.gd-ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 3px #ffe15a,0 0 16px 6px rgba(255,225,90,.35);transition:left 7s ease-in-out,top 7s ease-in-out;animation:gdBlink 1.8s ease-in-out infinite alternate}@keyframes gdBlink{from{opacity:.25}to{opacity:1}}
 .hm-top #hmGarden.gdrdy{animation:gdRdy 1s ease-in-out infinite;border-color:#7dffb0}@keyframes gdRdy{50%{transform:scale(1.12)}}
 .hm-top #hmGarden{padding:0 10px;font-size:18px}
 </style>
@@ -8276,11 +8277,17 @@ function gdRipeN() { try { if (!GD) gdLoad(); return GD.p.filter((x, i) => x && 
 function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(); b.textContent = n ? "🌱 " + n : "🌱"; b.classList.toggle("gdrdy", n > 0); }
 setInterval(gdBadge, 6000);
 function gdBg() { if (hmRainOn()) return "rain"; const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 16 ? "day" : h >= 16 && h < 18 ? "late" : h >= 18 && h < 20 ? "sunset" : h >= 20 && h < 22 ? "dusk" : h >= 2 && h < 5 ? "predawn" : "night"; }
-let gdBgCur = "";
+let gdBgCur = "", gdAmbT = 0;
+function gdAmbSet(bg) {
+  const A = $("gdAmb"); if (!A) return; A.innerHTML = ""; const day = ["dawn", "day", "late", "sunset"].includes(bg), night = ["dusk", "night", "predawn"].includes(bg); if (!day && !night) return;
+  const n = day ? (bg === "day" ? 5 : 3) : (bg === "predawn" ? 8 : 12);
+  for (let i = 0; i < n; i++) { const e = document.createElement("div"); if (day) { e.className = "gd-bf"; e.innerHTML = "<span>🦋</span>"; e.style.filter = "hue-rotate(" + ((Math.random() * 360) | 0) + "deg) drop-shadow(0 2px 2px rgba(0,0,0,.35))"; } else { e.className = "gd-ff"; e.style.animationDelay = (-Math.random() * 2) + "s"; } e.style.left = (5 + Math.random() * 90) + "%"; e.style.top = (night ? 30 + Math.random() * 55 : 38 + Math.random() * 45) + "%"; A.appendChild(e); }
+}
+function gdAmbMove() { const A = $("gdAmb"); if (!A) return; [...A.children].forEach(e => { const f = e.className === "gd-ff"; if (!f && Math.random() < 0.3) return; e.style.left = (4 + Math.random() * 92) + "%"; e.style.top = (f ? 30 + Math.random() * 56 : 36 + Math.random() * 48) + "%"; }); }
 function gdFl(i, txt) { const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (!c) return; const e = document.createElement("div"); e.className = "gd-fl"; e.textContent = txt; c.appendChild(e); setTimeout(() => e.remove(), 1500); }
 function gdRender() {
   const g = $("gardenOv"); if (!g || g.hidden) return; const bg = gdBg();
-  if (bg !== gdBgCur) { const url = 'url(./garden_bg_' + bg + '.webp)'; if (gdBgCur && !g.hidden) { const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s;background:" + url + " center/cover no-repeat;pointer-events:none"; g.insertBefore(f, g.firstChild); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1)); setTimeout(() => { g.style.backgroundImage = url; f.remove(); }, 1700); } else g.style.backgroundImage = url; gdBgCur = bg; }
+  if (bg !== gdBgCur) { const url = 'url(./garden_bg_' + bg + '.webp)'; if (gdBgCur && !g.hidden) { const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s;background:" + url + " center/cover no-repeat;pointer-events:none"; g.insertBefore(f, g.firstChild); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1)); setTimeout(() => { g.style.backgroundImage = url; f.remove(); }, 1700); } else g.style.backgroundImage = url; gdBgCur = bg; gdAmbSet(bg); }
   const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
   $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
   const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
@@ -8342,7 +8349,7 @@ function gdUpRender() {
 }
 function gardenBuild() {
   if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
-  g.innerHTML = '<div class="gd-rain" hidden></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button class="own" data-a="s-">▢ −</button><button class="own" data-a="s+">▢ ＋</button><button class="own" data-a="all-">Todas −</button><button class="own" data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
+  g.innerHTML = '<div class="gd-rain" hidden></div><div id="gdAmb"></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button class="own" data-a="s-">▢ −</button><button class="own" data-a="s+">▢ ＋</button><button class="own" data-a="all-">Todas −</button><button class="own" data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
     '<div id="gdUpP" hidden></div><div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
     '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
     '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
@@ -8353,10 +8360,10 @@ function gardenBuild() {
 function gardenOpen() {
   gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdBadge(); gdEdLoad(); gdRender(); gdLay(); try { $("gdUpP").hidden = true; } catch (e) { } try { $("gdEditB").hidden = false; document.querySelectorAll("#gdEd .own").forEach(b => b.hidden = !gdOwner()); } catch (e) { } gdEdit = false; gdEdBar();
   $("gdHint").textContent = "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
-  clearInterval(gdT); gdT = setInterval(gdRender, 1000);
+  clearInterval(gdT); gdT = setInterval(gdRender, 1000); clearInterval(gdAmbT); gdAmbT = setInterval(gdAmbMove, 4500); gdAmbMove();
   setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } gdWt = setTimeout(gdWalk, 1200); } catch (e) { console.warn(e); } }, 80);
 }
-function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); clearTimeout(gdWt); try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
+function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); clearInterval(gdAmbT); clearTimeout(gdWt); try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
 let hmTab = "m";
 const HM_STN = ["Cachorro", "Joven", "Guardián", "Legendario"];   // perks de Hogar: algunos objetos se desbloquean al evolucionar
 [["sofa", 1], ["tent", 1], ["mirror", 1], ["mbox", 2], ["wshelf", 2], ["skate", 2], ["rocket", 3], ["lights", 3]].forEach(([k, n]) => { HM_EX[k].st = n; });
