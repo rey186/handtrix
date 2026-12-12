@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261212-2000";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261212-2000";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261212-2100";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261212-2100";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8418,7 +8418,7 @@ function gdBookDragInit(b) {
   b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
 }
 
-const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 36, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 70, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 50, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 96, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" } };
+const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 66, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 92, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 76, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 126, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" } };
 let gdDcSig = "", gdDcDrag = 0;
 function gdDecoRender(force) {
   const g = $("gardenOv"); if (!g || !GD) return; let L = $("gdDeco"); if (!L) { L = document.createElement("div"); L.id = "gdDeco"; g.insertBefore(L, $("gdGrid")); }
@@ -8438,7 +8438,7 @@ function gdDecoBlk(x, y) { if (!GD || !GD.dc) return false; const W = ($("garden
 function gdShopOpen() {
   const g = $("gardenOv"); if (!g) return; let b = $("gdShop"); if (!b) { b = document.createElement("div"); b.id = "gdShop"; g.appendChild(b);
     b.onclick = e => { const t = e.target.closest("button"); if (!t) return; const id = t.dataset.d; if (t.dataset.x) { b.hidden = true; return; } if (!id) return; const d = GD_DECO[id]; if (GD.dc[id] || (chestProfile.violet | 0) < d.cost) return;
-      let pos = null; for (let k = 0; k < 40 && !pos; k++) { const yr = gdYr(), x = 6 + Math.random() * 88, y = yr[0] + 2 + Math.random() * (yr[1] - yr[0] - 3); if (gdIn(x, y) && !gdBlk(x, y) && !gdDecoBlk(x, y)) pos = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }; } if (!pos) { const c = gdInP(); pos = { x: c[0], y: c[1] }; }
+      let pos = null; for (let k = 0; k < 120 && !pos; k++) { const yr = gdYr(), x = 6 + Math.random() * 88, y = yr[0] + 2 + Math.random() * (yr[1] - yr[0] - 3); if (gdIn(x, y) && !gdBlk(x, y) && !gdDecoBlk(x, y) && !Object.values(GD.dc).some(o => Math.abs(o.x - x) < 20 && Math.abs(o.y - y) < 8)) pos = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }; } if (!pos) { const c = gdInP(); pos = { x: c[0], y: c[1] }; }
       chestProfile.violet -= d.cost; saveChestProfile(); GD.dc[id] = pos; gdSave(); try { audio.chest && audio.chest(); } catch (x) { } chToast(d.ic + " ¡" + d.n + " colocado! Tocá ✎ para moverlo"); gdDecoRender(true); gdShopDraw(); }; }
   b.hidden = false; gdShopDraw();
 }
