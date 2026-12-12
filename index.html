@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2200";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-2200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2230";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-2230";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3719,9 +3719,9 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 @keyframes gdRipe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 .gd-cell.pop .gd-pl{animation:gdPop .5s ease-out}
 @keyframes gdPop{0%{transform:translateX(-50%) scale(.3)}70%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
-.gd-bar{position:absolute;left:18%;right:18%;bottom:6%;height:7px;border-radius:5px;background:rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.gd-bar{position:absolute;left:24%;right:24%;bottom:13%;height:7px;border-radius:5px;background:rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.35)}
 .gd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dffb0,#38e8ff);transition:width .8s linear}
-.gd-badge{position:absolute;right:6%;top:6%;font-size:22px;filter:drop-shadow(0 2px 3px #000);pointer-events:none}
+.gd-badge{position:absolute;right:14%;top:-2%;font-size:22px;filter:drop-shadow(0 2px 3px #000);pointer-events:none}
 .gd-cell.ripe .gd-badge{animation:gdBob .9s ease-in-out infinite}
 @keyframes gdBob{50%{transform:translateY(-5px)}}
 .gd-drop{position:absolute;left:50%;top:-10%;font-size:26px;pointer-events:none;animation:gdDrop .8s ease-in forwards}
@@ -8290,7 +8290,7 @@ function gdRender() {
   if (bg !== gdBgCur) { const url = 'url(./garden_bg_' + bg + '.webp)'; if (gdBgCur && !g.hidden) { const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s;background:" + url + " center/cover no-repeat;pointer-events:none"; g.insertBefore(f, g.firstChild); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1)); setTimeout(() => { g.style.backgroundImage = url; f.remove(); }, 1700); } else g.style.backgroundImage = url; gdBgCur = bg; gdAmbSet(bg); }
   const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
   $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
-  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<div class="gd-wrap"><img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden></div><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
+  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<div class="gd-wrap"><img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
   const now = Date.now();
   GD.p.forEach((pl, i) => {
     const c = grid.children[i], im = c.querySelector(".gd-pl"), br = c.querySelector(".gd-bar"), bd = c.querySelector(".gd-badge"), lk = c.querySelector(".gd-lock");
