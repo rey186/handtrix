@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261212-0110";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261212-0110";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261212-0200";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261212-0200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3747,6 +3747,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 #gdAmb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.gd-bf{position:absolute;font-size:20px;line-height:1;transition:left 4.5s ease-in-out,top 4.5s ease-in-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.gd-bf span{display:block;animation:gdFlap .28s ease-in-out infinite alternate}@keyframes gdFlap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}.gd-ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 3px #ffe15a,0 0 16px 6px rgba(255,225,90,.35);transition:left 7s ease-in-out,top 7s ease-in-out;animation:gdBlink 1.8s ease-in-out infinite alternate}@keyframes gdBlink{from{opacity:.25}to{opacity:1}}
 #gdVis{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.gd-vis,.gd-tr,.gd-star{position:absolute;pointer-events:auto;padding:8px;font-size:30px;line-height:1;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent}.gd-vis{transition:left 5s linear}.gd-vis span,.gd-tr span,.gd-star span{display:block}.gd-vis span{animation:gdHopV .45s ease-in-out infinite alternate}@keyframes gdHopV{to{transform:translateY(-9px)}}.gd-tr span{animation:gdBob .9s ease-in-out infinite}.gd-star{transition:left 6s linear,top 6s linear;font-size:32px}.gd-vis img,.gd-tr img,.gd-star img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none}.gd-star span{animation:gdWob 1s ease-in-out infinite alternate}@keyframes gdWob{to{transform:translateY(-6px) rotate(8deg)}}@keyframes gdSpin{to{transform:rotate(360deg)}}
 .gd-cell .gd-pl{filter:hue-rotate(var(--vh,0deg)) drop-shadow(0 3px 4px rgba(0,0,0,.4))}.gd-cell.gold .gd-pl{filter:hue-rotate(var(--vh,0deg)) drop-shadow(0 0 6px #ffd23d) drop-shadow(0 0 16px #ffb300) saturate(1.35) brightness(1.1)}.gd-cell.ripe.rb .gd-pl{animation:gdRipe 1.6s ease-in-out infinite,gdRb 4s linear infinite}@keyframes gdRb{to{filter:hue-rotate(360deg) drop-shadow(0 3px 4px rgba(0,0,0,.4))}}#gdUpP{max-height:82vh;overflow:auto}#gdUpP .al{display:grid;grid-template-columns:1fr auto auto auto;gap:4px 8px;align-items:center;font-size:12px}
+.gd-pest{position:absolute;right:10%;bottom:30%;width:26%;height:auto;pointer-events:none;z-index:3;animation:gdWig .5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}@keyframes gdWig{to{transform:translateY(-3px) rotate(-6deg)}}#gdOrd{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 88px);text-align:center;z-index:4;pointer-events:none}#gdOrd[hidden]{display:none}#gdOrd span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(80,30,120,.82);border:1px solid #d4b062;color:#fff;font:800 12px system-ui,sans-serif}
 .hm-top #hmGarden.gdrdy{animation:gdRdy 1s ease-in-out infinite;border-color:#7dffb0}@keyframes gdRdy{50%{transform:scale(1.12)}}
 .hm-top #hmGarden{padding:0 10px;font-size:18px}
 </style>
@@ -4943,6 +4944,12 @@ const audio = (() => {
       if (!ctx || !on) return; try { if (ctx.state !== "running") ctx.resume(); } catch (_) { } const t = T0();
       [60, 67, 72, 76, 79, 84].forEach((m, i) => { bell(hz(m + 12), t + i * .035, .95, .13, (i - 2.5) * .22); pluck(hz(m), t + i * .035, .5, .06, (i - 2.5) * .15, "triangle"); });
       thud(t, 220, 38, .5, .4); hiss(t, .55, .12, 800, 11000, .7, 0); pluck(hz(36), t, .7, .16, 0, "sawtooth");
+    },
+    gdSnd(kind) {
+      if (!ctx || !on || !sfxBus) return; const t = T0(), tone = (f0, f1, at, dur, vol) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f0, at); o.frequency.exponentialRampToValueAtTime(f1, at + dur); g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + .01); g.gain.exponentialRampToValueAtTime(.0001, at + dur); o.connect(g); g.connect(sfxBus); o.start(at); o.stop(at + dur + .02); };
+      if (kind === "cricket") { const f = 4300 + Math.random() * 500; for (let i = 0; i < 4; i++) tone(f, f * 1.02, t + i * .085, .05, .022); }
+      else if (kind === "bird") { const f = 2300 + Math.random() * 900, n = 2 + ((Math.random() * 3) | 0); for (let i = 0; i < n; i++) tone(f, f * (1.25 + Math.random() * .4), t + i * .16, .12, .03); }
+      else if (kind === "rain") hiss(t, 1.4, .035, 3500, 7500, 1, 0);
     },
     gdWater() { if (!ctx || !on) return; const t = T0(); hiss(t, .4, .09, 7000, 2500, 1, 0); bell(hz(84), t + .06, .25, .06, 0); bell(hz(88), t + .16, .22, .05, 0); },
     gdPlant() { if (!ctx || !on) return; const t = T0(); thud(t, 220, 70, .14, .28); bell(hz(79), t + .05, .3, .09, 0); },
@@ -8251,18 +8258,19 @@ function gdPetWater(i) {
 function gdWalk() {
   clearTimeout(gdWt); const g = $("gardenOv"), P = $("gdPet"); if (!g || g.hidden || !P) return; const W = g.clientWidth, H = g.clientHeight, u = hmUD();
   const x0 = parseFloat(P.style.left) || 50, y0 = parseFloat(P.style.top) || 80, ymin = GD_YMIN, ymax = Math.max(70, (H - 100) / H * 100); let x1 = x0, y1 = y0, wi = -1; for (let k = 0; k < 30; k++) { const tx = 8 + Math.random() * 84, ty = ymin + Math.random() * (ymax - ymin); if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; break; } }
+  let pw = -1; if (GD && !gdEdit && wi < 0) { const pi = GD.p.findIndex((x, i) => x && x.pe && i < GD.u); if (pi >= 0 && Math.random() < 0.6) { const q = GDE.pos[pi], ty = Math.min(ymax, q.y + 13.67 * q.s + 4), tx = q.x + 45 * q.s / 2; if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; pw = pi; } } }
   let hop = false; { const vs = [...document.querySelectorAll("#gdVis .gd-vis,#gdVis .gd-tr")], bf = [...document.querySelectorAll("#gdAmb .gd-bf")], rr = Math.random(), tg = vs.length && rr < 0.8 ? vs[(Math.random() * vs.length) | 0] : bf.length && rr < 0.3 ? bf[(Math.random() * bf.length) | 0] : null;
     if (tg) { const r = tg.getBoundingClientRect(), gr = g.getBoundingClientRect(), tx = Math.max(8, Math.min(92, (r.left + r.width / 2 - gr.left) / W * 100)), ty = Math.max(ymin, Math.min(ymax, (r.bottom - gr.top) / H * 100 + 2)); if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; hop = true; } } }
   if (GD && !gdEdit && Date.now() - gdPetW > 40e3) { const c = GD.p.map((x, i) => x && i < GD.u && gdProg(x) < 1 && Date.now() - x.wa > GD_WCD ? i : -1).filter(i => i >= 0); if (c.length) { wi = c[(Math.random() * c.length) | 0]; const q = GDE.pos[wi]; const ty = Math.min(ymax, q.y + 13.67 * q.s + 4), tx = q.x + 45 * q.s / 2; if (!gdBlk(tx, ty) && gdPathOk(x0, y0, tx, ty)) { x1 = tx; y1 = ty; } else wi = -1; } }
   const dx = (x1 - x0) / 100 * W, dy = (y1 - y0) / 100 * H, dist = Math.hypot(dx, dy), sp = 55 * [1, 1, 1.5, 2][Math.max(0, Math.min(3, tetraStage().id))], dur = Math.max(0.8, dist / sp);
   P.style.transitionDuration = dur + "s"; P.style.left = x1 + "%"; P.style.top = y1 + "%"; P.style.zIndex = y1 > 60 ? 3 : 1;
   try { u.walk = 1; u.mode = ""; const an = Math.atan2(dx, -dy), aa = Math.abs(an), sg = an < 0 ? -1 : 1; u.yaw = sg * (aa <= Math.PI / 2 ? aa * 0.73 : 1.15 + (aa - Math.PI / 2) / (Math.PI / 2) * (Math.PI - 1.15)); } catch (e) { }
-  gdWt = setTimeout(() => { try { const v = hmUD(); v.walk = 0; v.yaw = 0; } catch (e) { } if (wi >= 0) gdPetWater(wi); else if (hop) gdHop(); gdWt = setTimeout(gdWalk, 1500 + Math.random() * 3500); }, dur * 1000 + 30);
+  gdWt = setTimeout(() => { try { const v = hmUD(); v.walk = 0; v.yaw = 0; } catch (e) { } if (wi >= 0) gdPetWater(wi); else if (pw >= 0) gdPetClean(pw); else if (hop) gdHop(); gdWt = setTimeout(gdWalk, 1500 + Math.random() * 3500); }, dur * 1000 + 30);
 }
 let GD = null, gdSel = "zanahoria", gdT = 0, gdBuilt = false;
-function gdLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(GD_KEY) || "{}") || {}; } catch (e) { } GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0, g: x.g ? 1 : 0, v: x.v ? 1 : 0 } : null; }), u: Math.max(3, Math.min(GD_N, o.u | 0)), up: { f: Math.min(2, (o.up && o.up.f) | 0), w: Math.min(2, (o.up && o.up.w) | 0) }, st: o.st | 0, last: o.last || "", q: o.q && o.q.m ? o.q : null, al: o.al || {}, alr: o.alr || {}, vd: o.vd && o.vd.d ? o.vd : { d: "", n: 0 } }; GD.p.forEach((x, i) => { if (x && i + 1 > GD.u) GD.u = i + 1; }); }
+function gdLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(GD_KEY) || "{}") || {}; } catch (e) { } GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0, g: x.g ? 1 : 0, v: x.v ? 1 : 0, pe: +x.pe || 0, pl: +x.pl || 0 } : null; }), u: Math.max(3, Math.min(GD_N, o.u | 0)), up: { f: Math.min(2, (o.up && o.up.f) | 0), w: Math.min(2, (o.up && o.up.w) | 0) }, st: o.st | 0, last: o.last || "", q: o.q && o.q.m ? o.q : null, al: o.al || {}, alr: o.alr || {}, od: o.od && o.od.t ? o.od : null, odNext: +o.odNext || 0, vd: o.vd && o.vd.d ? o.vd : { d: "", n: 0 } }; GD.p.forEach((x, i) => { if (x && i + 1 > GD.u) GD.u = i + 1; }); }
 function gdSave() { try { localStorage.setItem(GD_KEY, JSON.stringify(GD)); } catch (e) { } }
-function gdProg(c) { if (!c) return 0; return Math.min(1, (Date.now() - c.at + c.w) / (GD_PLANTS[c.t].min * 60e3 * (1 - 0.15 * GD.up.f))); }
+function gdProg(c) { if (!c) return 0; return Math.max(0, Math.min(1, (Date.now() - c.at + c.w - (c.pl || 0) - (c.pe ? (Date.now() - c.pe) * 0.5 : 0)) / (GD_PLANTS[c.t].min * 60e3 * (1 - 0.15 * GD.up.f)))); }
 const GD_UNL = [0, 0, 0, 20, 60, 150], GD_UPF = [80, 200], GD_UPW = [100, 250], GD_WP = [0.12, 0.18, 0.25];
 const gdDay = d => new Date(d).toLocaleDateString("sv");
 function gdStreak() {
@@ -8283,6 +8291,13 @@ function gdAlbum(pl) {
   const a = GD.al[pl.t] = GD.al[pl.t] || { n: 0, g: 0, v: 0 }; a.n++; if (pl.g) a.g++; if (pl.v) a.v++;
   if (a.n && a.g && a.v && !GD.alr[pl.t]) { GD.alr[pl.t] = 1; chestProfile.violet += 30; chestProfile.gems += 1; saveChestProfile(); setTimeout(() => chToast("📖 ¡Álbum de " + GD_PLANTS[pl.t].n + " completo! +30 🟣 +1 💎"), 900); }
 }
+function gdPestEnd(pl) { if (pl && pl.pe) { pl.pl = (pl.pl || 0) + (Date.now() - pl.pe) * 0.5; pl.pe = 0; } }
+function gdPetClean(i) { const pl = GD && GD.p[i]; if (!pl || !pl.pe) return; gdPestEnd(pl); gdSave(); gdFl(i, "🐾 ¡espantó la oruga!"); gdRender(); }
+function gdOrd(t) { const o = GD.od; if (!o || o.t !== t) return; o.c++; if (o.c >= o.n) { chestProfile.violet += o.r; saveChestProfile(); GD.od = null; GD.odNext = Date.now() + 120000; setTimeout(() => chToast("🐾 ¡Gracias! Pedido cumplido: +" + o.r + " 🟣"), 700); gdHop(); } gdSave(); }
+function gdOrdTick() {
+  if (!GD) return; if (!GD.od && Date.now() >= (GD.odNext || 0)) { const k = Object.keys(GD_PLANTS), t = k[(Math.random() * k.length) | 0], n = 1 + ((Math.random() * (t === "zanahoria" ? 2 : 3)) | 0) + (t === "zanahoria" ? 1 : 0); GD.od = { t, n, c: 0, r: 10 + n * 7 }; gdSave(); try { plBubble("¡Quiero " + n + " " + GD_PLANTS[t].n.toLowerCase() + "! " + GD_PLANTS[t].ic, 1, 3000); } catch (e) { } }
+  const E = $("gdOrd"); if (!E) return; const o = GD.od; E.hidden = !o || gdEdit; if (o) E.innerHTML = "<span>🐾 Pide: " + GD_PLANTS[o.t].ic + " " + o.n + " (" + o.c + "/" + o.n + ") · 🟣 " + o.r + "</span>";
+}
 function gdHop() { try { const u = hmUD(); u.jmp = 1; u.hop = p3.t; } catch (e) { } }
 const GD_QN = { harvest: "Cosechá", water: "Regá", plant: "Plantá" }, GD_QU = { harvest: "plantas", water: "veces", plant: "semillas" };
 function gdRipeN() { try { if (!GD) gdLoad(); return GD.p.filter((x, i) => x && gdProg(x) >= 1).length; } catch (e) { return 0; } }
@@ -8290,6 +8305,8 @@ function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(
 setInterval(gdBadge, 6000);
 function gdBg() { if (hmRainOn()) return "rain"; const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 16 ? "day" : h >= 16 && h < 18 ? "late" : h >= 18 && h < 20 ? "sunset" : h >= 20 && h < 22 ? "dusk" : h >= 2 && h < 5 ? "predawn" : "night"; }
 let gdBgCur = "", gdAmbT = 0;
+let gdSndT = 0;
+function gdSndLoop() { clearInterval(gdSndT); gdSndT = setInterval(() => { try { const g = $("gardenOv"); if (!g || g.hidden) return; const b = gdBg(), r = Math.random(); if (b === "rain") audio.gdSnd("rain"); else if (["dusk", "night", "predawn"].includes(b)) { if (r < 0.7) audio.gdSnd("cricket"); } else if (r < 0.4) audio.gdSnd("bird"); } catch (e) { } }, 2600); }
 function gdAmbSet(bg) {
   const A = $("gdAmb"); if (!A) return; A.innerHTML = ""; const day = ["dawn", "day", "late", "sunset"].includes(bg), night = ["dusk", "night", "predawn"].includes(bg); if (!day && !night) return;
   const n = day ? (bg === "day" ? 5 : 3) : (bg === "predawn" ? 8 : 12);
@@ -8301,6 +8318,7 @@ function gdCap() { const t = gdDay(Date.now()); if (GD.vd.d !== t) GD.vd = { d: 
 function gdGive(v, el, extra) { const t = gdDay(Date.now()); if (GD.vd.d !== t) GD.vd = { d: t, n: 0 }; GD.vd.n++; chestProfile.violet += v; let m = "+" + v + " 🟣"; if (extra && Math.random() < 0.03) { chestProfile.gems += 1; m += " +1 💎 ¡raro!"; } saveChestProfile(); gdSave(); try { audio.gdWater(); } catch (e) { } const g = $("gardenOv"), r = el.getBoundingClientRect(), gr = g.getBoundingClientRect(), f = document.createElement("div"); f.className = "gd-fl"; f.style.cssText = "position:absolute;left:" + (r.left + r.width / 2 - gr.left) + "px;top:" + (r.top - gr.top) + "px;z-index:9"; f.textContent = m; g.appendChild(f); setTimeout(() => f.remove(), 1500); gdHop(); gdRender(); }
 function gdSpawn() {
   const g = $("gardenOv"), V = $("gdVis"); if (!g || g.hidden || !V || gdEdit || !GD || gdCap()) return;
+  if (!GD.p.some(x => x && x.pe) && Math.random() < 0.25) { const c = GD.p.map((x, i) => x && i < GD.u && gdProg(x) < 0.9 ? i : -1).filter(i => i >= 0); if (c.length) { const i = c[(Math.random() * c.length) | 0]; GD.p[i].pe = Date.now(); gdSave(); gdRender(); chToast("🐛 ¡Una oruga está comiendo una planta! Tocá la parcela"); return; } }
   const n = V.children.length; if (n >= 2) return; const bg = gdBg(), night = ["dusk", "night", "predawn"].includes(bg), roll = Math.random();
   if (roll < 0.6) { const d = Math.random() < 0.1 ? GD_GNOME : GD_VIS[(Math.random() * GD_VIS.length) | 0], e = document.createElement("div"), fromL = Math.random() < 0.5, y = 64 + Math.random() * 22;
     e.className = "gd-vis"; e.innerHTML = "<span><img alt=\"\" draggable=\"false\" src=\"./gv_" + d.i + ".webp\" style=\"width:" + d.w + "px\"></span>"; e.style.top = y + "%"; e.style.left = (fromL ? -8 : 108) + "%"; e.style.transform = "translate(-50%,-100%)" + (fromL ? " scaleX(-1)" : ""); V.appendChild(e);
@@ -8314,14 +8332,14 @@ function gdEvLoop(first) { clearTimeout(gdEvT); gdEvT = setTimeout(() => { try {
 function gdAmbMove() { const A = $("gdAmb"); if (!A) return; [...A.children].forEach(e => { const f = e.className === "gd-ff"; if (!f && Math.random() < 0.3) return; e.style.left = (4 + Math.random() * 92) + "%"; e.style.top = (f ? 30 + Math.random() * 56 : 36 + Math.random() * 48) + "%"; }); }
 function gdFl(i, txt) { const c = document.querySelector('.gd-cell[data-i="' + i + '"]'); if (!c) return; const e = document.createElement("div"); e.className = "gd-fl"; e.textContent = txt; c.appendChild(e); setTimeout(() => e.remove(), 1500); }
 function gdRender() {
-  const g = $("gardenOv"); if (!g || g.hidden) return; const bg = gdBg();
+  const g = $("gardenOv"); if (!g || g.hidden) return; try { gdOrdTick(); } catch (e) { } const bg = gdBg();
   if (bg !== gdBgCur) { const url = 'url(./garden_bg_' + bg + '.webp)'; if (gdBgCur && !g.hidden) { const f = document.createElement("div"); f.style.cssText = "position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s;background:" + url + " center/cover no-repeat;pointer-events:none"; g.insertBefore(f, g.firstChild); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1)); setTimeout(() => { g.style.backgroundImage = url; f.remove(); }, 1700); } else g.style.backgroundImage = url; gdBgCur = bg; gdAmbSet(bg); }
   const rn = g.querySelector(".gd-rain"); if (rn) rn.hidden = bg !== "rain";
   $("gdGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0);
-  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<div class="gd-wrap"><img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
+  const grid = $("gdGrid"); if (!grid.children.length) { for (let i = 0; i < GD_N; i++) { const c = document.createElement("div"); c.className = "gd-cell"; c.dataset.i = i; c.innerHTML = '<div class="gd-wrap"><img class="gd-soil" alt="" draggable="false" src="./garden_plot.webp"><img class="gd-pl" alt="" draggable="false" hidden><img class="gd-pest" alt="" draggable="false" hidden src="./gv_worm.webp"><div class="gd-bar" hidden><i></i></div><div class="gd-badge" hidden></div></div><div class="gd-lock" hidden></div>'; c.onclick = () => { if (gdEdit) return; gdTap(i); }; gdDrag(c, i); grid.appendChild(c); } gdLay(); }
   const now = Date.now();
   GD.p.forEach((pl, i) => {
-    const c = grid.children[i], im = c.querySelector(".gd-pl"), br = c.querySelector(".gd-bar"), bd = c.querySelector(".gd-badge"), lk = c.querySelector(".gd-lock");
+    const c = grid.children[i], im = c.querySelector(".gd-pl"), br = c.querySelector(".gd-bar"), bd = c.querySelector(".gd-badge"), lk = c.querySelector(".gd-lock"), pe = c.querySelector(".gd-pest"); pe.hidden = !(pl && pl.pe && i < GD.u && gdProg(pl) < 1);
     c.classList.toggle("locked", i >= GD.u); lk.hidden = i < GD.u; if (i >= GD.u) { lk.textContent = i === GD.u ? "🔒 " + GD_UNL[i] + " 🟣" : "🔒"; im.hidden = true; br.hidden = true; bd.hidden = true; c._st = 0; return; }
     if (!pl) { im.hidden = true; br.hidden = true; bd.hidden = true; c.classList.remove("ripe"); c._st = 0; return; }
     const d = GD_PLANTS[pl.t], p = gdProg(pl), st = p >= 1 ? 3 : p >= 0.4 ? 2 : 1;
@@ -8361,9 +8379,10 @@ function gdTap(i) {
     const d = GD_PLANTS[gdSel]; if ((chestProfile.violet | 0) < d.cost) { chToast("Te faltan 🟣: " + (chestProfile.violet | 0) + "/" + d.cost); return; }
     chestProfile.violet -= d.cost; saveChestProfile(); GD.p[i] = { t: gdSel, at: now, w: 0, wa: 0, g: Math.random() < 0.05 ? 1 : 0, v: Math.random() < 0.04 ? 1 : 0 }; gdStreak(); gdQ("plant"); gdSave(); try { audio.gdPlant(); } catch (e) { } gdFl(i, d.ic + " ¡Plantado!"); gdRender(); return;
   }
+  if (pl.pe) { gdPestEnd(pl); chestProfile.violet += 2; saveChestProfile(); gdSave(); try { audio.gdPlant(); } catch (e) { } gdFl(i, "🐛 ¡Fuera! +2 🟣"); gdHop(); gdRender(); return; }
   const d = GD_PLANTS[pl.t], p = gdProg(pl);
   if (p >= 1) {
-    gdStreak(); gdQ("harvest"); const vr = GD_VAR[pl.t], mm = (pl.g ? 3 : 1) * (pl.v ? 2 : 1); const msg = (pl.v ? "🌈 ¡" + vr.n + "! " : "") + (pl.g ? "✨ DORADA " : "") + d.rew(mm); gdAlbum(pl); gdHop(); saveChestProfile(); plSave(); GD.p[i] = null; gdSave(); try { audio.gdHarvest(pl.t, pl.g); } catch (e) { } gdFl(i, msg); try { PL.bond += 1; plBubble("¡Qué rico! " + d.ic, 2, 2200); } catch (e) { } gdRender(); return;
+    gdStreak(); gdQ("harvest"); const vr = GD_VAR[pl.t], mm = (pl.g ? 3 : 1) * (pl.v ? 2 : 1); const msg = (pl.v ? "🌈 ¡" + vr.n + "! " : "") + (pl.g ? "✨ DORADA " : "") + d.rew(mm); gdAlbum(pl); gdOrd(pl.t); gdHop(); saveChestProfile(); plSave(); GD.p[i] = null; gdSave(); try { audio.gdHarvest(pl.t, pl.g); } catch (e) { } gdFl(i, msg); try { PL.bond += 1; plBubble("¡Qué rico! " + d.ic, 2, 2200); } catch (e) { } gdRender(); return;
   }
   if (now - pl.wa < GD_WCD) { const m = Math.ceil((GD_WCD - (now - pl.wa)) / 60e3); chToast("Ya está regada 💧 · volvé a regar en " + m + " min"); return; }
   pl.w += GD_WP[GD.up.w] * d.min * 60e3 * (1 - 0.15 * GD.up.f); pl.wa = now; gdStreak(); gdQ("water"); gdSave();
@@ -8379,7 +8398,7 @@ function gdUpRender() {
 function gardenBuild() {
   if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
   g.innerHTML = '<div class="gd-rain" hidden></div><div id="gdAmb"></div><div id="gdVis"></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button class="own" data-a="s-">▢ −</button><button class="own" data-a="s+">▢ ＋</button><button class="own" data-a="all-">Todas −</button><button class="own" data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="pa-">🌿 −</button><button class="own" data-a="pa+">🌿 ＋</button><button class="own" data-a="px-">◀</button><button class="own" data-a="px+">▶</button><button class="own" data-a="py+">▲</button><button class="own" data-a="py-">▼</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
-    '<div id="gdUpP" hidden></div><div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
+    '<div id="gdUpP" hidden></div><div id="gdOrd" hidden></div><div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
     '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
     '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
   $("gdUpB").onclick = () => { const P = $("gdUpP"); P.hidden = !P.hidden; if (!P.hidden) gdUpRender(); };
@@ -8389,10 +8408,10 @@ function gardenBuild() {
 function gardenOpen() {
   gardenBuild(); if (!GD) gdLoad(); const g = $("gardenOv"); g.hidden = false; gdBadge(); gdEdLoad(); gdRender(); gdLay(); try { $("gdUpP").hidden = true; } catch (e) { } try { $("gdEditB").hidden = false; document.querySelectorAll("#gdEd .own").forEach(b => b.hidden = !gdOwner()); } catch (e) { } gdEdit = false; gdEdBar();
   $("gdHint").textContent = "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
-  clearInterval(gdT); gdT = setInterval(gdRender, 1000); clearInterval(gdAmbT); gdAmbT = setInterval(gdAmbMove, 4500); gdAmbMove(); gdEvLoop(true);
+  clearInterval(gdT); gdT = setInterval(gdRender, 1000); clearInterval(gdAmbT); gdAmbT = setInterval(gdAmbMove, 4500); gdAmbMove(); gdEvLoop(true); gdSndLoop();
   setTimeout(() => { try { if (g.hidden) return; if (p3mount($("gdPet"), "tetra", 120)) { p3.root.scale.setScalar(0.9); p3.root.position.y = 0.0; Object.assign(p3.root.userData, { calm: true, walk: 0, yaw: 0, mode: "" }); } gdWt = setTimeout(gdWalk, 1200); } catch (e) { console.warn(e); } }, 80);
 }
-function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); clearInterval(gdAmbT); clearTimeout(gdWt); clearTimeout(gdEvT); try { $("gdVis").innerHTML = ""; } catch (e) { } try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
+function gardenClose() { const g = $("gardenOv"); if (g) g.hidden = true; clearInterval(gdT); clearInterval(gdAmbT); clearTimeout(gdWt); clearTimeout(gdEvT); clearInterval(gdSndT); try { $("gdVis").innerHTML = ""; } catch (e) { } try { if (!$("hogar").hidden) { hmStageMount(); hmApply(); $("hmGems").innerHTML = "💎 " + chGems() + " · 🟣 " + (chestProfile.violet | 0); } } catch (e) { } }
 let hmTab = "m";
 const HM_STN = ["Cachorro", "Joven", "Guardián", "Legendario"];   // perks de Hogar: algunos objetos se desbloquean al evolucionar
 [["sofa", 1], ["tent", 1], ["mirror", 1], ["mbox", 2], ["wshelf", 2], ["skate", 2], ["rocket", 3], ["lights", 3]].forEach(([k, n]) => { HM_EX[k].st = n; });
