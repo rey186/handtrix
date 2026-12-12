@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2230";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261211-2230";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261211-2300";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261211-2300";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3741,7 +3741,7 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 .gd-hint span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(10,6,40,.7);color:#fff;font:700 12px system-ui,sans-serif}
 .gd-rain{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(105deg,rgba(200,220,255,.0) 0 14px,rgba(200,220,255,.18) 14px 15px);animation:gdRn .5s linear infinite;opacity:.55}
 @keyframes gdRn{to{background-position:-30px 60px}}
-.gd-ed{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px;z-index:7}.gd-ed button{min-height:38px;padding:0 10px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui,sans-serif}.gd-ed[hidden]{display:none}
+.gd-ed{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 96px);display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px;z-index:7}.gd-ed button{min-height:34px;padding:0 9px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui,sans-serif}.gd-ed[hidden]{display:none}
 .gd-cell.gold .gd-pl{filter:drop-shadow(0 0 6px #ffd23d) drop-shadow(0 0 16px #ffb300) saturate(1.35) brightness(1.1)}.gd-cell.locked .gd-soil{filter:grayscale(.85) brightness(.55)}.gd-lock{position:absolute;left:0;right:0;top:30%;text-align:center;font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none}
 #gdUpP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,360px);z-index:9;background:#150c5c;border:2px solid #d4b062;border-radius:16px;padding:14px;color:#fff;font:700 13px system-ui,sans-serif}#gdUpP[hidden]{display:none}#gdUpP h3{margin:0 0 8px;font:900 16px system-ui;color:#ffe7a0}#gdUpP .up{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px;border-radius:12px;background:#1f1478}#gdUpP .up span{flex:1}#gdUpP button{min-height:38px;padding:0 12px;border-radius:10px;border:2px solid #7dffb0;background:#102a4a;color:#fff;font:800 12px system-ui}#gdUpP button:disabled{opacity:.45;border-color:#777}
 #gdAmb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.gd-bf{position:absolute;font-size:20px;line-height:1;transition:left 4.5s ease-in-out,top 4.5s ease-in-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.gd-bf span{display:block;animation:gdFlap .28s ease-in-out infinite alternate}@keyframes gdFlap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}.gd-ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 3px #ffe15a,0 0 16px 6px rgba(255,225,90,.35);transition:left 7s ease-in-out,top 7s ease-in-out;animation:gdBlink 1.8s ease-in-out infinite alternate}@keyframes gdBlink{from{opacity:.25}to{opacity:1}}
@@ -8230,7 +8230,9 @@ const GD_FIXED = {"pos":[{"x":-0.9,"y":71.8,"s":0.5},{"x":78.7,"y":72.7,"s":0.5}
 const GD_EK = "handtrix-gardenedit-v1";
 function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
 let GDE = null, gdEdit = false, gdSelI = -1;
-function gdEdLoad() { let u = {}; try { u = JSON.parse(localStorage.getItem(GD_EK) || "{}") || {}; } catch (e) { } GDE = { pos: Array.from({ length: GD_N }, (_, i) => Object.assign(gdDef(i), (GD_FIXED.pos && GD_FIXED.pos[i]) || {}, gdUp(u.pos && u.pos[i]))), pet: (gdOwner() && u.pet) || GD_FIXED.pet || 1 }; }
+function gdEdLoad() { let u = {}; try { u = JSON.parse(localStorage.getItem(GD_EK) || "{}") || {}; } catch (e) { } GDE = { pos: Array.from({ length: GD_N }, (_, i) => Object.assign(gdDef(i), (GD_FIXED.pos && GD_FIXED.pos[i]) || {}, gdUp(u.pos && u.pos[i]))), pet: (gdOwner() && u.pet) || GD_FIXED.pet || 1, plant: Object.assign({}, GD_FIXED.plant || {}, (gdOwner() && u.plant) || {}) }; }
+function gdAdj(t) { const a = (GDE && GDE.plant && GDE.plant[t]) || {}; return { s: a.s || 1, x: a.x || 0, y: a.y || 0 }; }
+function gdPStyle(im, d, st, t) { const a = gdAdj(t); im.style.width = "auto"; im.style.height = Math.round(d.h * (st === 1 ? 0.7 : st === 2 ? 0.88 : 1) * a.s * 10) / 10 + "%"; im.style.left = "calc(50% + " + a.x + "%)"; im.style.bottom = "calc(36% + " + a.y + "%)"; }
 function gdUp(q) { q = Object.assign({}, q || {}); if (!gdOwner()) delete q.s; return q; }
 function gdOwner() { try { return mapIsOwner(); } catch (e) { return false; } }
 function gdEdSave() { try { localStorage.setItem(GD_EK, JSON.stringify(GDE)); } catch (e) { } }
@@ -8297,8 +8299,8 @@ function gdRender() {
     c.classList.toggle("locked", i >= GD.u); lk.hidden = i < GD.u; if (i >= GD.u) { lk.textContent = i === GD.u ? "🔒 " + GD_UNL[i] + " 🟣" : "🔒"; im.hidden = true; br.hidden = true; bd.hidden = true; c._st = 0; return; }
     if (!pl) { im.hidden = true; br.hidden = true; bd.hidden = true; c.classList.remove("ripe"); c._st = 0; return; }
     const d = GD_PLANTS[pl.t], p = gdProg(pl), st = p >= 1 ? 3 : p >= 0.4 ? 2 : 1;
-    if (c._st !== st || c._t !== pl.t) { const was = c._st; c._st = st; c._t = pl.t; im.src = "./" + d.img + st + ".webp"; im.hidden = false; im.style.width = "auto"; im.style.height = Math.round(d.h * (st === 1 ? 0.7 : st === 2 ? 0.88 : 1)) + "%"; if (was != null && was !== 0) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); } }
-    c.classList.toggle("ripe", st === 3); c.classList.toggle("gold", st === 3 && !!pl.g);
+    if (c._st !== st || c._t !== pl.t) { const was = c._st; c._st = st; c._t = pl.t; im.src = "./" + d.img + st + ".webp"; im.hidden = false;  if (was != null && was !== 0) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); } }
+    gdPStyle(im, d, st, pl.t); c.classList.toggle("ripe", st === 3); c.classList.toggle("gold", st === 3 && !!pl.g);
     br.hidden = st === 3; br.firstChild.style.width = Math.round(p * 100) + "%";
     const canW = st < 3 && now - pl.wa > GD_WCD; bd.hidden = !(st === 3 || canW); bd.textContent = st === 3 ? (pl.g ? "✨🧺" : "🧺") : "💧";
   });
@@ -8315,13 +8317,14 @@ function gdDrag(c, i) {
 function gdEdBar() {
   const b = $("gdEd"); if (!b) return; b.hidden = !gdEdit; if (!gdEdit) return;
   b.onclick = e => { const t = e.target.closest("button"); if (!t) return; const a = t.dataset.a, q = GDE.pos[gdSelI];
-    if (!gdOwner() && /^(s[+-]|all[+-]|p[+-]|cp)$/.test(a)) return;
+    if (!gdOwner() && /^(s[+-]|all[+-]|p[+-]|pa[+-]|p[xy][+-]|cp)$/.test(a)) return;
+    if (/^(pa[+-]|p[xy][+-])$/.test(a)) { const pl = GD.p[gdSelI]; if (!pl) { chToast("Tocá una parcela con planta para elegir su tipo"); return; } const A = GDE.plant[pl.t] = Object.assign({ s: 1, x: 0, y: 0 }, GDE.plant[pl.t]); const r = v => Math.round(v * 100) / 100; if (a === "pa+") A.s = r(Math.min(2.5, A.s + 0.05)); else if (a === "pa-") A.s = r(Math.max(0.3, A.s - 0.05)); else if (a === "px+") A.x = r(A.x + 2); else if (a === "px-") A.x = r(A.x - 2); else if (a === "py+") A.y = r(A.y + 2); else A.y = r(A.y - 2); chToast(GD_PLANTS[pl.t].n + ": tamaño " + Math.round(A.s * 100) + "% · x " + A.x + " · y " + A.y); gdEdSave(); gdRender(); return; }
     if (a === "s+" || a === "s-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.s = Math.max(0.3, Math.min(1.8, Math.round((q.s + (a === "s+" ? 0.05 : -0.05)) * 100) / 100)); }
     else if (a === "r+" || a === "r-") { if (!q) { chToast("Tocá una parcela para elegirla"); return; } q.r = ((((q.r || 0) + (a === "r+" ? 5 : -5)) % 360) + 360) % 360; if (q.r > 180) q.r -= 360; }
     else if (a === "all+" || a === "all-") { GDE.pos.forEach(z => z.s = Math.max(0.3, Math.min(1.8, Math.round((z.s + (a === "all+" ? 0.05 : -0.05)) * 100) / 100))); }
     else if (a === "p+" || a === "p-") GDE.pet = Math.max(0.4, Math.min(2.5, Math.round((GDE.pet + (a === "p+" ? 0.1 : -0.1)) * 100) / 100));
     else if (a === "rst") { try { localStorage.removeItem(GD_EK); } catch (x) { } GDE = null; gdEdLoad(); }
-    else if (a === "cp") { const txt = JSON.stringify({ pos: GDE.pos, pet: GDE.pet }); try { navigator.clipboard.writeText(txt); chToast("Copiado ✔ pegámelo"); } catch (x) { prompt("Copiá:", txt); } return; }
+    else if (a === "cp") { const txt = JSON.stringify({ pos: GDE.pos, pet: GDE.pet, plant: GDE.plant }); try { navigator.clipboard.writeText(txt); chToast("Copiado ✔ pegámelo"); } catch (x) { prompt("Copiá:", txt); } return; }
     else if (a === "out") { gdEdit = false; gdSelI = -1; gdEdBar(); gdLay(); return; }
     gdEdSave(); gdLay(); };
 }
@@ -8349,7 +8352,7 @@ function gdUpRender() {
 }
 function gardenBuild() {
   if (gdBuilt) return; gdBuilt = true; const g = $("gardenOv");
-  g.innerHTML = '<div class="gd-rain" hidden></div><div id="gdAmb"></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button class="own" data-a="s-">▢ −</button><button class="own" data-a="s+">▢ ＋</button><button class="own" data-a="all-">Todas −</button><button class="own" data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
+  g.innerHTML = '<div class="gd-rain" hidden></div><div id="gdAmb"></div><div class="gd-top"><button type="button" id="gdBack">« HOGAR</button><b>🌱 Jardín</b><button type="button" id="gdUpB">⬆</button><button type="button" id="gdEditB">✎</button><span id="gdGems"></span></div><div class="gd-ed" id="gdEd" hidden><button class="own" data-a="s-">▢ −</button><button class="own" data-a="s+">▢ ＋</button><button class="own" data-a="all-">Todas −</button><button class="own" data-a="all+">Todas ＋</button><button data-a="r-">⟲</button><button data-a="r+">⟳</button><button class="own" data-a="pa-">🌿 −</button><button class="own" data-a="pa+">🌿 ＋</button><button class="own" data-a="px-">◀</button><button class="own" data-a="px+">▶</button><button class="own" data-a="py+">▲</button><button class="own" data-a="py-">▼</button><button class="own" data-a="p-">🐾 −</button><button class="own" data-a="p+">🐾 ＋</button><button class="own" data-a="cp">📋 Copiar</button><button data-a="rst">↺</button><button data-a="out">✔ Listo</button></div>' +
     '<div id="gdUpP" hidden></div><div class="gd-hint"><span id="gdHint">Elegí una semilla y tocá una parcela</span></div><div id="gdGrid"></div><div id="gdPet"></div>' +
     '<div class="gd-dock">' + Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k]; return '<button type="button" class="gd-seed" data-s="' + k + '"><img alt="" src="./' + d.img + '3.webp"><span>' + d.n + '</span><small>🟣' + d.cost + ' · ' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button>'; }).join("") +
     '<div class="gd-can"><img alt="" src="./garden_can.webp"><span>tocá 💧</span></div></div>';
