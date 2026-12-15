@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261215-0100";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261215-0100";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261215-0200";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261215-0200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8345,7 +8345,7 @@ function gdWalk() {
   gdWt = setTimeout(() => { try { const v = hmUD(); v.walk = 0; v.yaw = 0; } catch (e) { } if (wi >= 0) gdPetWater(wi); else if (pw >= 0) gdPetClean(pw); else if (hop) gdHop(); else if (pud) { gdHop(); gdSplash(pud); } gdWt = setTimeout(gdWalk, 1500 + Math.random() * 3500); }, dur * 1000 + 30);
 }
 let GD = null, gdSel = "zanahoria", gdT = 0, gdBuilt = false;
-function gdLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(GD_KEY) || "{}") || {}; } catch (e) { } GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0, g: x.g ? 1 : 0, v: x.v ? 1 : 0, pe: +x.pe || 0, pl: +x.pl || 0, pk: +x.pk || 0 } : null; }), u: Math.max(3, Math.min(GD_N, o.u | 0)), up: { f: Math.min(2, (o.up && o.up.f) | 0), w: Math.min(2, (o.up && o.up.w) | 0), b: (o.up && o.up.b) ? 1 : 0 }, dc: o.dc && typeof o.dc === "object" ? o.dc : {}, sd: o.sd || "", st: o.st | 0, last: o.last || "", q: o.q && o.q.m ? o.q : null, al: o.al || {}, alr: o.alr || {}, od: o.od && o.od.t ? o.od : null, odNext: +o.odNext || 0, vd: o.vd && o.vd.d ? o.vd : { d: "", n: 0 } }; GD.p.forEach((x, i) => { if (x && i + 1 > GD.u) GD.u = i + 1; }); }
+function gdLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(GD_KEY) || "{}") || {}; } catch (e) { } GD = { p: Array.from({ length: GD_N }, (_, i) => { const x = o.p && o.p[i]; return x && GD_PLANTS[x.t] ? { t: x.t, at: +x.at || Date.now(), w: +x.w || 0, wa: +x.wa || 0, g: x.g ? 1 : 0, v: x.v ? 1 : 0, pe: +x.pe || 0, pl: +x.pl || 0, pk: +x.pk || 0 } : null; }), u: Math.max(3, Math.min(GD_N, o.u | 0)), up: { f: Math.min(2, (o.up && o.up.f) | 0), w: Math.min(2, (o.up && o.up.w) | 0), b: (o.up && o.up.b) ? 1 : 0 }, dc: o.dc && typeof o.dc === "object" ? o.dc : {}, ls: +o.ls || 0, sd: o.sd || "", st: o.st | 0, last: o.last || "", q: o.q && o.q.m ? o.q : null, al: o.al || {}, alr: o.alr || {}, od: o.od && o.od.t ? o.od : null, odNext: +o.odNext || 0, vd: o.vd && o.vd.d ? o.vd : { d: "", n: 0 } }; GD.p.forEach((x, i) => { if (x && i + 1 > GD.u) GD.u = i + 1; }); }
 function gdSave() { try { localStorage.setItem(GD_KEY, JSON.stringify(GD)); } catch (e) { } }
 function gdProg(c) { if (!c) return 0; return Math.max(0, Math.min(1, (Date.now() - c.at + c.w - (c.pl || 0) - (c.pe ? (Date.now() - c.pe) * 0.5 : 0)) / (GD_PLANTS[c.t].min * 60e3 * (1 - 0.15 * GD.up.f)))); }
 const GD_UNL = [0, 0, 0, 20, 60, 150], GD_UPF = [80, 200], GD_UPW = [100, 250], GD_WP = [0.12, 0.18, 0.25];
@@ -8483,6 +8483,34 @@ const GD_QN = { harvest: "Cosechá", water: "Regá", plant: "Plantá" }, GD_QU =
 function gdRipeN() { try { if (!GD) gdLoad(); return GD.p.filter((x, i) => x && gdProg(x) >= 1).length; } catch (e) { return 0; } }
 function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(); b.textContent = n ? "🌱 " + n : "🌱"; b.classList.toggle("gdrdy", n > 0); }
 setInterval(gdBadge, 6000);
+
+// ── Avisos de cosecha lista + lluvia mientras no estabas ──
+const gdNot = new Set(); let gdNotFirst = true;
+function gdNotify(txt) { try { chToast(txt); } catch (e) { } try { if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification("🌱 Jardín", { body: txt, icon: "./apple-touch-icon.png", tag: "gd-ready" }); } catch (e) { } }
+function gdReadyCheck() {
+  try {
+    if (!GD) gdLoad(); const now = Date.now(), nw = [];
+    GD.p.forEach((x, i) => { if (!x || i >= GD.u || gdProg(x) < 1) return; const k = i + ":" + x.at; if (gdNot.has(k)) return; gdNot.add(k); nw.push(GD_PLANTS[x.t]); });
+    if (!nw.length) return; gdBadge(); const g = $("gardenOv"); if (g && !g.hidden && !document.hidden) return;
+    if (gdNotFirst) { gdNotFirst = false; gdNotify("🧺 Tenés " + gdRipeN() + " planta(s) lista(s) en el jardín"); }
+    else gdNotify(nw.length > 1 ? "🧺 ¡" + nw.length + " plantas listas para cosechar!" : "🧺 ¡" + nw[0].n + " " + nw[0].ic + " lista para cosechar!");
+  } catch (e) { }
+}
+function gdRainDay(t) { const d = new Date(t), n = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); return ((Math.imul(n, 2654435761)) >>> 0) % 100 < 18; }
+function gdOffline() {
+  try {
+    if (!GD) gdLoad(); const now = Date.now(), ls = GD.ls || 0; GD.ls = now;
+    if (!ls || now - ls < 120e3) { gdSave(); return; }
+    const from = Math.max(ls, now - 12 * 3600e3); let rain = 0, t = from;
+    while (t < now) { const d = new Date(t), end = Math.min(now, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime()); if (gdRainDay(t)) rain += end - t; t = end; }
+    const b = rain * 0.2; let n = 0;
+    if (b >= 60e3) GD.p.forEach((x, i) => { if (x && i < GD.u && x.at < ls && gdProg(x) < 1) { x.at -= b; n++; } });
+    gdSave(); if (n) gdNotify("🌧️ Llovió mientras no estabas: tus plantas crecieron +" + Math.round(b / 60e3) + " min");
+  } catch (e) { }
+}
+setTimeout(() => { gdOffline(); gdReadyCheck(); }, 4000);
+setInterval(() => { gdReadyCheck(); try { if (GD && !document.hidden) { GD.ls = Date.now(); gdSave(); } } catch (e) { } }, 20000);
+document.addEventListener("visibilitychange", () => { if (document.hidden) { try { if (GD) { GD.ls = Date.now(); gdSave(); } } catch (e) { } } else { gdOffline(); gdReadyCheck(); } });
 function gdBg() { if (hmRainOn()) return "rain"; const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 16 ? "day" : h >= 16 && h < 18 ? "late" : h >= 18 && h < 20 ? "sunset" : h >= 20 && h < 22 ? "dusk" : h >= 2 && h < 5 ? "predawn" : "night"; }
 let gdBgCur = "", gdAmbT = 0;
 let gdSndT = 0;
@@ -8594,7 +8622,7 @@ function gdTap(i) {
   if (i >= GD.u) { if (i !== GD.u) { chToast("Primero desbloqueá la parcela anterior"); return; } const c = GD_UNL[i]; if ((chestProfile.violet | 0) < c) { chToast("Te faltan 🟣: " + (chestProfile.violet | 0) + "/" + c); return; } chestProfile.violet -= c; saveChestProfile(); GD.u++; gdSave(); try { audio.chest && audio.chest(); } catch (e) { } gdFl(i, "🔓 ¡Parcela nueva!"); gdRender(); return; }
   if (!pl) {
     const d = GD_PLANTS[gdSel]; if ((chestProfile.violet | 0) < d.cost) { chToast("Te faltan 🟣: " + (chestProfile.violet | 0) + "/" + d.cost); return; }
-    chestProfile.violet -= d.cost; saveChestProfile(); GD.p[i] = { t: gdSel, at: now, w: 0, wa: 0, g: Math.random() < 0.05 ? 1 : 0, v: Math.random() < 0.04 ? 1 : 0 }; gdStreak(); gdQ("plant"); gdSave(); try { audio.gdPlant(); } catch (e) { } gdFl(i, d.ic + " ¡Plantado!"); gdRender(); return;
+    chestProfile.violet -= d.cost; saveChestProfile(); try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) { } GD.p[i] = { t: gdSel, at: now, w: 0, wa: 0, g: Math.random() < 0.05 ? 1 : 0, v: Math.random() < 0.04 ? 1 : 0 }; gdStreak(); gdQ("plant"); gdSave(); try { audio.gdPlant(); } catch (e) { } gdFl(i, d.ic + " ¡Plantado!"); gdRender(); return;
   }
   if (pl.pe) { gdPestEnd(pl); chestProfile.violet += 2; saveChestProfile(); gdSave(); try { audio.gdPlant(); } catch (e) { } gdFl(i, "🐛 ¡Fuera! +2 🟣"); gdHop(); gdRender(); return; }
   const d = GD_PLANTS[pl.t], p = gdProg(pl);
