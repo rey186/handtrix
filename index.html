@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261213-0200";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261213-0200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261215-0000";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261215-0000";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3730,12 +3730,12 @@ html body .pad button,html body .pad button[id]{clip-path:none!important;border:
 @keyframes gdFl{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
 #gdPet{position:absolute;left:50%;top:80%;width:120px;height:120px;margin:-120px 0 0 -60px;z-index:3;pointer-events:none;transition-property:left,top;transition-timing-function:linear}
 #gdPet canvas{pointer-events:none;transform:translateY(20px)}#gdPet{transform-origin:50% 100%;transition-property:left,top,transform!important}
-.gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6}
-.gd-seed{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif;line-height:1.15}
+.gd-dock{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;align-items:stretch;background:linear-gradient(0deg,rgba(14,8,52,.95),rgba(14,8,52,.7));border-top:2px solid #d4b062;z-index:6;overflow-x:auto;scrollbar-width:none}.gd-dock::-webkit-scrollbar{display:none}
+.gd-seed{flex:0 0 68px;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:12px;border:2px solid #4a3a9a;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif;line-height:1.15}
 .gd-seed img{height:34px;width:auto;max-width:90%;object-fit:contain}
 .gd-seed small{font:700 10px system-ui,sans-serif;color:#ffe7a0}
 .gd-seed.on{border-color:#7dffb0;background:#2a1a8a;box-shadow:0 0 12px #7dffb088}
-.gd-can{flex:0 0 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif}
+.gd-can{position:sticky;right:0;flex:0 0 50px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:2px solid #d4b062;background:#1a1060;color:#fff;font:800 10px system-ui,sans-serif}
 .gd-can img{width:40px}
 .gd-hint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 58px);text-align:center;z-index:4;pointer-events:none}
 .gd-hint span{display:inline-block;padding:4px 12px;border-radius:14px;background:rgba(10,6,40,.7);color:#fff;font:700 12px system-ui,sans-serif}
@@ -5019,7 +5019,7 @@ const audio = (() => {
     },
     gdWater() { if (!ctx || !on) return; const t = T0(); hiss(t, .4, .09, 7000, 2500, 1, 0); bell(hz(84), t + .06, .25, .06, 0); bell(hz(88), t + .16, .22, .05, 0); },
     gdPlant() { if (!ctx || !on) return; const t = T0(); thud(t, 220, 70, .14, .28); bell(hz(79), t + .05, .3, .09, 0); },
-    gdHarvest(k, gold) { if (!ctx || !on) return; const t = T0(), N = { zanahoria: [72, 76], tomate: [74, 79], girasol: [76, 81, 84], hongo: [79, 83, 88, 91], rosa: [81, 85, 88, 93, 97] }[k] || [76, 81]; N.forEach((m, i) => bell(hz(m + (gold ? 12 : 0)), t + i * .08, .6, .12, (i - 2) * .2)); thud(t, 160, 60, .2, .22); if (gold) hiss(t, .6, .08, 4000, 12000, 1, 0); },
+    gdHarvest(k, gold) { if (!ctx || !on) return; const t = T0(), N = { zanahoria: [72, 76], tomate: [74, 79], girasol: [76, 81, 84], hongo: [79, 83, 88, 91], rosa: [81, 85, 88, 93, 97], fresa: [79, 84, 88], calabaza: [67, 72, 76], lavanda: [81, 84, 88, 91], cactus: [74, 79, 83, 86] }[k] || [76, 81]; N.forEach((m, i) => bell(hz(m + (gold ? 12 : 0)), t + i * .08, .6, .12, (i - 2) * .2)); thud(t, 160, 60, .2, .22); if (gold) hiss(t, .6, .08, 4000, 12000, 1, 0); },
     chest() { if (!ctx || !on) return; const t = T0(); [76, 83, 88, 95].forEach((m, i) => bell(hz(m), t + i * .07, .7, .14, (i - 1.5) * .3)); thud(t, 140, 50, .3, .3); hiss(t, .4, .09, 3000, 9000, .8); },
     trackLabel() { return selected === "auto" ? "Auto" : TRACKS[selected].name; },
     nowPlaying() { return TRACKS[trackId].name; },
@@ -8298,10 +8298,14 @@ const GD_PLANTS = {   // dur = minutos hasta madurar; cost = 🟣; w = ancho rel
   tomate: { n: "Tomate", ic: "🍅", cost: 3, min: 30, h: 72, img: "g_tom_", rw: "🍖 +2 comida · 💛", rew: m => { PL.food = Math.min(30, (PL.food | 0) + 2 * m); PL.mood = plClamp(PL.mood + 6); return "+" + 2 * m + " 🍖 comida"; } },
   girasol: { n: "Girasol", ic: "🌻", cost: 6, min: 60, h: 90, img: "g_sun_", rw: "🟣 +10 · 💛", rew: m => { chestProfile.violet += 10 * m; PL.mood = plClamp(PL.mood + 6); return "+" + 10 * m + " 🟣"; } },
   hongo: { n: "Hongo", ic: "🍄", cost: 10, min: 120, h: 68, img: "g_mush_", rw: "🟣 +12 · ⚡ · 15% 💎", rew: m => { chestProfile.violet += 12 * m; PL.en = plClamp(PL.en + 25); const gm = Math.random() < (m > 1 ? 0.45 : 0.15) ? 1 : 0; chestProfile.gems += gm; return "+" + 12 * m + " 🟣" + (gm ? " · +1 💎 ¡suerte!" : ""); } },
-  rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, h: 74, img: "g_rose_", rw: "🟣 +10 · 💎 +1", rew: m => { const gm = m > 1 ? 2 : 1; chestProfile.gems += gm; chestProfile.violet += 10 * m; return "+" + gm + " 💎 · +" + 10 * m + " 🟣"; } }
+  rosa: { n: "Rosa mágica", ic: "🌹", cost: 15, min: 240, h: 74, img: "g_rose_", rw: "🟣 +10 · 💎 +1", rew: m => { const gm = m > 1 ? 2 : 1; chestProfile.gems += gm; chestProfile.violet += 10 * m; return "+" + gm + " 💎 · +" + 10 * m + " 🟣"; } },
+  fresa: { n: "Fresa", ic: "🍓", cost: 4, min: 45, h: 72, img: "g_fre_", rw: "🟣 +6 · 💛", rew: m => { chestProfile.violet += 6 * m; PL.mood = plClamp(PL.mood + 8); return "+" + 6 * m + " 🟣"; } },
+  calabaza: { n: "Calabaza", ic: "🎃", cost: 8, min: 90, h: 72, img: "g_cal_", rw: "🍖 +3 comida · saciedad", rew: m => { PL.food = Math.min(30, (PL.food | 0) + 3 * m); PL.sat = plClamp(PL.sat + 20 * m); return "+" + 3 * m + " 🍖 comida"; } },
+  lavanda: { n: "Lavanda", ic: "💜", cost: 12, min: 180, h: 80, img: "g_lav_", rw: "🟣 +16 · 💛 calma", rew: m => { chestProfile.violet += 16 * m; PL.mood = plClamp(PL.mood + 12); return "+" + 16 * m + " 🟣"; } },
+  cactus: { n: "Cactus", ic: "🌵", cost: 18, min: 300, h: 72, img: "g_cac_", rw: "🟣 +22 · 12% 💎", rew: m => { chestProfile.violet += 22 * m; const gm = Math.random() < (m > 1 ? 0.35 : 0.12) ? 1 : 0; chestProfile.gems += gm; return "+" + 22 * m + " 🟣" + (gm ? " · +1 💎 ¡suerte!" : ""); } }
 };
 const GD_WATER = 0.12, GD_WCD = 4 * 60e3;   // cada riego adelanta 12% del tiempo total; enfriamiento por parcela
-const GD_FIXED = {"pos":[{"x":16.6,"y":82.532,"s":0.45},{"x":36.2,"y":82.532,"s":0.45,"r":0},{"x":-2,"y":65.5,"s":0.45},{"x":-0.5,"y":57.6,"s":0.4},{"x":-2,"y":73.4,"s":0.45},{"x":-2,"y":81.8485,"s":0.45,"r":5}],"pet":1.4,"plant":{"hongo":{"s":1.05,"x":0,"y":22},"rosa":{"s":1.85,"x":0,"y":22},"tomate":{"s":1.75,"x":6,"y":22},"zanahoria":{"s":1.55,"x":8,"y":20},"girasol":{"s":1.1,"x":2,"y":22}},"fl":[[96.2,56.2],[97.1,89.3],[3.4,89.3],[3.9,71.3],[4.2,62.1],[33.2,56.2]],"dp":0.25};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
+const GD_FIXED = {"pos":[{"x":16.6,"y":82.532,"s":0.45},{"x":36.2,"y":82.532,"s":0.45,"r":0},{"x":-2,"y":65.5,"s":0.45},{"x":-0.5,"y":57.6,"s":0.4},{"x":-2,"y":73.4,"s":0.45},{"x":-2,"y":81.8485,"s":0.45,"r":5}],"pet":1.4,"plant":{"fresa":{"s":1.6,"x":0,"y":21},"calabaza":{"s":1.6,"x":0,"y":21},"lavanda":{"s":1.5,"x":0,"y":21},"cactus":{"s":1.5,"x":0,"y":21},"hongo":{"s":1.05,"x":0,"y":22},"rosa":{"s":1.85,"x":0,"y":22},"tomate":{"s":1.75,"x":6,"y":22},"zanahoria":{"s":1.55,"x":8,"y":20},"girasol":{"s":1.1,"x":2,"y":22}},"fl":[[96.2,56.2],[97.1,89.3],[3.4,89.3],[3.9,71.3],[4.2,62.1],[33.2,56.2]],"dp":0.25};   // {pos:[{x,y,s}...], pet:1}  ← se completa con "Copiar" del editor
 const GD_EK = "handtrix-gardenedit-v1", GD_FL0 = [[4,62],[96,62],[99,87],[1,87]];
 function gdDef(i) { const c = i % 2, r = (i / 2) | 0; return { x: c ? 52 : 3, y: 34 + r * 13.67, s: 1 }; }
 let GDE = null, gdEdit = false, gdSelI = -1;
@@ -8359,13 +8363,17 @@ function gdQ(type) {
   const q = gdQuests(); q.m.forEach(m => { if (m.t !== type || m.ok) return; m.c++; if (m.c >= m.n) { m.ok = 1; chestProfile.violet += m.r; saveChestProfile(); chToast("✅ Misión cumplida: +" + m.r + " 🟣"); } });
   if (!q.all && q.m.every(m => m.ok)) { q.all = 1; chestProfile.violet += 25; saveChestProfile(); chToast("🎉 ¡Todas las misiones! +25 🟣"); } gdSave();
 }
-const GD_VAR = { tomate: { n: "Tomate azul", h: 200 }, zanahoria: { n: "Zanahoria violeta", h: 250 }, girasol: { n: "Girasol rojo", h: -50 }, hongo: { n: "Hongo ámbar", h: 110 }, rosa: { n: "Rosa arcoíris", h: "rb" } };
+const GD_VAR = { tomate: { n: "Tomate azul", h: 200 }, zanahoria: { n: "Zanahoria violeta", h: 250 }, girasol: { n: "Girasol rojo", h: -50 }, hongo: { n: "Hongo ámbar", h: 110 }, rosa: { n: "Rosa arcoíris", h: "rb" }, fresa: { n: "Fresa arcoíris", h: "rb" }, calabaza: { n: "Calabaza mística", h: 160 }, lavanda: { n: "Lavanda aurora", h: 60 }, cactus: { n: "Cactus turquesa", h: 150 } };
 
 const GD_DESC = {
   zanahoria: ["La más humilde del huerto. Crece rápido y casi no pide nada: agua y un poco de cariño. A tu mascota le encanta morderla bien crujiente.", "Dorada: rinde el triple de comida."],
   tomate: ["Roja, jugosa y generosa: cada una trae doble comida. Dicen que si le cantás mientras la regás, madura más dulce.", "Rara: el Tomate azul, del color del cielo de la mañana."],
   girasol: ["Gira siempre hacia el sol y le contagia la alegría a todo el jardín. Sus semillas valen 🟣 y le levantan el ánimo a tu mascota.", "Rara: el Girasol rojo, que arde como un atardecer."],
   hongo: ["Brilla con luz propia cuando cae la noche. Crece despacio, pero a veces esconde una gema bajo sus sombreros. A los grillos les encanta.", "Rara: el Hongo ámbar, tibio como una lámpara."],
+  fresa: ["Dulce, rápida y muy agradecida. Da pocas 🟣 pero las da seguido, y alegra a tu mascota al instante.", "Rara: la Fresa arcoíris, con todos los colores del jardín."],
+  calabaza: ["Grande, redonda y llena de comida. Ideal para cuando tu mascota anda con hambre. Crece enredándose entre sus propias hojas.", "Rara: la Calabaza mística, con runas que brillan en la noche."],
+  lavanda: ["Su perfume calma a todos los que pasan. Tarda un rato, pero deja 🟣 de sobra y una mascota tranquila.", "Rara: la Lavanda aurora, con reflejos que cambian con la luz."],
+  cactus: ["Paciente y resistente: casi no pide agua pero tarda en florecer. Su flor guarda 🟣 y a veces una 💎.", "Rara: el Cactus turquesa, con flor de cristal."],
   rosa: ["La joya del jardín. Tarda horas en abrir, pero siempre regala 💎. Se cuenta que solo florece donde hay cuidado de verdad.", "Rara: la Rosa arcoíris, casi una leyenda."]
 };
 function gdAlbumCount() { let n = 0; Object.keys(GD_PLANTS).forEach(k => { const a = GD.al[k] || {}; if (a.n) n++; if (a.g) n++; if (a.v) n++; }); return n; }
