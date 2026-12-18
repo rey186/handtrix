@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261218-0200";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261218-0200";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261218-0300";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261218-0300";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8462,7 +8462,7 @@ function gdShopDraw() {
   b.innerHTML = '<div class="sh-box"><h3>🛍 Decoración</h3><div class="sh-v">Tenés 🟣 ' + v + '</div>' + Object.keys(GD_DECO).map(id => { const d = GD_DECO[id], own = !!GD.dc[id]; return '<div class="sh-it"><div class="sh-im"><img alt="" src="./' + d.img + '" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'' + d.ic + '\'}))"></div><span><b>' + d.n + '</b><br><small>' + d.d + '</small></span>' + (own ? '<em>✔ Colocado</em>' : '<button data-d="' + id + '" ' + (v < d.cost ? "disabled" : "") + '>🟣 ' + d.cost + '</button>') + '</div>'; }).join("") + '<div style="text-align:center;margin-top:8px"><button data-x="1">Cerrar</button></div></div>';
 }
 const GD_SC = { zanahoria: ["#ff9a2e", "#a85200"], tomate: ["#ff5252", "#9a1010"], girasol: ["#7a5230", "#2a1a0c"], hongo: ["#78c0ff", "#3a2a9a"], rosa: ["#e955d6", "#7a1670"], fresa: ["#ff82ad", "#b0285a"], calabaza: ["#ffb83a", "#9a5a00"], lavanda: ["#ab90ff", "#52309e"], cactus: ["#4adbb8", "#0f7a63"] };
-function gdSeedSvg(k, w) { const c = GD_SC[k] || ["#c9a36b", "#6b4a1f"]; return '<svg class="sd-svg" viewBox="0 0 40 48" width="' + (w || 30) + '" height="' + Math.round((w || 30) * 1.2) + '"><path d="M20 3C31 14 36 27 29 38C25 45 15 45 11 38C4 27 9 14 20 3Z" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2.4"/><path d="M20 9C21 20 21 31 20 41" stroke="' + c[1] + '" stroke-width="2" fill="none" opacity=".55"/><ellipse cx="14" cy="20" rx="2.8" ry="6.5" fill="#fff" opacity=".4" transform="rotate(-14 14 20)"/></svg>'; }
+function gdSeedSvg(k, w) { w = w || 30; return '<img class="sd-svg" alt="" src="./gs_' + k + '.webp" width="' + w + '" height="' + w + '" style="object-fit:contain">'; }
 function gdSeedAdd(k, n) { if (!GD || !GD_PLANTS[k]) return; GD.sb[k] = (GD.sb[k] | 0) + n; gdSave(); gdTrayDraw(); }
 const gdSeedTotal = () => Object.keys(GD.sb).reduce((a, k) => a + (GD_PLANTS[k] ? (GD.sb[k] | 0) : 0), 0);
 function gdDockSync() {
@@ -8472,7 +8472,7 @@ function gdDockSync() {
 function gdTrayOpen(on) { const T = $("gdTray"); if (!T) return; T.hidden = on === undefined ? !T.hidden : !on; if (!T.hidden) gdTrayDraw(); }
 function gdTrayDraw() {
   const T = $("gdTray"); if (!T || T.hidden || !GD) return; const v = chestProfile.violet | 0, sx = T.scrollLeft;
-  T.innerHTML = Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k], n = GD.sb[k] | 0; return '<div class="sd-c' + (k === gdSel ? " on" : "") + (n ? "" : " zero") + '" data-s="' + k + '"><button type="button" class="sd-pick" data-s="' + k + '">' + gdSeedSvg(k, 34) + '<b>' + d.n + '</b><em>×' + n + '</em><small>' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button><button type="button" class="sd-buy" data-b="' + k + '" ' + (v < d.cost ? "disabled" : "") + '>＋ 🟣' + d.cost + '</button></div>'; }).join("");
+  T.innerHTML = Object.keys(GD_PLANTS).map(k => { const d = GD_PLANTS[k], n = GD.sb[k] | 0; return '<div class="sd-c' + (k === gdSel ? " on" : "") + (n ? "" : " zero") + '" data-s="' + k + '"><button type="button" class="sd-pick" data-s="' + k + '">' + gdSeedSvg(k, 54) + '<b>' + d.n + '</b><em>×' + n + '</em><small>' + (d.min >= 60 ? d.min / 60 + " h" : d.min + " min") + '</small></button><button type="button" class="sd-buy" data-b="' + k + '" ' + (v < d.cost ? "disabled" : "") + '>＋ 🟣' + d.cost + '</button></div>'; }).join("");
   T.scrollLeft = sx;
 }
 function gdSeedTick() {
