@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261218-0500";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261218-0500";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261218-0510";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261218-0510";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8454,7 +8454,7 @@ function gdBookDragInit(b) {
   b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
 }
 
-const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 66, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 92, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 76, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 126, ar: 0.74, fh: 0.85, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" } };
+const GD_DECO = { gnome: { n: "Gnomo jardinero", ic: "🧙", cost: 40, w: 54, img: "gv_gnome.webp", d: "Los gnomos raros te visitan el doble" }, lamp: { n: "Farolito", ic: "🏮", cost: 60, w: 66, img: "gd_d_lamp.webp", d: "Se enciende de noche" }, bench: { n: "Banco", ic: "🪑", cost: 80, w: 92, img: "gd_d_bench.webp", d: "Un rinconcito para descansar" }, house: { n: "Casita de pájaros", ic: "🏡", cost: 100, w: 76, img: "gd_d_house.webp", d: "Vienen más pájaros de visita" }, pond: { n: "Estanque", ic: "⛲", cost: 150, w: 126, ar: 0.74, fh: 0.85, img: "gd_d_pond.webp", d: "Un toque de agua y brillo" }, arch: { n: "Arco de rosas", ic: "🌹", cost: 130, w: 130, img: "gd_d_arch.webp", d: "Un rincón romántico" }, scare: { n: "Espantapájaros", ic: "🎃", cost: 90, w: 84, img: "gd_d_scare.webp", d: "Cuida tu huerta de las plagas" }, barrow: { n: "Carretilla florida", ic: "🌼", cost: 110, w: 100, img: "gd_d_barrow.webp", d: "Un toque de color" }, fountain: { n: "Fuente", ic: "⛲", cost: 200, w: 130, ar: 0.95, fh: 0.8, img: "gd_d_fountain.webp", d: "Agua cantarina para tu jardín" } };
 let gdDcSig = "", gdDcDrag = 0;
 function gdDecoRender(force) {
   const g = $("gardenOv"); if (!g || !GD) return; let L = $("gdDeco"); if (!L) { L = document.createElement("div"); L.id = "gdDeco"; g.insertBefore(L, $("gdGrid")); }
