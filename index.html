@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261220-1130";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261220-1130";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261220-1600";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261220-1600";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3848,6 +3848,7 @@ img.ic[src*="star"]:not(.st0){filter:brightness(1.5) saturate(1.8) drop-shadow(0
 #gardenOv .gd-zn .zf i.ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px 3px rgba(255,240,120,.8);animation:ffl 4s ease-in-out infinite alternate}
 @keyframes ffl{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(14px,-18px);opacity:.3}}
 #gardenOv.ed .gd-zn .nb,#gardenOv.ed .gd-zn .zi[data-k]{touch-action:none;outline:2px dashed #7dffb0;outline-offset:2px}#gardenOv.ed .gd-zn .zsel{outline:3px solid #ffd34d!important;filter:drop-shadow(0 0 8px #ffd34d)}#gdEz{z-index:200!important}
+.zfl{position:absolute;inset:0;z-index:3;pointer-events:none}.zfl .ff{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff6a8;box-shadow:0 0 10px 4px rgba(255,240,120,.9);animation:ffl 4s ease-in-out infinite alternate}.zfl .ff.cat{pointer-events:auto!important;cursor:pointer}.zfl .ff.cat::before{content:"";position:absolute;inset:-16px}.fgs{position:absolute;transform:translate(-50%,-100%);z-index:3;background:none;border:0;padding:6px;font-size:30px;line-height:1;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 7px #fff9) drop-shadow(0 3px 2px #000a);animation:fgb 1.8s ease-in-out infinite}@keyframes fgb{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-108%) scale(1.12)}}
 .gd-top,.gd-dock,.gd-hint,#gdSeed,#gdAll,#gdOrd,.gd-ed,#gdFl,#gdTray{z-index:200!important}#gdUpP,#gdBook,#gdShop{z-index:300!important}#gdPetSh{position:absolute;pointer-events:none;height:11px;border-radius:50%;background:rgba(0,0,0,var(--shA,.35));filter:blur(3px)}.gd-bf{pointer-events:auto!important;padding:10px;margin:-10px}.gd-pud{position:absolute;width:74px;height:20px;margin:-10px 0 0 -37px;border-radius:50%;background:radial-gradient(ellipse,rgba(190,220,255,.6),rgba(110,160,230,.28) 70%);border:1px solid rgba(255,255,255,.35);pointer-events:none}#gdPud{position:absolute;inset:0;z-index:1;pointer-events:none}.gd-vis span{animation:none}
 .gd-vis.idle .gv-b{animation:gvBreath 1.6s ease-in-out infinite}.gd-vis.idle .gv-bird{animation:gvPeck .9s ease-in-out infinite}.gd-vis.idle .gv-bee{animation:gvHover .5s ease-in-out infinite alternate}
 .gd-vis.mv .gv-rabbit{animation:gvRab .7s ease-in-out infinite}.gd-vis.mv .gv-bird{animation:gvBird .28s ease-in-out infinite}.gd-vis.mv .gv-squirrel{animation:gvSq .5s ease-in-out infinite}.gd-vis.mv .gv-hedge,.gd-vis.mv .gv-gnome{animation:gvWad .55s ease-in-out infinite alternate}.gd-vis.mv .gv-lady{animation:gvCr .6s ease-in-out infinite alternate}.gd-vis.mv .gv-bee{animation:gvBee .9s ease-in-out infinite}
@@ -8579,7 +8580,7 @@ function gdHop() { try { const u = hmUD(); u.jmp = 1; u.hop = p3.t; clearTimeout
 let gdHopT = 0;
 const GD_QN = { harvest: "Cosechá", water: "Regá", plant: "Plantá" }, GD_QU = { harvest: "plantas", water: "veces", plant: "semillas" };
 function gdRipeN() { try { if (!GD) gdLoad(); return GD.p.filter((x, i) => x && gdProg(x) >= 1).length; } catch (e) { return 0; } }
-function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(); b.textContent = n ? "🌱 " + n : "🌱"; b.classList.toggle("gdrdy", n > 0); }
+function gdBadge() { const b = $("hmGarden"); if (!b) return; const n = gdRipeN(); b.textContent = (n ? "🌱 " + n : "🌱") + (gdEvPend() ? " ❗" : ""); b.classList.toggle("gdrdy", n > 0); }
 setInterval(gdBadge, 6000);
 
 // ── Avisos de cosecha lista + lluvia mientras no estabas ──
@@ -8804,7 +8805,7 @@ function gdZoneInit(g) {
     nbBuild(d, z); g.insertBefore(d, before); });
   ["l", "r"].forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "gd-nv " + c; b.hidden = true; b.onclick = () => gdZoneSet(gdZone + (c === "r" ? 1 : -1)); g.appendChild(b); });
   let sx = 0, sy = 0, st = 0, ok = false;
-  g.addEventListener("pointerdown", e => { ok = !gdEdit && !gdDcDrag && !e.target.closest(".gd-cell,button,#gdUpP,#gdShop,#gdBook,#gdTray,#gdOrd,#gdAll,.gd-ed,.gd-vis,.gd-tr,.gd-star,.gd-dock,.gd-top,.zi[data-t],.nb,#gdNb"); sx = e.clientX; sy = e.clientY; st = Date.now(); });
+  g.addEventListener("pointerdown", e => { ok = !gdEdit && !gdDcDrag && !e.target.closest(".gd-cell,button,#gdUpP,#gdShop,#gdBook,#gdTray,#gdOrd,#gdAll,.gd-ed,.gd-vis,.gd-tr,.gd-star,.gd-dock,.gd-top,.zi[data-t],.nb,.fgs,.ff,#gdNb"); sx = e.clientX; sy = e.clientY; st = Date.now(); });
   g.addEventListener("pointerup", e => { if (!ok) return; ok = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Date.now() - st < 700 && Math.abs(dx) > 70 && Math.abs(dy) < 60 && Math.abs(dx) > Math.abs(dy) * 1.6) gdZoneSet(gdZone + (dx < 0 ? 1 : -1)); });
   gdNavSync(); gdZoneTint(); setInterval(gdZoneTint, 20000);
 }
@@ -8812,14 +8813,50 @@ function gdZoneTint() { const g = $("gardenOv"); if (!g) return; const b = gdBg(
 function gdNavSync() {
   const g = $("gardenOv"); if (!g) return; const l = g.querySelector(".gd-nv.l"), r = g.querySelector(".gd-nv.r"); if (!l || !r) return;
   l.hidden = gdEdit || gdZone <= 0; r.hidden = gdEdit || gdZone >= GD_ZONES.length - 1;
-  if (!l.hidden) l.textContent = "◀ " + GD_ZONES[gdZone - 1].n; if (!r.hidden) r.textContent = GD_ZONES[gdZone + 1].n + " ▶";
+  if (!l.hidden) l.textContent = "◀ " + GD_ZONES[gdZone - 1].n; if (!r.hidden) r.textContent = GD_ZONES[gdZone + 1].n + (gdZone + 1 === 2 && gdFgLeft() > 0 ? " ❗" : "") + " ▶";
 }
+
+// ---------- Luciérnagas, concurso y bosque ----------
+function gdFfSync() {
+  const d = document.querySelector('#gardenOv .gd-zn[data-z="1"]'); if (!d) return; d.querySelectorAll(".zfl").forEach(e => e.remove()); if (!gdFestNow().some(x => x.id === "luz")) return;
+  const c = document.createElement("div"); c.className = "zfl"; d.appendChild(c); for (let i = 0; i < 12; i++) gdFfAdd(c);
+}
+function gdFfAdd(c) {
+  const e = document.createElement("i"), t = nbToday(), q = nbS("_fest"); e.className = "ff" + (q.fdone === t ? "" : " cat"); e.style.cssText = "left:" + (4 + Math.random() * 90) + "%;top:" + (30 + Math.random() * 52) + "%;animation-delay:" + (Math.random() * 4) + "s;animation-duration:" + (3 + Math.random() * 3) + "s";
+  e.onclick = ev => { if (gdEdit) return; const s = nbS("_fest"), tt = nbToday(); if (s.fdone === tt) return; if (s.fd !== tt) { s.fd = tt; s.ff = 0; } e.remove(); s.ff = (s.ff | 0) + 1; try { audio.gdPlant(); } catch (x) { }
+    if (s.ff >= 8) { s.fdone = tt; const r = 8 + ((Math.random() * 5) | 0); chestProfile.violet += r; saveChestProfile(); gdSeedAdd("hongo", 2); chToast("✨ ¡8 luciérnagas! +" + r + " 🟣 y 🍄+2 semillas"); c.querySelectorAll(".ff").forEach(f => f.classList.remove("cat")); }
+    else { chToast("✨ Luciérnaga " + s.ff + "/8"); setTimeout(() => { if (c.isConnected) gdFfAdd(c); }, 2500); }
+    gdSave(); gdFestSync0(); nbMarks(); };
+  c.appendChild(e);
+}
+function gdFestSync0() { const zf = document.querySelector('#gardenOv .gd-zn[data-z="1"] .zf'); if (!zf) return; const f = gdFestNow(), q = nbS("_fest"), tt = nbToday(), lz = f.some(x => x.id === "luz"); if (f.length) zf.querySelector("b").textContent = f.map(x => x.ic + " " + x.n).join(" · ") + (lz && q.fdone === tt ? " · ✔" : lz ? " · ✨ " + (q.fd === tt ? q.ff | 0 : 0) + "/8" : ""); }
+function gdFestContest(k) {
+  const f = gdFestNow().find(x => x.ct), s = nbS("_fest"), t = nbToday(); if (!f || s.ct === t || !(GD.cr[k] > 0) || (f.ct.f && !f.ct.f.includes(k))) return;
+  GD.cr[k]--; s.ct = t; const cost = GD_PLANTS[k].cost, r = 0.7 + Math.random() * 0.6, md = r > 1.1 ? 1.6 : r > 0.9 ? 1.2 : 1, nm = r > 1.1 ? "🥇 ¡Primer puesto!" : r > 0.9 ? "🥈 Segundo puesto" : "🥉 Tercer puesto", pr = Math.round((5 + cost * 1.2) * md);
+  chestProfile.violet += pr; saveChestProfile(); let m = nm + " +" + pr + " 🟣"; if (md === 1.6) { gdSeedAdd(GD_NB[f.ct.by].fav[0], 1); m += " · " + GD_PLANTS[GD_NB[f.ct.by].fav[0]].ic + "+1 semilla"; }
+  s.cres = nm + " con " + GD_PLANTS[k].ic + " · +" + pr + " 🟣"; nbAdd(f.ct.by, 3); gdSave(); try { audio.gdHarvest(k, md === 1.6); } catch (x) { } chToast(m); nbMarks(); nbCal();
+}
+const GD_FGP = ["hongo", "hongo", "fresa", "lavanda", "girasol", "rosa"];
+function gdFgState() { const s = nbS("_fg"), t = nbToday(); if (s.td !== t) { s.td = t; s.got = []; } return s; }
+function gdFgSpots() {
+  const t = nbToday(); let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, se = gdSeason(), n = se === "winter" ? 4 : 5, pool = GD_FGP.slice(); if (se === "autumn") pool.push("hongo", "hongo"); if (se === "spring") pool.push("rosa", "lavanda"); if (se === "summer") pool.push("girasol", "fresa");
+  return Array.from({ length: n }, (_, i) => ({ k: pool.filter(x => GD_PLANTS[x])[(rnd() * pool.length) | 0] || "hongo", x: 10 + (i + rnd() * 0.7) / n * 80, y: 66 + rnd() * 20 }));
+}
+function gdFgLeft() { try { return gdFgSpots().length - gdFgState().got.length; } catch (e) { return 0; } }
+function gdFgSync() {
+  const d = document.querySelector('#gardenOv .gd-zn[data-z="2"]'); if (!d || !GD) return; d.querySelectorAll(".fgs").forEach(e => e.remove()); const st = gdFgState(), sp = gdFgSpots();
+  sp.forEach((o, i) => { if (st.got.includes(i)) return; const b = document.createElement("button"); b.type = "button"; b.className = "fgs"; b.style.left = o.x + "%"; b.style.top = o.y + "%"; b.textContent = GD_PLANTS[o.k].ic;
+    b.onclick = () => { if (gdEdit) return; const s = gdFgState(); if (s.got.includes(i)) return; s.got.push(i); const q = 1 + (gdFestNow().some(x => x.id !== "fin") ? 1 : 0); GD.cr[o.k] = (GD.cr[o.k] | 0) + q; let m = GD_PLANTS[o.k].ic + " +" + q + " " + GD_PLANTS[o.k].n; if (Math.random() < 0.1) { gdSeedAdd(o.k, 1); m += " · 🌱+1 semilla"; } if (!gdFgLeft()) m += " · ¡Bosque recolectado!"; try { audio.gdPlant(); } catch (x) { } gdSave(); chToast(m); gdFgSync(); gdNavSync(); try { gdBadge(); } catch (x) { } };
+    d.appendChild(b); });
+  if (gdZone === 2) { const l = sp.length - st.got.length; $("gdHint").textContent = l ? "🌿 Recolectá lo que brilla · quedan " + l + " · Pip te espera" : "Bosque recolectado · volvé mañana · Pip te espera"; }
+}
+function gdEvPend() { try { if (!GD) gdLoad(); const t = nbToday(); return (gdFestNow().some(x => x.id !== "fin") && nbS("_fest").td !== t) || Object.keys(GD_NB).some(id => nbBday(id) && nbS(id).gd !== t) || (gdFgState().got.length === 0); } catch (e) { return false; } }
 function gdZoneSet(z, instant) {
   const g = $("gardenOv"); if (!g) return; z = Math.max(0, Math.min(GD_ZONES.length - 1, z)); if (gdEdit && z !== 0) return; const prev = gdZone; gdZone = z;
   g.dataset.z = z; g.querySelectorAll(".gd-zn").forEach(d => { const dz = +d.dataset.z; d.style.setProperty("--zx", (dz < z ? -40 : 40) + "%"); d.classList.toggle("on", dz === z); });
   try { $("gdUpP").hidden = true; $("gdTray").hidden = true; } catch (e) { }
   $("gdHint").textContent = z ? (z === 1 && gdFestNow().length ? "🎉 " + gdFestNow()[0].n + " · pasá por el Calendario" : GD_ZONES[z].h) : "Elegí semilla · tocá parcela · regá 💧 · cosechá 🧺";
-  gdNavSync(); gdZoneTint(); nbMarks(); gdFestSync();
+  gdFgSync(); gdNavSync(); gdZoneTint(); nbMarks(); gdFestSync();
   if (!instant && prev !== z) { const P = $("gdPet"); if (P && z) { P.style.transitionDuration = "0s"; P.style.left = (z > prev ? 6 : 94) + "%"; P.style.top = "80%"; P.style.transform = "scale(" + gdDepth(80) * 0.75 + ")"; } try { audio.gdPlant(); } catch (e) { } clearTimeout(gdWt); gdWt = setTimeout(gdWalk, 400); }
 }
 function gdWalkZone() {
@@ -8882,7 +8919,7 @@ function nbDraw(id, say) {
   h2 += '<div class="nb-r"><button data-a="x">Cerrar</button></div></div>'; b.innerHTML = h2;
 }
 function nbAct(a, k) {
-  const b = $("gdNb"), id = b.dataset.id, s = nbS(id), t = nbToday(), n = GD_NB[id]; if (a === "x") { b.hidden = true; return; } if (a === "fp") { gdFestPrize(); return; }
+  const b = $("gdNb"), id = b.dataset.id, s = nbS(id), t = nbToday(), n = GD_NB[id]; if (a === "x") { b.hidden = true; return; } if (a === "fp") { gdFestPrize(); return; } if (a === "ct") { gdFestContest(k); return; }
   if (a === "talk" && s.td !== t) { s.td = t; nbAdd(id, 2); nbDraw(id, nbSay(id)); }
   else if (a === "gift" && s.gd !== t && GD.cr[k] > 0) { GD.cr[k]--; s.gd = t; const fv = n.fav.includes(k), bd = nbBday(id); nbAdd(id, (fv ? 8 : 3) * (bd ? 3 : 1)); let say = fv ? "¡¡Mi favorito!! Gracias, de verdad." : "¡Qué detalle! Gracias."; if (bd && s.by !== new Date().getFullYear()) { s.by = new Date().getFullYear(); gdSeedAdd(n.fav[1], 3); chToast("🎂 " + n.n + " te devuelve 3 semillas de " + GD_PLANTS[n.fav[1]].ic); say = "¡Qué lindo cumpleaños! Tomá, esto es para vos."; } nbDraw(id, say); }
   else if (a === "sell" && GD.cr[k] > 0) { const q = GD.cr[k], r = q * nbSell(k); GD.cr[k] = 0; chestProfile.violet += r; saveChestProfile(); gdSave(); chToast("🟣 +" + r + " por " + q + " × " + GD_PLANTS[k].ic); nbDraw(id, "Trato hecho. Un placer."); }
@@ -8894,20 +8931,19 @@ function nbAct(a, k) {
 
 // ---------- Calendario: festivales, feria y cumpleaños ----------
 const GD_FEST = [
-  { id: "luz", n: "Noche de luciérnagas", ic: "✨", m: 12, a: 20, z: 23, bonus: { all: 1.25, hongo: 2 }, d: "Luces en la plaza. Don Tomás paga +25% (hongos ×2)." },
-  { id: "cos", n: "Festival de la Cosecha", ic: "🌾", m: 3, a: 20, z: 23, bonus: { all: 1.5 }, d: "Don Tomás paga +50% todas las cosechas." },
-  { id: "flo", n: "Festival de las Flores", ic: "🌸", m: 9, a: 20, z: 23, bonus: { rosa: 2, girasol: 1.5, lavanda: 1.5 }, d: "Flores mejor pagadas: rosa ×2, girasol y lavanda +50%." },
-  { id: "inv", n: "Fiesta de invierno", ic: "❄️", m: 6, a: 20, z: 23, bonus: { all: 1.25 }, d: "Chocolate caliente y +25% en ventas." }
+  { id: "luz", n: "Noche de luciérnagas", ic: "✨", m: 12, a: 20, z: 23, bonus: { all: 1.25, hongo: 2 }, d: "Luces en la plaza. Don Tomás paga +25% (hongos ×2). Atrapá 8 luciérnagas tocándolas." },
+  { id: "cos", n: "Festival de la Cosecha", ic: "🌾", m: 3, a: 20, z: 23, bonus: { all: 1.5 }, d: "Don Tomás paga +50% todas las cosechas.", ct: { by: "tomas", f: null, t: "🏆 Concurso de la mejor cosecha" } },
+  { id: "flo", n: "Festival de las Flores", ic: "🌸", m: 9, a: 20, z: 23, bonus: { rosa: 2, girasol: 1.5, lavanda: 1.5 }, d: "Flores mejor pagadas: rosa ×2, girasol y lavanda +50%.", ct: { by: "rosa", f: ["rosa", "girasol", "lavanda"], t: "🌸 Concurso de flores" } },
+  { id: "inv", n: "Fiesta de invierno", ic: "❄️", m: 6, a: 20, z: 23, bonus: { all: 1.25 }, d: "Chocolate caliente y +25% en ventas.", ct: { by: "lia", f: null, t: "🍲 Sopa de la fiesta" } }
 ];
 const GD_FERIA = { id: "fin", n: "Feria del fin de semana", ic: "🧺", bonus: { all: 1.15 }, d: "Sábados y domingos: ventas +15%." };
 function gdFestNow(dt) { dt = dt || new Date(); const m = dt.getMonth() + 1, d = dt.getDate(), r = GD_FEST.filter(f => f.m === m && d >= f.a && d <= f.z); if (dt.getDay() === 0 || dt.getDay() === 6) r.push(GD_FERIA); return r; }
 function gdMult(k) { let b = 1; gdFestNow().forEach(f => { const v = f.bonus[k] || f.bonus.all || 1; if (v > b) b = v; }); return b; }
 function nbBday(id) { const b = GD_NB[id] && GD_NB[id].b, t = new Date(); return !!b && b[0] === t.getMonth() + 1 && b[1] === t.getDate(); }
 function gdFestSync() {
-  const zf = document.querySelector('#gardenOv .gd-zn[data-z="1"] .zf'); if (!zf) return; const f = gdFestNow(); zf.hidden = !f.length; if (!f.length) return;
-  zf.querySelector("b").textContent = f.map(x => x.ic + " " + x.n).join(" · ");
-  const ff = f.some(x => x.id === "luz"); zf.querySelectorAll("i.ff").forEach(e => e.remove());
-  if (ff) for (let i = 0; i < 16; i++) { const e = document.createElement("i"); e.className = "ff"; e.style.cssText = "left:" + (Math.random() * 96) + "%;top:" + (Math.random() * 1400 - 40) + "px;animation-delay:" + (Math.random() * 4) + "s;animation-duration:" + (3 + Math.random() * 3) + "s"; zf.appendChild(e); }
+  if (!GD) return; const zf = document.querySelector('#gardenOv .gd-zn[data-z="1"] .zf'); if (!zf) return; const f = gdFestNow(); zf.hidden = !f.length; if (!f.length) return;
+  const q = nbS("_fest"), tt = nbToday(), lz = f.some(x => x.id === "luz"); zf.querySelector("b").textContent = f.map(x => x.ic + " " + x.n).join(" · ") + (lz && q.fd === tt && q.fdone !== tt ? " · ✨ " + (q.ff | 0) + "/8" : lz && q.fdone === tt ? " · ✔" : "");
+  gdFfSync();
 }
 function gdFestAnn() { if (!GD) return; const f = gdFestNow().filter(x => x.id !== "fin"), s = nbS("_fest"), t = nbToday(); if (f.length && s.an !== t) { s.an = t; gdSave(); chToast("🎉 ¡Hoy: " + f[0].n + "! Pasá por la Plaza"); } }
 function nbCal() {
@@ -8920,6 +8956,9 @@ function nbCal() {
   let h = '<div class="sh-box"><div class="nb-h"><div class="nbp"><span>📅</span></div><div><h3>Calendario del pueblo</h3><div class="sh-v">' + now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear() + ' · ' + GD_SEAS[gdSeason()] + '</div></div></div>';
   h += '<div class="nb-q">' + (f.length ? f.map(x => "<b>" + x.ic + " " + x.n + "</b><br>" + x.d).join("<br>") : "Hoy no hay festival. Mirá los próximos.") + (bd ? "<br>" + bd : "") + '</div>';
   if (f.length) h += '<div class="nb-r"><button data-a="fp" ' + (s.td === t ? "disabled" : "") + '>' + (s.td === t ? "🎁 Premio de hoy reclamado" : "🎁 Reclamar premio del día") + '</button></div>';
+  const fc = f.find(x => x.ct), lz = f.some(x => x.id === "luz");
+  if (lz) h += '<div class="sh-v">✨ Luciérnagas: ' + (s.fdone === t ? "¡completado hoy!" : (s.fd === t ? s.ff | 0 : 0) + "/8 · tocalas en la Plaza") + '</div>';
+  if (fc) { const cr = Object.keys(GD.cr).filter(k => GD_PLANTS[k] && GD.cr[k] > 0 && (!fc.ct.f || fc.ct.f.includes(k))); h += '<div class="sh-v">' + fc.ct.t + ' · juez: ' + GD_NB[fc.ct.by].n + '</div>' + (s.ct === t ? '<div class="sh-v">' + (s.cres || "Ya participaste hoy") + '</div>' : '<div class="nb-r">' + (cr.length ? cr.map(k => '<button data-a="ct" data-k="' + k + '">' + GD_PLANTS[k].ic + ' ×' + GD.cr[k] + '</button>').join("") : '<span class="sh-v">Necesitás una cosecha' + (fc.ct.f ? " de flor" : "") + ' para presentar</span>') + '</div>'); }
   h += '<div class="sh-v">Próximos eventos</div>' + ev.slice(0, 5).map(e => '<div class="sh-it"><span><b>' + e.n + '</b><br><small>' + fm(e.d) + (days(e.d) <= 0 ? " · ¡hoy!" : " · en " + days(e.d) + " día" + (days(e.d) > 1 ? "s" : "")) + '</small></span></div>').join("");
   h += '<div class="nb-r"><button data-a="x">Cerrar</button></div></div>'; b.innerHTML = h;
 }
