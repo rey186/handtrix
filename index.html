@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261221-1810";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261221-1810";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261221-1900";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261221-1900";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -3852,6 +3852,7 @@ img.ic[src*="star"]:not(.st0){filter:brightness(1.5) saturate(1.8) drop-shadow(0
 .vle{position:absolute;transform-origin:50% 100%;z-index:2;pointer-events:none;line-height:1;filter:drop-shadow(0 5px 3px rgba(0,0,0,.5))}#gardenOv.ed .gd-zn .vle{pointer-events:auto;touch-action:none;outline:2px dashed #7dffb0;outline-offset:2px}
 .nb img{position:relative;left:var(--wx,0px);transition:left 2.2s linear;transform-origin:50% 100%;animation:nbi 3.4s ease-in-out infinite}.nb:nth-of-type(2n) img{animation-delay:-1.1s}.nb:nth-of-type(3n) img{animation-delay:-2.2s}#gardenOv .nb.mv img{animation-duration:.5s}@keyframes nbi{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.03)}}#gardenOv .nb.zz img{filter:brightness(.72) saturate(.8) drop-shadow(0 4px 3px rgba(0,0,0,.5));animation-duration:6s}#gardenOv .nb.zz::after{content:"💤";position:absolute;left:-6px;top:4px;font-size:20px;animation:zzf 2.2s ease-in-out infinite;pointer-events:none}@keyframes zzf{0%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}100%{transform:translateY(-12px);opacity:0}}
 .zpt{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.zpt i{position:absolute;top:-6%;font-style:normal;opacity:.85;animation:zpf linear infinite}.zpt.summer i{top:auto;bottom:20%;color:#fff6a8;opacity:.7;animation-name:zps}@keyframes zpf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx,0),115vh) rotate(360deg)}}@keyframes zps{0%{transform:translate(0,0);opacity:0}30%{opacity:.8}100%{transform:translate(var(--dx,0),-60vh);opacity:0}}
+.nbw{position:absolute;left:50%;pointer-events:none;transition:transform 2.2s linear;z-index:1}.nbw i{display:block;width:100%;height:100%;transform-origin:50% 100%}
 .gd-top,.gd-dock,.gd-hint,#gdSeed,#gdAll,#gdOrd,.gd-ed,#gdFl,#gdTray{z-index:200!important}#gdUpP,#gdBook,#gdShop{z-index:300!important}#gdPetSh{position:absolute;pointer-events:none;height:11px;border-radius:50%;background:rgba(0,0,0,var(--shA,.35));filter:blur(3px)}.gd-bf{pointer-events:auto!important;padding:10px;margin:-10px}.gd-pud{position:absolute;width:74px;height:20px;margin:-10px 0 0 -37px;border-radius:50%;background:radial-gradient(ellipse,rgba(190,220,255,.6),rgba(110,160,230,.28) 70%);border:1px solid rgba(255,255,255,.35);pointer-events:none}#gdPud{position:absolute;inset:0;z-index:1;pointer-events:none}.gd-vis span{animation:none}
 .gd-vis.idle .gv-b{animation:gvBreath 1.6s ease-in-out infinite}.gd-vis.idle .gv-bird{animation:gvPeck .9s ease-in-out infinite}.gd-vis.idle .gv-bee{animation:gvHover .5s ease-in-out infinite alternate}
 .gd-vis.mv .gv-rabbit{animation:gvRab .7s ease-in-out infinite}.gd-vis.mv .gv-bird{animation:gvBird .28s ease-in-out infinite}.gd-vis.mv .gv-squirrel{animation:gvSq .5s ease-in-out infinite}.gd-vis.mv .gv-hedge,.gd-vis.mv .gv-gnome{animation:gvWad .55s ease-in-out infinite alternate}.gd-vis.mv .gv-lady{animation:gvCr .6s ease-in-out infinite alternate}.gd-vis.mv .gv-bee{animation:gvBee .9s ease-in-out infinite}
@@ -8822,8 +8823,17 @@ function gdZoneLife(bg) {
     for (let i = 0; i < n; i++) { const p = document.createElement("i"); p.textContent = ch[i % ch.length]; p.style.cssText = "left:" + (Math.random() * 100) + "%;font-size:" + (se === "summer" ? 12 + Math.random() * 10 : 14 + Math.random() * 12) + "px;animation-duration:" + ((se === "winter" ? 7 : 9) + Math.random() * 7) + "s;animation-delay:-" + (Math.random() * 14) + "s;--dx:" + ((Math.random() - 0.5) * 120) + "px"; c.appendChild(p); }
     d.appendChild(c); });
 }
+const GD_NBW = { pip: 126 / 240, lia: 130 / 240, tomas: 128 / 240 };
+function gdNbWalk(e, im, cur, tgt) {
+  const id = e.dataset.n, ar = GD_NBW[id], h = im.offsetHeight, w = Math.round(h * ar), bot = e.offsetHeight - im.offsetTop - h; if (!h) return; e.classList.add("wk");
+  const w1 = document.createElement("div"), f = document.createElement("i"); w1.className = "nbw"; w1.style.cssText = "width:" + w + "px;height:" + h + "px;bottom:" + bot + "px;margin-left:" + (-w / 2) + "px;transform:translateX(" + cur + "px)"; f.style.cssText = "background:url(./nbw_" + id + ".webp) 0 0/400% 100% no-repeat;transform:scaleX(" + (tgt < cur ? -1 : 1) + ")"; w1.appendChild(f); e.appendChild(w1); im.style.visibility = "hidden";
+  let k = 0; const t = setInterval(() => { k = (k + 1) % 4; f.style.backgroundPosition = (k * 100 / 3) + "% 0"; }, 140);
+  requestAnimationFrame(() => requestAnimationFrame(() => { w1.style.transform = "translateX(" + tgt + "px)"; }));
+  setTimeout(() => { clearInterval(t); w1.remove(); e.classList.remove("wk"); im.style.transition = "none"; im.style.setProperty("--wx", tgt + "px"); im.style.visibility = ""; void im.offsetWidth; im.style.transition = ""; }, 2300);
+}
 function gdNbWander() {
-  if (gdEdit || document.hidden || !gdZone) return; document.querySelectorAll('#gardenOv .gd-zn.on .nb').forEach(e => { if (!GD_NB[e.dataset.n] || e.classList.contains("zz") || Math.random() < 0.45) return; const im = e.querySelector("img"); if (!im) return; im.style.setProperty("--wx", Math.round((Math.random() - 0.5) * 44) + "px"); e.classList.add("mv"); setTimeout(() => e.classList.remove("mv"), 2200); });
+  if (gdEdit || document.hidden || !gdZone) return; document.querySelectorAll('#gardenOv .gd-zn.on .nb').forEach(e => { if (!GD_NB[e.dataset.n] || e.classList.contains("zz") || e.classList.contains("wk") || Math.random() < 0.45) return; const im = e.querySelector("img"); if (!im) return; const cur = parseFloat(im.style.getPropertyValue("--wx")) || 0, tgt = Math.round((Math.random() - 0.5) * 60);
+    if (GD_NBW[e.dataset.n]) { if (Math.abs(tgt - cur) < 14) return; gdNbWalk(e, im, cur, tgt); } else { im.style.setProperty("--wx", tgt + "px"); e.classList.add("mv"); setTimeout(() => e.classList.remove("mv"), 2200); } });
 }
 setInterval(gdNbWander, 4200);
 function gdZoneTint() { const g = $("gardenOv"); if (!g) return; const b = gdBg(), c = { night: "rgb(125,135,200)", dusk: "rgb(170,150,205)", predawn: "rgb(150,160,205)", sunset: "rgb(255,205,160)", dawn: "rgb(255,220,205)", late: "rgb(255,244,220)", rain: "rgb(185,195,210)", day: "rgb(255,255,255)" }[b] || "#fff"; g.querySelectorAll(".gd-zn .zt").forEach(t => t.style.background = c); try { gdZoneLife(b); } catch (e) { } }
