@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script>/*HX-TAG*/var __BUILD_TAG__="20261224-0100";</script>
-<script>/*HX-UPDATE*/(function(){var B="20261224-0100";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*HX-TAG*/var __BUILD_TAG__="20261224-0130";</script>
+<script>/*HX-UPDATE*/(function(){var B="20261224-0130";window.__BUILD=B;try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/__BUILD_TAG__="([^"]+)"/);if(m&&m[1]!==B){var k="hx-reload-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100a2a">
@@ -8665,7 +8665,7 @@ function gdFl(i, txt) { const c = document.querySelector('.gd-cell[data-i="' + i
 const GD_SEAS = { autumn: "🍂 Otoño", winter: "❄️ Invierno", spring: "🌸 Primavera", summer: "☀️ Verano" };
 function gdSeason() { try { const o = localStorage.getItem("handtrix-gdseason"); if (o && GD_SEAS[o]) return o; } catch (e) { } const m = new Date().getMonth(); return m >= 2 && m <= 4 ? "autumn" : m >= 5 && m <= 7 ? "winter" : m >= 8 && m <= 10 ? "spring" : "summer"; }
 const GD_STINT = { night: "rgb(95,105,175)", dusk: "rgb(150,130,195)", predawn: "rgb(120,130,185)", sunset: "rgb(255,190,140)", dawn: "rgb(255,215,195)", late: "rgb(255,240,210)", rain: "rgb(165,180,200)", day: "rgb(255,255,255)" };
-const GD_SBG = { autumn: { dawn: 1, late: 1, sunset: 1, dusk: 1, rain: 1, night: 1, predawn: "night" }, winter: { night: 1, predawn: "night" }, spring: { night: 1, predawn: "night" } };
+const GD_SBG = { autumn: { dawn: 1, late: 1, sunset: 1, dusk: 1, rain: 1, night: 1, predawn: "night" }, winter: { dawn: 1, late: 1, sunset: 1, dusk: 1, rain: 1, night: 1, predawn: "night" }, spring: { night: 1, predawn: "night" } };
 function gdSbg(se, bg) { const m = GD_SBG[se] && GD_SBG[se][bg]; return m ? se + "_" + (m === 1 ? bg : m) : ""; }
 function gdRender() {
   const g = $("gardenOv"); if (!g || g.hidden) return; try { gdOrdTick(); gdSeedTick(); gdDecoRender(); } catch (e) { } const bg = gdBg(), se = gdSeason(), bgKey = bg + "|" + se;
